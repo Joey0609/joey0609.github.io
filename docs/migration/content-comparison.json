@@ -1,0 +1,1130 @@
+{
+  "generatedAt": "2026-10-16T16:52:31.671Z",
+  "inputs": {
+    "oldAstroBuild": "dist (existing; not rebuilt)",
+    "newReactBuild": "build/client (existing; not rebuilt)",
+    "newMetadata": "src/generated/content-index.json",
+    "postCount": 6
+  },
+  "method": {
+    "htmlParser": "installed htmlparser2 resolved via sanitize-html dependency",
+    "bodySelector": ".custom-md",
+    "titleAndDescription": "document <title> and meta description; checked against content-index title/description",
+    "jsonLd": "JSON-LD script presence and parseable BlogPosting headline/description",
+    "headings": "all h1-h6 in .custom-md with level, id slug and normalized text",
+    "paragraphTableText": "normalized DOM textContent; exact GitHub repository placeholder paragraph excluded",
+    "codeText": "pre blocks using descendant code text where available; expressive-code toolbar/copy UI excluded because it is outside pre",
+    "images": "body and page-wide img counts/references, local resource existence in corresponding build tree; external/unresolved URLs null; image alt listed only for diagnostics, not used as content equality criterion",
+    "reading": "old page visible main words/minutes pattern compared separately with new content-index words/minutes"
+  },
+  "comparisons": [
+    {
+      "url": "/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/",
+      "source": "src/content/posts/006_ChatGPT_Game_AutoPlay/ChatGPT_Game_AutoPlay.md",
+      "files": {
+        "old": "dist/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/index.html",
+        "new": "build/client/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/index.html"
+      },
+      "titles": {
+        "old": "自动玩 ChatGPT 生成图片时的贪吃蛇 - Joey's Blog",
+        "new": "自动玩 ChatGPT 生成图片时的贪吃蛇 - Joey's Blog",
+        "contentIndex": "自动玩 ChatGPT 生成图片时的贪吃蛇",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "自动玩 ChatGPT 生成图片时的贪吃蛇。",
+        "new": "自动玩 ChatGPT 生成图片时的贪吃蛇。",
+        "contentIndex": "自动玩 ChatGPT 生成图片时的贪吃蛇。",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "自动玩 ChatGPT 生成图片时的贪吃蛇",
+          "description": "自动玩 ChatGPT 生成图片时的贪吃蛇。"
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "自动玩 ChatGPT 生成图片时的贪吃蛇",
+          "description": "自动玩 ChatGPT 生成图片时的贪吃蛇。"
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 4,
+          "newCount": 4,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 12,
+          "newCount": 12,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 1,
+          "newCount": 1,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 1,
+          "new": 1
+        },
+        "pageImageCount": {
+          "old": 2,
+          "new": 2
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/screenshot.BHC_TEVb_1xd6mu.webp",
+            "alt": "扩展在真实出图页面上的样子",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/9f08a641558c9dc4.webp",
+            "alt": "扩展在真实出图页面上的样子",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/screenshot.BHC_TEVb_1xd6mu.webp",
+            "alt": "扩展在真实出图页面上的样子",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/9f08a641558c9dc4.webp",
+            "alt": "扩展在真实出图页面上的样子",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 773,
+          "minutes": 4
+        },
+        "newContentIndex": {
+          "words": 773,
+          "minutes": 4
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": []
+    },
+    {
+      "url": "/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/",
+      "source": "src/content/posts/005_Anchor_Free_Auto_Alignment/Anchor_Free_Auto_Alignment.md",
+      "files": {
+        "old": "dist/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/index.html",
+        "new": "build/client/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/index.html"
+      },
+      "titles": {
+        "old": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU - Joey's Blog",
+        "new": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU - Joey's Blog",
+        "contentIndex": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "Project introduction to Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU.",
+        "new": "Project introduction to Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU.",
+        "contentIndex": "Project introduction to Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU.",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU",
+          "description": "Project introduction to Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU."
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU",
+          "description": "Project introduction to Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU."
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 9,
+          "newCount": 9,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 4,
+          "new": 4
+        },
+        "pageImageCount": {
+          "old": 5,
+          "new": 5
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/data_transceive.BQmHsstO_Z1X1Qip.webp",
+            "alt": "UWB data aggregation and transmission architecture",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/UWBIMU.Bwb1mGGT_1oWw2z.webp",
+            "alt": "Hardware platform: UWB and IMU modules",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/scenery_note.D24HqVFy_ZU2Uw8.webp",
+            "alt": "Experimental scene: indoor basketball court",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/real_test.ByWd72Wa_2d88zq.webp",
+            "alt": "Real-world trajectory reconstruction results",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/c1d6bc9cd22be304.webp",
+            "alt": "UWB data aggregation and transmission architecture",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/65329dc4cac78452.webp",
+            "alt": "Hardware platform: UWB and IMU modules",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/e5882b9b9cd55547.webp",
+            "alt": "Experimental scene: indoor basketball court",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/d3fe24348a38445c.webp",
+            "alt": "Real-world trajectory reconstruction results",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/data_transceive.BQmHsstO_Z1X1Qip.webp",
+            "alt": "UWB data aggregation and transmission architecture",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/UWBIMU.Bwb1mGGT_1oWw2z.webp",
+            "alt": "Hardware platform: UWB and IMU modules",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/scenery_note.D24HqVFy_ZU2Uw8.webp",
+            "alt": "Experimental scene: indoor basketball court",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/real_test.ByWd72Wa_2d88zq.webp",
+            "alt": "Real-world trajectory reconstruction results",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/c1d6bc9cd22be304.webp",
+            "alt": "UWB data aggregation and transmission architecture",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/65329dc4cac78452.webp",
+            "alt": "Hardware platform: UWB and IMU modules",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/e5882b9b9cd55547.webp",
+            "alt": "Experimental scene: indoor basketball court",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/d3fe24348a38445c.webp",
+            "alt": "Real-world trajectory reconstruction results",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 357,
+          "minutes": 2
+        },
+        "newContentIndex": {
+          "words": 357,
+          "minutes": 2
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": []
+    },
+    {
+      "url": "/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/",
+      "source": "src/content/posts/004_RealTime_FootMounted_INS/Real_Time_Foot_Mounted_INS.md",
+      "files": {
+        "old": "dist/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/index.html",
+        "new": "build/client/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/index.html"
+      },
+      "titles": {
+        "old": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation - Joey's Blog",
+        "new": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation - Joey's Blog",
+        "contentIndex": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "Project introduction to a lightweight and strictly real-time foot-mounted INS that achieves continuous low-latency state output via residual-energy and angular-motion fusion-based zero-velocity detection and a six-state UKF.",
+        "new": "Project introduction to a lightweight and strictly real-time foot-mounted INS that achieves continuous low-latency state output via residual-energy and angular-motion fusion-based zero-velocity detection and a six-state UKF.",
+        "contentIndex": "Project introduction to a lightweight and strictly real-time foot-mounted INS that achieves continuous low-latency state output via residual-energy and angular-motion fusion-based zero-velocity detection and a six-state UKF.",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation",
+          "description": "Project introduction to a lightweight and strictly real-time foot-mounted INS that achieves continuous low-latency state output via residual-energy and angular-motion fusion-based zero-velocity detection and a six-state UKF."
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation",
+          "description": "Project introduction to a lightweight and strictly real-time foot-mounted INS that achieves continuous low-latency state output via residual-energy and angular-motion fusion-based zero-velocity detection and a six-state UKF."
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 10,
+          "newCount": 10,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 3,
+          "new": 3
+        },
+        "pageImageCount": {
+          "old": 4,
+          "new": 4
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/Test_platform_and_installation_setup.nthRv_Lk_Z1VxrrS.webp",
+            "alt": "Test platform and installation setup",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/Indoor_Test.BRst5G8L_Z22DzbO.webp",
+            "alt": "Indoor test results at different step frequencies",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/map_view.Dks4Q9M2_1zKGKe.webp",
+            "alt": "Outdoor long-distance test route",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/95b88422b4ce44eb.webp",
+            "alt": "Test platform and installation setup",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/a8654bee353a1e4e.webp",
+            "alt": "Indoor test results at different step frequencies",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/57c7e139f9a9acb6.webp",
+            "alt": "Outdoor long-distance test route",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/Test_platform_and_installation_setup.nthRv_Lk_Z1VxrrS.webp",
+            "alt": "Test platform and installation setup",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/Indoor_Test.BRst5G8L_Z22DzbO.webp",
+            "alt": "Indoor test results at different step frequencies",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/map_view.Dks4Q9M2_1zKGKe.webp",
+            "alt": "Outdoor long-distance test route",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/95b88422b4ce44eb.webp",
+            "alt": "Test platform and installation setup",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/a8654bee353a1e4e.webp",
+            "alt": "Indoor test results at different step frequencies",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/57c7e139f9a9acb6.webp",
+            "alt": "Outdoor long-distance test route",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 459,
+          "minutes": 2
+        },
+        "newContentIndex": {
+          "words": 459,
+          "minutes": 2
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": []
+    },
+    {
+      "url": "/posts/001_gm220s_passwd/gm220s_passwd/",
+      "source": "src/content/posts/001_GM220S_passwd/GM220S_passwd.md",
+      "files": {
+        "old": "dist/posts/001_gm220s_passwd/gm220s_passwd/index.html",
+        "new": "build/client/posts/001_gm220s_passwd/gm220s_passwd/index.html"
+      },
+      "titles": {
+        "old": "GM220S 超级管理员密码获取教程 - Joey's Blog",
+        "new": "GM220S 超级管理员密码获取教程 - Joey's Blog",
+        "contentIndex": "GM220S 超级管理员密码获取教程",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "GM220S 光猫超级管理员密码破解教程——当默认密码失效时，通过 Telnet + U盘提取配置文件解密获取超级管理员权限。",
+        "new": "GM220S 光猫超级管理员密码破解教程——当默认密码失效时，通过 Telnet + U盘提取配置文件解密获取超级管理员权限。",
+        "contentIndex": "GM220S 光猫超级管理员密码破解教程——当默认密码失效时，通过 Telnet + U盘提取配置文件解密获取超级管理员权限。",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "GM220S 超级管理员密码获取教程",
+          "description": "GM220S 光猫超级管理员密码破解教程——当默认密码失效时，通过 Telnet + U盘提取配置文件解密获取超级管理员权限。"
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "GM220S 超级管理员密码获取教程",
+          "description": "GM220S 光猫超级管理员密码破解教程——当默认密码失效时，通过 Telnet + U盘提取配置文件解密获取超级管理员权限。"
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 8,
+          "newCount": 8,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 26,
+          "newCount": 26,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 1,
+          "newCount": 1,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 4,
+          "newCount": 4,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 7,
+          "new": 8
+        },
+        "pageImageCount": {
+          "old": 9,
+          "new": 9
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/4860d4102fd6ce13b2ef883f61f3b7a11675846117.B9utge_i_T1iD9.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image.Cv-JC47U_SE0dV.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/04027728d8489f6fbf6197dc68d7f24d1675846117.DRQd7xJs_ad7ob.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/f8963f8aed63b67cfbcafdf094a47dbf1675846117.6UXqgk7T_1laUbe.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/3e6a55201dcb80fc4866b0c39ce36a5a1675846117.6Zww_jEk_12XFRa.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/7f32fb7616f1648800c8e6ec008493a11675846117.B3mh7oal_ZKdxQy.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/9962912dad6a644f1c309939a3307d581675846117.BVr82ydr_Z1uKCW8.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/4ba9f19a4404ffec.webp",
+            "alt": "GM220S 超级管理员密码获取教程",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/569611092b5b0377.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/bb2d905854c51e2d.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/cdb2f49f155e2e9b.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/a49c067eaf2534a4.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/48a2c1d262ead173.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/758d54c7fbb92976.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/22963bd31bbc1c87.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/cover.GZFkzEjv_AHUgx.webp",
+            "alt": "",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/4860d4102fd6ce13b2ef883f61f3b7a11675846117.B9utge_i_T1iD9.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image.Cv-JC47U_SE0dV.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/04027728d8489f6fbf6197dc68d7f24d1675846117.DRQd7xJs_ad7ob.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/f8963f8aed63b67cfbcafdf094a47dbf1675846117.6UXqgk7T_1laUbe.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/3e6a55201dcb80fc4866b0c39ce36a5a1675846117.6Zww_jEk_12XFRa.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/7f32fb7616f1648800c8e6ec008493a11675846117.B3mh7oal_ZKdxQy.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/9962912dad6a644f1c309939a3307d581675846117.BVr82ydr_Z1uKCW8.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/4ba9f19a4404ffec.webp",
+            "alt": "GM220S 超级管理员密码获取教程",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/569611092b5b0377.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/bb2d905854c51e2d.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/cdb2f49f155e2e9b.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/a49c067eaf2534a4.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/48a2c1d262ead173.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/758d54c7fbb92976.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/22963bd31bbc1c87.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 733,
+          "minutes": 4
+        },
+        "newContentIndex": {
+          "words": 733,
+          "minutes": 4
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": [
+        {
+          "area": "images",
+          "oldBodyCount": 7,
+          "newBodyCount": 8,
+          "oldPageCount": 9,
+          "newPageCount": 9,
+          "interpretation": "Expected placement difference: the React article cover is inside .custom-md, while Astro rendered its cover outside the body container. The full-page image count is unchanged."
+        }
+      ]
+    },
+    {
+      "url": "/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/",
+      "source": "src/content/posts/002_Ubuntu_Todesk_stuck/Ubuntu_Todesk_stuck.md",
+      "files": {
+        "old": "dist/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/index.html",
+        "new": "build/client/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/index.html"
+      },
+      "titles": {
+        "old": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案 - Joey's Blog",
+        "new": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案 - Joey's Blog",
+        "contentIndex": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "解决树莓派 Ubuntu 22.04 上 Todesk 连接进度卡在 100% 及 RealVNC Server 不显示 UI 的问题——都是 Wayland 协议兼容性惹的祸。",
+        "new": "解决树莓派 Ubuntu 22.04 上 Todesk 连接进度卡在 100% 及 RealVNC Server 不显示 UI 的问题——都是 Wayland 协议兼容性惹的祸。",
+        "contentIndex": "解决树莓派 Ubuntu 22.04 上 Todesk 连接进度卡在 100% 及 RealVNC Server 不显示 UI 的问题——都是 Wayland 协议兼容性惹的祸。",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案",
+          "description": "解决树莓派 Ubuntu 22.04 上 Todesk 连接进度卡在 100% 及 RealVNC Server 不显示 UI 的问题——都是 Wayland 协议兼容性惹的祸。"
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案",
+          "description": "解决树莓派 Ubuntu 22.04 上 Todesk 连接进度卡在 100% 及 RealVNC Server 不显示 UI 的问题——都是 Wayland 协议兼容性惹的祸。"
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 12,
+          "newCount": 12,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 15,
+          "newCount": 15,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 1,
+          "newCount": 1,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 5,
+          "newCount": 5,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 4,
+          "new": 4
+        },
+        "pageImageCount": {
+          "old": 5,
+          "new": 5
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/image.Bzl_cTuQ_Z1tUF2O.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/71503591c6363726f2f7eb3791597a611675846117.Danxpvj1_Z4JLL5.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image-1.OktkEhY4_1FgXiP.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/80c11b2941fc1b20aecd6f01ea7edd4c1675846117.png@1192w.BHOKIDqS_1Uaisl.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/3ad985ead4176633.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/8e7836e7925dbfcf.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/ebf68c27f04cddce.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/37f7eaa2b80a08d3.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image.Bzl_cTuQ_Z1tUF2O.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/71503591c6363726f2f7eb3791597a611675846117.Danxpvj1_Z4JLL5.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image-1.OktkEhY4_1FgXiP.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/80c11b2941fc1b20aecd6f01ea7edd4c1675846117.png@1192w.BHOKIDqS_1Uaisl.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/3ad985ead4176633.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/8e7836e7925dbfcf.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/ebf68c27f04cddce.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/37f7eaa2b80a08d3.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 752,
+          "minutes": 4
+        },
+        "newContentIndex": {
+          "words": 752,
+          "minutes": 4
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": []
+    },
+    {
+      "url": "/posts/003_bilibili_mask_remove/bilibili_mask_remove/",
+      "source": "src/content/posts/003_Bilibili_mask_remove/Bilibili_mask_remove.md",
+      "files": {
+        "old": "dist/posts/003_bilibili_mask_remove/bilibili_mask_remove/index.html",
+        "new": "build/client/posts/003_bilibili_mask_remove/bilibili_mask_remove/index.html"
+      },
+      "titles": {
+        "old": "Bilibili 直播去遮挡—移除马赛克蒙层 - Joey's Blog",
+        "new": "Bilibili 直播去遮挡—移除马赛克蒙层 - Joey's Blog",
+        "contentIndex": "Bilibili 直播去遮挡—移除马赛克蒙层",
+        "equal": true
+      },
+      "descriptions": {
+        "old": "Bilibili 直播页面去除马赛克蒙层的多种方法——Tampermonkey 油猴脚本，适用于电脑端。",
+        "new": "Bilibili 直播页面去除马赛克蒙层的多种方法——Tampermonkey 油猴脚本，适用于电脑端。",
+        "contentIndex": "Bilibili 直播页面去除马赛克蒙层的多种方法——Tampermonkey 油猴脚本，适用于电脑端。",
+        "equal": true
+      },
+      "jsonLd": {
+        "old": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Bilibili 直播去遮挡—移除马赛克蒙层",
+          "description": "Bilibili 直播页面去除马赛克蒙层的多种方法——Tampermonkey 油猴脚本，适用于电脑端。"
+        },
+        "new": {
+          "present": true,
+          "parsed": true,
+          "type": "BlogPosting",
+          "headline": "Bilibili 直播去遮挡—移除马赛克蒙层",
+          "description": "Bilibili 直播页面去除马赛克蒙层的多种方法——Tampermonkey 油猴脚本，适用于电脑端。"
+        }
+      },
+      "content": {
+        "bodySelector": ".custom-md",
+        "headingsAndAnchors": {
+          "oldCount": 5,
+          "newCount": 5,
+          "equal": true,
+          "firstDifference": null
+        },
+        "paragraphText": {
+          "oldCount": 10,
+          "newCount": 10,
+          "equal": true,
+          "firstDifference": null
+        },
+        "tableText": {
+          "oldCount": 0,
+          "newCount": 0,
+          "equal": true,
+          "firstDifference": null
+        },
+        "codeText": {
+          "oldCount": 2,
+          "newCount": 2,
+          "equal": true,
+          "firstDifference": null
+        },
+        "bodyImageCount": {
+          "old": 3,
+          "new": 3
+        },
+        "pageImageCount": {
+          "old": 4,
+          "new": 4
+        },
+        "oldBodyImages": [
+          {
+            "src": "/_astro/image.sZSrRI6q_1FrlTc.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/238506bd2c6a2a5cdc078e64096a1b911675846117.B02QdcYI_1SvnyU.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/965817623848663810dc1bdc534f62041675846117.DTxedJIr_ZEPvwI.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newBodyImages": [
+          {
+            "src": "/_generated/assets/aa000ce745141ac0.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/f710493c62819187.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/2c71060826247203.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldPageImages": [
+          {
+            "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/image.sZSrRI6q_1FrlTc.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/238506bd2c6a2a5cdc078e64096a1b911675846117.B02QdcYI_1SvnyU.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_astro/965817623848663810dc1bdc534f62041675846117.DTxedJIr_ZEPvwI.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "newPageImages": [
+          {
+            "src": "/_generated/assets/fcec1b5291b0b231.webp",
+            "alt": "Profile Image of the Author",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/aa000ce745141ac0.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/f710493c62819187.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          },
+          {
+            "src": "/_generated/assets/2c71060826247203.webp",
+            "alt": "alt text",
+            "existsInBuild": true
+          }
+        ],
+        "oldMissingLocalImages": [],
+        "newMissingLocalImages": [],
+        "oldExternalImages": 0,
+        "newExternalImages": 0
+      },
+      "reading": {
+        "oldVisibleMetadata": {
+          "words": 362,
+          "minutes": 2
+        },
+        "newContentIndex": {
+          "words": 362,
+          "minutes": 2
+        },
+        "wordsMatch": true,
+        "minutesMatch": true
+      },
+      "differences": []
+    }
+  ],
+  "coverage": {
+    "interactionsTested": false,
+    "notCovered": [
+      "Browser interaction, hash navigation, theme, search, TOC behavior, image lightbox and keyboard accessibility were not tested.",
+      "GitHub card runtime/API behavior and image alt text were not compared.",
+      "Static HTML comparison does not establish visual equivalence."
+    ]
+  }
+}

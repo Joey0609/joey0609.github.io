@@ -1,0 +1,13 @@
+import { index, route, type RouteConfig } from "@react-router/dev/routes";
+import contentIndex from "../generated/content-index.json";
+import { PAGE_SIZE } from "../constants/constants";
+
+export default [
+  index("routes/home.tsx"),
+  ...(contentIndex.posts.length > PAGE_SIZE ? [route(":page", "routes/home.tsx", { id: "paginated-home" })] : []),
+  route("posts/*", "routes/post.tsx"),
+  route("archive", "routes/archive.tsx"),
+  route("about", "routes/about.tsx"),
+  route("404", "routes/not-found.tsx"),
+  route("*", "routes/not-found.tsx", { id: "not-found" }),
+] satisfies RouteConfig;

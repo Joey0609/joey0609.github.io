@@ -1,103 +1,105 @@
-# 🍥Fuwari
+# 🍥 Fuwari
 
 # 你需要包含：https://minimal-light-theme.yliu.me/ 的内容
 # 你需要参考：http://fineday.vip/ 的内容
-基于 [Astro](https://astro.build) 开发的静态博客模板。
+
+本仓库源自 Astro 静态博客模板，目前站点由 React + TypeScript + React Router 静态预渲染构建。原模板与参考链接保留供后续维护者了解设计来源。
 
 [**🖥️在线预览**](https://joey0609.github.io)
 
 ![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
-## ✨ 功能特性
+> React 迁移与旧代码清理已完成，本地类型检查、生产构建和静态检查通过。验证范围与记录见 `docs/migration/REACT_UI_CHECKS.md`；本 README 不表示最新代码已部署到线上。连续 SVG 开场属于下一阶段。
 
-- [x] 基于 Astro 和 Tailwind CSS 开发
-- [x] 流畅的动画和页面过渡
-- [x] 亮色 / 暗色模式
-- [x] 自定义主题色和横幅图片
-- [x] 响应式设计
-- [ ] 评论
-- [x] 搜索
-- [x] 文内目录
+## ✨ 功能与迁移状态
 
-## 👀 要求
+博客的目标功能包括响应式文章列表与分页、亮色/暗色模式、主题色、横幅配置、文章搜索、文内目录、文章归档、RSS 和站点地图。评论功能目前未实现。
 
-- Node.js <= 22
-- pnpm <= 9
+当前构建入口使用 React 静态预渲染，仓库使用单一 `tsconfig.json`。`dev` 与 `dev:react` 均通过 `scripts/dev.mjs` 启动；`astro` 与 `verify:migration` 命令已移除，保留 `verify:static`。临时迁移 fixtures 和验证站已清理。滚动驱动开场尚未实现。
 
-## 🚀 使用方法 1
+## 👀 环境要求
 
-使用 [create-fuwari](https://github.com/L4Ph/create-fuwari) 在本地初始化项目。
+- Node.js 22.22 或更高版本（GitHub Actions 使用 Node 22）
+- pnpm 9（仓库锁文件使用 pnpm 9.14.4）
+
+从仓库根目录安装依赖：
 
 ```sh
-# npm
-npm create fuwari@latest
-
-# yarn
-yarn create fuwari
-
-# pnpm
-pnpm create fuwari@latest
-
-# bun
-bun create fuwari@latest
-
-# deno
-deno run -A npm:create-fuwari@latest
+pnpm install
 ```
 
-1. 通过配置文件 `src/config.ts` 自定义博客
-2. 执行 `pnpm new-post <filename>` 创建新文章，并在 `src/content/posts/` 目录中编辑
-3. 部署到 GitHub Pages：推送 main 分支后，GitHub Actions 会自动执行 `Biome Lint → Astro Check → Build → Deploy`。
+## 🚀 本地开发
 
-## 🚀 使用方法 2
+```sh
+pnpm dev
+```
 
-1. 使用此模板[生成新仓库](https://github.com/saicaca/fuwari/generate)或 Fork 此仓库
-2. 进行本地开发，Clone 新的仓库，执行 `pnpm install` 和 `pnpm add sharp` 以安装依赖  
-   - 若未安装 [pnpm](https://pnpm.io)，执行 `npm install -g pnpm`
-3. 通过配置文件 `src/config.ts` 自定义博客
-4. 执行 `pnpm new-post <filename>` 创建新文章，并在 `src/content/posts/` 目录中编辑
-5. 部署到 GitHub Pages：推送 main 分支后，GitHub Actions 会自动部署。
+`pnpm dev` 与 `pnpm dev:react` 都通过 `scripts/dev.mjs` 启动：先以开发模式编译内容，再启动 React Router 开发服务器。内容、图片、插件和站点配置变更会触发内容重建。
 
-## ⚙️ 文章 Frontmatter
+## 📝 配置与文章写作
+
+站点标题、语言、主题色、横幅、目录深度、站点地址和导航等配置位于 `src/config.ts`；相关配置类型位于 `src/types/config.ts`。
+
+使用现有脚本创建 Markdown 文章：
+
+```sh
+pnpm new-post 007_My_Post/My_Post
+```
+
+脚本会在 `src/content/posts/` 下创建 `.md` 文件及 Frontmatter 模板。将图片放在文章目录内，并通过相对路径引用；保存后开发服务器会重新编译内容。当前内容构建与生产文章清单面向 Markdown `.md`，不要把脚本接受 `.mdx` 扩展名当作 MDX 功能已启用。
+
+Frontmatter 示例：
 
 ```yaml
 ---
 title: My First Blog Post
-published: 2023-09-09
-description: This is the first post of my new Astro blog.
+published: 2026-10-17
+description: A short description of this post.
 image: ./cover.jpg
+showCover: true
 tags: [Foo, Bar]
-category: Front-end
+category: Tutorial
 draft: false
-lang: jp      # 仅当文章语言与 `config.ts` 中的网站语言不同时需要设置
+lang: en
 ---
+
+Write the article in Markdown here.
 ```
 
-## 🧞 指令
+`draft: true` 的文章不应进入生产文章、搜索和订阅输出；生产过滤行为仍以内容构建结果及验收记录为准。网站语言和文章语言使用项目当前支持的语言代码。
 
-下列指令均需要在项目根目录执行：
+## 🧪 验证与生产预览
 
-| Command                           | Action                            |
-|:----------------------------------|:----------------------------------|
-| `pnpm install` 并 `pnpm add sharp` | 安装依赖                              |
-| `pnpm dev`                        | 在 `localhost:4321` 启动本地开发服务器      |
-| `pnpm build`                      | 构建网站至 `./dist/`                   |
-| `pnpm preview`                    | 本地预览已构建的网站                        |
-| `pnpm new-post <filename>`        | 创建新文章                             |
-| `pnpm astro ...`                  | 执行 `astro add`, `astro check` 等指令 |
-| `pnpm astro --help`               | 显示 Astro CLI 帮助                   |
-| `pnpm format`                     | Biome 格式化所有源码                      |
-| `pnpm lint`                       | Biome 检查并自动修复 lint/格式问题           |
-| `pnpm check`                      | Astro 类型检查                         |
+常用命令如下，均从项目根目录运行：
 
-## 🎨 本地 Biome 代码检查
+| 命令 | 用途 |
+|:--|:--|
+| `pnpm check` | 运行当前默认 TypeScript 检查脚本 |
+| `pnpm check:react` | 检查 React 配置下的 TypeScript |
+| `pnpm build` | 编译内容、预渲染 React 页面、生成静态配套文件并构建 Pagefind 索引 |
+| `pnpm build:react` | React 构建的显式命令，与当前 `pnpm build` 的构建链路一致 |
+| `pnpm verify:static` | 检查静态路由与资源等构建产物 |
+| `pnpm preview` | 在本地以静态文件语义预览生产构建 |
+| `pnpm preview:react` | 生产静态预览的显式命令，与 `pnpm preview` 一致 |
+| `pnpm format` | Biome 格式化 `src` 源码 |
+| `pnpm lint` | Biome 检查并自动修复 `src` 中可修复的问题 |
 
-推送前在本地运行，避免 CI 失败：
+生产预览前先运行 `pnpm build`，然后运行 `pnpm preview`。预览默认地址为 `http://127.0.0.1:4173/`，可通过 `PORT` 环境变量更改端口。预览服务器直接读取构建好的目录，不使用 SPA fallback 掩盖缺失的静态路由。
+
+React Router 的预渲染路由来自生成的内容索引；静态站点文件和 Pagefind 索引也在构建阶段生成。构建输出目录为 `build/client/`，其中包含各页面 HTML、`404.html`、RSS、robots、sitemap、搜索索引及本地静态资源。静态验证只覆盖脚本所检查的产物，不能代替浏览器中的交互与性能验收。
+
+## 🚀 GitHub Pages
+
+GitHub Actions 在 `main` 的 push、针对 `main` 的 pull request 和手动触发时运行检查与构建。工作流将 `build/client/` 上传为 Pages artifact；只有非 pull request 且 ref 为 `main` 时才执行部署步骤。要确认某次部署结果，请查看 GitHub Actions 对应工作流运行及 Pages 状态；本 README 更新没有验证最新线上版本。
+
+## 📚 原模板与旧命令说明
+
+原模板提供了以下建站方式，可用于创建独立 Fuwari 项目：
 
 ```sh
-# 格式化所有源码
-pnpm format
-
-# lint 检查 + 自动修复（推荐，一步到位）
-pnpm lint
+npm create fuwari@latest
+# 或
+pnpm create fuwari@latest
 ```
+
+若从本仓库模板生成新仓库或 fork，请按上文使用 React 运行与构建命令。过去 README 中的 Astro CLI、Astro Check、`dist/` 输出目录和额外安装 Sharp 的步骤属于旧 Astro 工作流，不适用于当前 React Pages 构建。

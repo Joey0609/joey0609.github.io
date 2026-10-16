@@ -1,0 +1,1123 @@
+{
+  "generatedAt": "2026-10-16T11:25:31.584Z",
+  "gitHead": "80056136380d961a81e68803fe67c33ef6c4c386",
+  "astroVersionDeclared": "5.13.10",
+  "buildArtifactSource": "existing dist directory; not rebuilt by this baseline task",
+  "htmlPageCount": 9,
+  "pages": [
+    {
+      "path": "dist/about/index.html",
+      "title": "About - Joey's Blog",
+      "bytes": 65257,
+      "sha256": "a18a37ee83a9db21e3f9a29690e58fdddd7340cb74bb5c6c02010ca1962c0993",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 9,
+        "paragraphCount": 26,
+        "preCount": 0,
+        "imageCount": 64,
+        "images": [
+          {
+            "src": "https://img.shields.io/badge/C-00599C?style=flat&logo=c&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Lua-2C2D72?style=flat&logo=lua&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/ChatGPT-74AA9C?style=flat&logo=openai&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Claude-D97706?style=flat&logo=claude&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/DeepSeek-4F6BED?style=flat&logo=deepseek&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Anaconda-44A833?style=flat&logo=anaconda&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/MATLAB-0076A8?style=flat&logo=mathworks&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Vue.js-35495E?style=flat&logo=vue.js&logoColor=4FC08D",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Electron-47848F?style=flat&logo=electron&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/WPF-512BD4?style=flat&logo=dotnet&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/ROS2-22314E?style=flat&logo=ros&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/LVGL-20B2AA?style=flat&logo=lvgl&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Node.js-43853D?style=flat&logo=node.js&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chart.js&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/ECharts-AA344D?style=flat&logo=echarts&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/CanvasJS-00ACC1?style=flat&logo=javascript&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/STM32CubeMX-03234B?style=flat&logo=stmicroelectronics&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/ESP32-E7352C?style=flat&logo=espressif&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Arduino-00979D?style=flat&logo=arduino&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat&logo=raspberrypi&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Vivado-F01F30?style=flat&logo=amd&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Vitis-F01F30?style=flat&logo=amd&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Keil%20%CE%BCVision-394049?style=flat&logo=armkeil&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat&logo=androidstudio&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Git-E34F26?style=flat&logo=git&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/CMake-064F8C?style=flat&logo=cmake&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat&logo=visualstudio&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/CLion-000000?style=flat&logo=clion&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/PyCharm-000000?style=flat&logo=pycharm&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/WebStorm-000000?style=flat&logo=webstorm&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/SOLIDWORKS-FF0000?style=flat&logo=dassaultsystemes&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Cursor-000000?style=flat&logo=cursor&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/PowerShell-5391FE?style=flat&logo=powershell&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Terminal-4D4D4D?style=flat&logo=terminal&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Altium%20Designer-A5915F?style=flat&logo=altiumdesigner&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/%E5%98%89%E7%AB%8B%E5%88%9BEDA-0078D4?style=flat",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/MultiSim-FFCD00?style=flat&logo=nationalinstruments&logoColor=black",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Wireshark-1679A7?style=flat&logo=wireshark&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Bambu%20Studio-00AE42?style=flat&logo=bambulab&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://img.shields.io/badge/Photoshop-31A8FF?style=flat&logo=adobephotoshop&logoColor=white",
+            "existsInDist": null
+          },
+          {
+            "src": "https://streak-stats.demolab.com/?user=Joey0609&theme=transparent",
+            "existsInDist": null
+          }
+        ]
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "https://img.shields.io/badge/C-00599C?style=flat&logo=c&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Markdown-000000?style=flat&logo=markdown&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Lua-2C2D72?style=flat&logo=lua&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/ChatGPT-74AA9C?style=flat&logo=openai&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Claude-D97706?style=flat&logo=claude&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/DeepSeek-4F6BED?style=flat&logo=deepseek&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Anaconda-44A833?style=flat&logo=anaconda&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/MATLAB-0076A8?style=flat&logo=mathworks&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Vue.js-35495E?style=flat&logo=vue.js&logoColor=4FC08D",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Electron-47848F?style=flat&logo=electron&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/WPF-512BD4?style=flat&logo=dotnet&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/ROS2-22314E?style=flat&logo=ros&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/LVGL-20B2AA?style=flat&logo=lvgl&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Node.js-43853D?style=flat&logo=node.js&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chart.js&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/ECharts-AA344D?style=flat&logo=echarts&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/CanvasJS-00ACC1?style=flat&logo=javascript&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/STM32CubeMX-03234B?style=flat&logo=stmicroelectronics&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/ESP32-E7352C?style=flat&logo=espressif&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Arduino-00979D?style=flat&logo=arduino&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat&logo=raspberrypi&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Vivado-F01F30?style=flat&logo=amd&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Vitis-F01F30?style=flat&logo=amd&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Keil%20%CE%BCVision-394049?style=flat&logo=armkeil&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat&logo=androidstudio&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Git-E34F26?style=flat&logo=git&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/CMake-064F8C?style=flat&logo=cmake&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat&logo=visualstudio&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/CLion-000000?style=flat&logo=clion&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/PyCharm-000000?style=flat&logo=pycharm&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/WebStorm-000000?style=flat&logo=webstorm&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/SOLIDWORKS-FF0000?style=flat&logo=dassaultsystemes&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Cursor-000000?style=flat&logo=cursor&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/PowerShell-5391FE?style=flat&logo=powershell&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Terminal-4D4D4D?style=flat&logo=terminal&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Altium%20Designer-A5915F?style=flat&logo=altiumdesigner&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/%E5%98%89%E7%AB%8B%E5%88%9BEDA-0078D4?style=flat",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/MultiSim-FFCD00?style=flat&logo=nationalinstruments&logoColor=black",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Wireshark-1679A7?style=flat&logo=wireshark&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Bambu%20Studio-00AE42?style=flat&logo=bambulab&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://img.shields.io/badge/Photoshop-31A8FF?style=flat&logo=adobephotoshop&logoColor=white",
+          "existsInDist": null
+        },
+        {
+          "src": "https://streak-stats.demolab.com/?user=Joey0609&theme=transparent",
+          "existsInDist": null
+        }
+      ],
+      "pageImageCount": 65
+    },
+    {
+      "path": "dist/archive/index.html",
+      "title": "Archive - Joey's Blog",
+      "bytes": 47933,
+      "sha256": "491c3ce8e4ee2f3d9a6556767fb89618c9d94a221b1d91995e831e48ff39d904",
+      "article": {
+        "bodySelector": null,
+        "present": false,
+        "headingCount": 0,
+        "paragraphCount": 0,
+        "preCount": 0,
+        "imageCount": 0,
+        "images": []
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 1
+    },
+    {
+      "path": "dist/index.html",
+      "title": "Joey's Blog - Welcome to my personal blog!",
+      "bytes": 83770,
+      "sha256": "43a0ea7721a0cb71a731b89e19e855585cc4100777ad7e3dac84bd5904f14b97",
+      "article": {
+        "bodySelector": null,
+        "present": false,
+        "headingCount": 0,
+        "paragraphCount": 0,
+        "preCount": 0,
+        "imageCount": 0,
+        "images": []
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/cover.BlsqGnDS_ZALqw0.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/map_view.Dks4Q9M2_1zKGKe.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/cover.GZFkzEjv_AHUgx.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 4
+    },
+    {
+      "path": "dist/posts/001_gm220s_passwd/gm220s_passwd/index.html",
+      "title": "GM220S 超级管理员密码获取教程 - Joey's Blog",
+      "bytes": 72465,
+      "sha256": "c84ef986e9f2f6fca93241af51f19c0501f58179f96eb90f454cb36d57a700d9",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 8,
+        "paragraphCount": 27,
+        "preCount": 4,
+        "imageCount": 7,
+        "images": [
+          {
+            "src": "/_astro/4860d4102fd6ce13b2ef883f61f3b7a11675846117.B9utge_i_T1iD9.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/image.Cv-JC47U_SE0dV.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/04027728d8489f6fbf6197dc68d7f24d1675846117.DRQd7xJs_ad7ob.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/f8963f8aed63b67cfbcafdf094a47dbf1675846117.6UXqgk7T_1laUbe.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/3e6a55201dcb80fc4866b0c39ce36a5a1675846117.6Zww_jEk_12XFRa.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/7f32fb7616f1648800c8e6ec008493a11675846117.B3mh7oal_ZKdxQy.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/9962912dad6a644f1c309939a3307d581675846117.BVr82ydr_Z1uKCW8.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "001_gm220s_passwd",
+        "slug": "gm220s_passwd"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/cover.GZFkzEjv_AHUgx.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/4860d4102fd6ce13b2ef883f61f3b7a11675846117.B9utge_i_T1iD9.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/image.Cv-JC47U_SE0dV.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/04027728d8489f6fbf6197dc68d7f24d1675846117.DRQd7xJs_ad7ob.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/f8963f8aed63b67cfbcafdf094a47dbf1675846117.6UXqgk7T_1laUbe.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/3e6a55201dcb80fc4866b0c39ce36a5a1675846117.6Zww_jEk_12XFRa.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/7f32fb7616f1648800c8e6ec008493a11675846117.B3mh7oal_ZKdxQy.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/9962912dad6a644f1c309939a3307d581675846117.BVr82ydr_Z1uKCW8.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 9
+    },
+    {
+      "path": "dist/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/index.html",
+      "title": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案 - Joey's Blog",
+      "bytes": 79743,
+      "sha256": "a73e2877abd9a0adae8b7abafbd6b286f8ca978ffe5a9b77e1a39c941d3c4e0c",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 12,
+        "paragraphCount": 18,
+        "preCount": 5,
+        "imageCount": 4,
+        "images": [
+          {
+            "src": "/_astro/image.Bzl_cTuQ_Z1tUF2O.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/71503591c6363726f2f7eb3791597a611675846117.Danxpvj1_Z4JLL5.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/image-1.OktkEhY4_1FgXiP.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/80c11b2941fc1b20aecd6f01ea7edd4c1675846117.png@1192w.BHOKIDqS_1Uaisl.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "002_ubuntu_todesk_stuck",
+        "slug": "ubuntu_todesk_stuck"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/image.Bzl_cTuQ_Z1tUF2O.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/71503591c6363726f2f7eb3791597a611675846117.Danxpvj1_Z4JLL5.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/image-1.OktkEhY4_1FgXiP.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/80c11b2941fc1b20aecd6f01ea7edd4c1675846117.png@1192w.BHOKIDqS_1Uaisl.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 5
+    },
+    {
+      "path": "dist/posts/003_bilibili_mask_remove/bilibili_mask_remove/index.html",
+      "title": "Bilibili 直播去遮挡—移除马赛克蒙层 - Joey's Blog",
+      "bytes": 76668,
+      "sha256": "f8250c10f343df8b93fc609c0de8f630d43fe2fa4eae7e375a651152c1966716",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 5,
+        "paragraphCount": 13,
+        "preCount": 2,
+        "imageCount": 3,
+        "images": [
+          {
+            "src": "/_astro/image.sZSrRI6q_1FrlTc.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/238506bd2c6a2a5cdc078e64096a1b911675846117.B02QdcYI_1SvnyU.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/965817623848663810dc1bdc534f62041675846117.DTxedJIr_ZEPvwI.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "003_bilibili_mask_remove",
+        "slug": "bilibili_mask_remove"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/image.sZSrRI6q_1FrlTc.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/238506bd2c6a2a5cdc078e64096a1b911675846117.B02QdcYI_1SvnyU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/965817623848663810dc1bdc534f62041675846117.DTxedJIr_ZEPvwI.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 4
+    },
+    {
+      "path": "dist/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/index.html",
+      "title": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation - Joey's Blog",
+      "bytes": 60772,
+      "sha256": "51c00e2c54459daa3cef0b0d89dcba338242dbe96dcb7c081215214a71f4dab2",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 0,
+        "paragraphCount": 13,
+        "preCount": 0,
+        "imageCount": 3,
+        "images": [
+          {
+            "src": "/_astro/Test_platform_and_installation_setup.nthRv_Lk_Z1VxrrS.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/Indoor_Test.BRst5G8L_Z22DzbO.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/map_view.Dks4Q9M2_1zKGKe.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "004_realtime_footmounted_ins",
+        "slug": "real_time_foot_mounted_ins"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/Test_platform_and_installation_setup.nthRv_Lk_Z1VxrrS.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/Indoor_Test.BRst5G8L_Z22DzbO.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/map_view.Dks4Q9M2_1zKGKe.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 4
+    },
+    {
+      "path": "dist/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/index.html",
+      "title": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU - Joey's Blog",
+      "bytes": 62857,
+      "sha256": "a3d1648236de3b0dda4d19a5d55ee96959dbef098346c759048b5d82ae7e980e",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 0,
+        "paragraphCount": 13,
+        "preCount": 0,
+        "imageCount": 4,
+        "images": [
+          {
+            "src": "/_astro/data_transceive.BQmHsstO_Z1X1Qip.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/UWBIMU.Bwb1mGGT_1oWw2z.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/scenery_note.D24HqVFy_ZU2Uw8.webp",
+            "existsInDist": true
+          },
+          {
+            "src": "/_astro/real_test.ByWd72Wa_2d88zq.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "005_anchor_free_auto_alignment",
+        "slug": "anchor_free_auto_alignment"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/data_transceive.BQmHsstO_Z1X1Qip.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/UWBIMU.Bwb1mGGT_1oWw2z.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/scenery_note.D24HqVFy_ZU2Uw8.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/real_test.ByWd72Wa_2d88zq.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 5
+    },
+    {
+      "path": "dist/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/index.html",
+      "title": "自动玩 ChatGPT 生成图片时的贪吃蛇 - Joey's Blog",
+      "bytes": 62306,
+      "sha256": "be3e76e0df5ec6fd5e0ed9f0060c5cca26d71b0498690ebd7e88d2bfd1437422",
+      "article": {
+        "bodySelector": ".custom-md",
+        "present": true,
+        "headingCount": 4,
+        "paragraphCount": 13,
+        "preCount": 0,
+        "imageCount": 1,
+        "images": [
+          {
+            "src": "/_astro/screenshot.BHC_TEVb_1xd6mu.webp",
+            "existsInDist": true
+          }
+        ]
+      },
+      "routeSlugs": {
+        "collection": "006_chatgpt_game_autoplay",
+        "slug": "chatgpt_game_autoplay"
+      },
+      "pageImages": [
+        {
+          "src": "/_astro/avatar.Da8j6hhU_2hNGbU.webp",
+          "existsInDist": true
+        },
+        {
+          "src": "/_astro/screenshot.BHC_TEVb_1xd6mu.webp",
+          "existsInDist": true
+        }
+      ],
+      "pageImageCount": 2
+    }
+  ],
+  "posts": [
+    {
+      "source": "src/content/posts/001_GM220S_passwd/GM220S_passwd.md",
+      "knownSlug": null,
+      "title": "GM220S 超级管理员密码获取教程",
+      "matchingPage": "dist/posts/001_gm220s_passwd/gm220s_passwd/index.html"
+    },
+    {
+      "source": "src/content/posts/002_Ubuntu_Todesk_stuck/Ubuntu_Todesk_stuck.md",
+      "knownSlug": null,
+      "title": "树莓派 Ubuntu 22.04 — Todesk 连接卡 100% 解决方案",
+      "matchingPage": "dist/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/index.html"
+    },
+    {
+      "source": "src/content/posts/003_Bilibili_mask_remove/Bilibili_mask_remove.md",
+      "knownSlug": null,
+      "title": "Bilibili 直播去遮挡—移除马赛克蒙层",
+      "matchingPage": "dist/posts/003_bilibili_mask_remove/bilibili_mask_remove/index.html"
+    },
+    {
+      "source": "src/content/posts/004_RealTime_FootMounted_INS/Real_Time_Foot_Mounted_INS.md",
+      "knownSlug": null,
+      "title": "Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation",
+      "matchingPage": "dist/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/index.html"
+    },
+    {
+      "source": "src/content/posts/005_Anchor_Free_Auto_Alignment/Anchor_Free_Auto_Alignment.md",
+      "knownSlug": null,
+      "title": "Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU",
+      "matchingPage": "dist/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/index.html"
+    },
+    {
+      "source": "src/content/posts/006_ChatGPT_Game_AutoPlay/ChatGPT_Game_AutoPlay.md",
+      "knownSlug": null,
+      "title": "自动玩 ChatGPT 生成图片时的贪吃蛇",
+      "matchingPage": "dist/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/index.html"
+    }
+  ],
+  "discovery": {
+    "postSourceCount": 6,
+    "postHtmlMatchCount": 6
+  },
+  "feedsAndCrawlerFiles": [
+    {
+      "path": "dist/robots.txt",
+      "exists": true,
+      "bytes": 87
+    },
+    {
+      "path": "dist/rss.xml",
+      "exists": true,
+      "bytes": 33047
+    },
+    {
+      "path": "dist/sitemap-0.xml",
+      "exists": true,
+      "bytes": 1109
+    },
+    {
+      "path": "dist/sitemap-index.xml",
+      "exists": true,
+      "bytes": 189
+    }
+  ],
+  "staticAssetTotals": {
+    "scope": "Whole dist output, not first-load/first-view traffic; counts files by extension across all paths, including Pagefind bundles.",
+    "javascript": {
+      "count": 30,
+      "totalBytes": 422179
+    },
+    "css": {
+      "count": 8,
+      "totalBytes": 259813
+    },
+    "image": {
+      "count": 37,
+      "totalBytes": 18913103
+    },
+    "font": {
+      "count": 117,
+      "totalBytes": 1884052
+    },
+    "totalCount": 192,
+    "totalBytes": 21479147
+  },
+  "pagefindJson": [
+    {
+      "path": "dist/pagefind/pagefind-entry.json",
+      "readable": true,
+      "topLevelKeys": [
+        "version",
+        "languages",
+        "include_characters"
+      ],
+      "pageCount": null,
+      "recordCount": null,
+      "metaCount": null,
+      "version": "1.4.0",
+      "wasmLanguage": {
+        "en": {
+          "hash": "en_f6f3617692",
+          "wasm": "en",
+          "page_count": 7
+        }
+      }
+    }
+  ],
+  "extractionNotes": [
+    "HTML was parsed into a DOM with installed htmlparser2; nested elements were traversed structurally.",
+    "正文优先抽取 .custom-md，否则抽取 [data-pagefind-body]；首页、归档等无正文容器页面记录 bodyPresent=false。可见标题字段来源于 title[data-pagefind-meta=\"title\"]。",
+    "正文图片与全页图片分开记录。Local image URLs resolve against dist; external references have existsInDist=null (not network verified).",
+    "Pagefind JSON metadata is parsed directly; opaque binary .pf_index and fragment payloads are not decoded."
+  ],
+  "browserChecks": {
+    "performedBy": "main agent using production browser/API; not performed by baseline collector",
+    "http200Paths": [
+      "/",
+      "/about/",
+      "/archive/",
+      "/posts/001_gm220s_passwd/gm220s_passwd/",
+      "/posts/002_ubuntu_todesk_stuck/ubuntu_todesk_stuck/",
+      "/posts/003_bilibili_mask_remove/bilibili_mask_remove/",
+      "/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/",
+      "/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/",
+      "/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/",
+      "/rss.xml",
+      "/robots.txt",
+      "/sitemap-index.xml"
+    ],
+    "pagefindQueries": [
+      {
+        "query": "UWB",
+        "matches": 2,
+        "matchedContent": [
+          "005 article",
+          "About"
+        ]
+      },
+      {
+        "query": "Telnet",
+        "matches": 1,
+        "matchedContent": [
+          "001 article"
+        ]
+      },
+      {
+        "query": "ChatGPT",
+        "matches": 1,
+        "matchedContent": [
+          "006 article"
+        ]
+      },
+      {
+        "query": "自动玩",
+        "matches": 1,
+        "matchedContent": [
+          "006 article"
+        ]
+      },
+      {
+        "query": "贪吃蛇",
+        "matches": 0
+      },
+      {
+        "query": "自动玩 ChatGPT 生成图片时的贪吃蛇",
+        "matches": 1,
+        "matchedContent": [
+          "006 article"
+        ]
+      },
+      {
+        "query": "zzqqxxvvnonexistent",
+        "matches": 0
+      }
+    ],
+    "note": "The zero result for the Chinese phrase 贪吃蛇 is an observed baseline search limitation.",
+    "rssXml": {
+      "parseStatus": "no errors",
+      "itemCount": 6
+    }
+  }
+}

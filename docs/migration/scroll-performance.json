@@ -1,0 +1,24 @@
+{
+  "checkedOn": "2026-10-17",
+  "environment": "Windows 10, Chrome 155, Codex in-app browser; no CPU throttling",
+  "method": "Production article in same-origin iframe, requestAnimationFrame scroll from top to bottom and back over 8 seconds. PerformanceObserver longtask entries collected in iframe. Temporary measurement harness is excluded from production source.",
+  "route": "/posts/006_chatgpt_game_autoplay/chatgpt_game_autoplay/",
+  "durationMs": 8000.1,
+  "samples": 476,
+  "medianMs": 16.7,
+  "p95Ms": 16.9,
+  "maxMs": 49.9,
+  "framesOver50": 0,
+  "framesOver50Percent": 0,
+  "longTasks": [],
+  "layoutMeasurements": 2237,
+  "indicatorStyleMutations": 109,
+  "articleHeadings": 4,
+  "viewport": { "width": 1784, "height": 720 },
+  "tocVisible": true,
+  "limitations": [
+    "Single desktop runtime and single article; no real mobile device result.",
+    "Measurements include harness scroll calls and instrumentation overhead.",
+    "This is a frame and long-task sample, not a Chrome DevTools timeline trace or proof of every animation."
+  ]
+}

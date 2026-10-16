@@ -1,7 +1,6 @@
 {
   "$schema": "https://frontmatter.codes/frontmatter.schema.json",
-  "frontMatter.framework.id": "astro",
-  "frontMatter.preview.host": "http://localhost:4321",
+  "frontMatter.preview.host": "http://localhost:5173",
   "frontMatter.content.publicFolder": "public",
   "frontMatter.content.pageFolders": [
     {
@@ -58,7 +57,7 @@
         },
         {
           "title": "language",
-          "name": "language",
+          "name": "lang",
           "type": "string"
         }
       ]

@@ -8,6 +8,7 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
+	siteUrl: "https://joey0609.github.io/", // 站点正式网址，用于订阅、SEO 和站点地图
 	title: "Joey's Blog",
 	subtitle: "Welcome to my personal blog!",
 	lang: "en", // 语言代码，例如 'en', 'zh_CN', 'ja' 等
@@ -77,7 +78,7 @@ export const licenseConfig: LicenseConfig = {
 };
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	// 注意：某些样式（如背景色）会被覆盖，请参阅 astro.config.mjs 文件
+	// 背景和按钮样式由 scripts/content/build.ts 与 src/styles/expressive-code.css 统一配置
 	// 请选择深色主题，因为此博客主题目前仅支持深色背景
 	theme: "github-dark",
 };
