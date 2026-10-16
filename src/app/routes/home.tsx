@@ -5,6 +5,7 @@ import { PAGE_SIZE } from "../../constants/constants";
 import { PostCard } from "../../ui/PostCard";
 import { pageMeta } from "../../lib/seo";
 import { Icon } from "../../ui/Icon";
+import { useI18n } from "../../i18n/LocaleProvider";
 
 export function loader({ params }: LoaderFunctionArgs) {
   const page = params.page ? Number(params.page) : 1;
@@ -17,6 +18,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   return pageMeta(page > 1 ? `Page ${page}` : undefined, undefined, page > 1 ? `/${page}/` : "/");
 };
 export default function HomePage() {
+  const { text } = useI18n();
   const { posts, page, totalPages } = useLoaderData<typeof loader>();
-  return <><h1 className="sr-only">Latest articles</h1><div className="ui-post-list">{posts.map(post => <PostCard key={post.slug} post={post} />)}</div>{!posts.length && <section className="ui-card ui-empty">No articles yet.</section>}<nav className="ui-pagination" aria-label="Pagination"><Link to={page <= 2 ? "/" : `/${page - 1}/`} aria-disabled={page === 1} tabIndex={page === 1 ? -1 : undefined} className={page === 1 ? "disabled" : ""}><Icon name="chevronLeft" /><span className="sr-only">Previous page</span></Link>{Array.from({ length: totalPages }, (_, i) => i + 1).map(number => <Link key={number} to={number === 1 ? "/" : `/${number}/`} aria-current={number === page ? "page" : undefined}>{number}</Link>)}<Link to={`/${page + 1}/`} aria-disabled={page === totalPages} tabIndex={page === totalPages ? -1 : undefined} className={page === totalPages ? "disabled" : ""}><Icon name="chevronRight" /><span className="sr-only">Next page</span></Link></nav></>;
+  return <><h1 className="sr-only">{text("最新文章", "最新文章", "Latest articles")}</h1><div className="ui-post-list">{posts.map(post => <PostCard key={post.slug} post={post} />)}</div>{!posts.length && <section className="ui-card ui-empty">{text("暂无文章。", "暫無文章。", "No articles yet.")}</section>}<nav className="ui-pagination" aria-label={text("分页", "分頁", "Pagination")}><Link to={page <= 2 ? "/" : `/${page - 1}/`} aria-disabled={page === 1} tabIndex={page === 1 ? -1 : undefined} className={page === 1 ? "disabled" : ""}><Icon name="chevronLeft" /><span className="sr-only">{text("上一页", "上一頁", "Previous page")}</span></Link>{Array.from({ length: totalPages }, (_, i) => i + 1).map(number => <Link key={number} to={number === 1 ? "/" : `/${number}/`} aria-current={number === page ? "page" : undefined}>{number}</Link>)}<Link to={`/${page + 1}/`} aria-disabled={page === totalPages} tabIndex={page === totalPages ? -1 : undefined} className={page === totalPages ? "disabled" : ""}><Icon name="chevronRight" /><span className="sr-only">{text("下一页", "下一頁", "Next page")}</span></Link></nav></>;
 }

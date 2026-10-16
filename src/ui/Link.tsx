@@ -1,9 +1,12 @@
 import { forwardRef } from "react";
-import { Link as RouterLink, type LinkProps } from "react-router";
+import { Link as RouterLink, useLocation, useResolvedPath, type LinkProps } from "react-router";
 
-// 保持真实 href，并启用浏览器共享元素过渡。
+// 侧栏切换使用真实布局动画，避免浏览器旧快照盖在收缩中的侧栏上。
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props, ref) {
-  return <RouterLink ref={ref} viewTransition {...props} />;
+  const location = useLocation();
+  const target = useResolvedPath(props.to, { relative: props.relative });
+  const changesSidebar = /^\/project(?:\/|$)/.test(location.pathname) !== /^\/project(?:\/|$)/.test(target.pathname);
+  return <RouterLink ref={ref} {...props} viewTransition={!changesSidebar && (props.viewTransition ?? true)} />;
 });
 
 export function postTransitionName(slug: string) {

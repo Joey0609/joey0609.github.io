@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
 	siteUrl: "https://joey0609.github.io/", // 站点正式网址，用于订阅、SEO 和站点地图
 	title: "Joey's Blog",
 	subtitle: "Welcome to my personal blog!",
-	lang: "en", // 语言代码，例如 'en', 'zh_CN', 'ja' 等
+	lang: "zh_CN", // 仅支持 zh_CN、zh_TW、en，默认简体中文
 	themeColor: {
 		hue: 250, // 主题色默认色相，范围 0 到 360。例如：红色: 0, 青色: 200, 蓝色: 250, 粉色: 345
 		fixed: false, // 隐藏主题色选择器，访客无法更改
@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		LinkPreset.Archive,
+		LinkPreset.Project,
 		LinkPreset.About,
 		{
 			name: "GitHub",
@@ -56,7 +56,7 @@ export const navBarConfig: NavBarConfig = {
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar.jpg", // 相对于 /src 目录。如果以 '/' 开头则相对于 /public 目录
 	name: "Joey0609",
-	bio: "Per aspera ad astra.寻此苦旅，终抵群星。",
+	bio: "Per aspera ad astra.\n寻此苦旅，终抵群星。",
 	links: [
 		{
 			name: "Email",
@@ -82,3 +82,4 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 	// 请选择深色主题，因为此博客主题目前仅支持深色背景
 	theme: "github-dark",
 };
+

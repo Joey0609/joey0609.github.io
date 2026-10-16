@@ -33,15 +33,18 @@ img { max-width: 100%; }
 .ui-icon-button:active { transform: scale(.95); }
 .ui-menu-toggle { display: none; }
 .ui-mobile-nav { display: none; }
-.ui-grid { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; gap: 1rem; margin-top: 1rem; }
+.ui-grid { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); align-items: start; gap: 1rem; margin-top: 1rem; transition: grid-template-columns 480ms cubic-bezier(.4, 0, .2, 1), column-gap 480ms cubic-bezier(.4, 0, .2, 1); }
+.ui-sidebar-slot { min-width: 0; overflow: clip; opacity: 1; visibility: visible; transition: opacity 360ms ease, visibility 0s; }
 .ui-main { min-width: 0; position: relative; outline: none; }
 .ui-card { border-radius: 1rem; background: var(--card-bg); }
-.ui-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+.ui-sidebar { display: flex; flex-direction: column; gap: 1rem; width: 17.5rem; }
+.ui-grid-project { grid-template-columns: 0rem minmax(0, 1fr); column-gap: 0; }
+.ui-grid-project .ui-sidebar-slot { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 300ms ease, visibility 0s 480ms; }
 .ui-profile { padding: .75rem .75rem 1.25rem; text-align: center; }
 .ui-profile-image { display: block; width: 100%; aspect-ratio: 1; border-radius: .75rem; object-fit: cover; }
 .ui-profile h2 { margin: 1rem 0 .4rem; font-size: 1.25rem; font-weight: 700; }
 .ui-profile-rule { display: block; height: .25rem; width: 1.5rem; border-radius: 1rem; margin: 0 auto .6rem; background: var(--primary); }
-.ui-profile p { color: #a3a3a3; line-height: 1.6; margin: 0 .4rem .9rem; }
+.ui-profile p { color: #a3a3a3; line-height: 1.6; margin: 0 .4rem .9rem; white-space: pre-line; }
 .ui-social-links { display: flex; gap: .5rem; justify-content: center; }
 .ui-social-links a { display: inline-flex; justify-content: center; align-items: center; width: 2.5rem; height: 2.5rem; padding: 0; line-height: 1; border-radius: .65rem; background: var(--btn-regular-bg); color: var(--btn-content); }
 .ui-widget { padding: 1.15rem; }
@@ -74,6 +77,10 @@ img { max-width: 100%; }
 .dark .ui-reading-time { color: rgb(255 255 255 / .3); }
 .ui-post-cover { width: 28%; min-width: 10rem; overflow: hidden; position: relative; margin: .75rem .75rem .75rem 0; border-radius: .75rem; }
 .ui-post-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+/* 桌面端封面不参与卡片高度计算，由文字内容和卡片最小高度撑起布局。 */
+@media (min-width: 768px) {
+  .ui-post-cover img { position: absolute; inset: 0; display: block; }
+}
 .ui-post-cover:hover img { transform: scale(1.04); }
 .ui-post-cover-overlay { position: absolute; inset: 0; background: transparent; transition: background-color .2s; pointer-events: none; }
 .ui-post-cover:hover .ui-post-cover-overlay { background: rgb(0 0 0 / .3); }
@@ -183,7 +190,6 @@ img { max-width: 100%; }
 .ui-navigation-progress { position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--primary); animation: ui-pulse .8s ease-in-out infinite alternate; }
 @keyframes ui-pulse { from { opacity: .35 } to { opacity: 1 } }
 .ui-header { view-transition-name: site-header; }
-.ui-sidebar { view-transition-name: site-sidebar; }
 ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: cubic-bezier(.22, 1.08, .36, 1); }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: ui-page-reveal 280ms cubic-bezier(.2, .8, .2, 1) both; }
@@ -199,7 +205,10 @@ img { max-width: 100%; }
 @media (max-width: 1100px) { .ui-site { --ui-width: 100%; } .ui-desktop-nav a { padding-inline: .5rem; } .ui-search-input { width: 8rem; } }
 @media (max-width: 1023.98px) {
   .ui-grid { grid-template-columns: minmax(0, 1fr); }
-  .ui-sidebar { grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .ui-sidebar-slot { grid-row: 2; display: grid; grid-template-rows: 1fr; transition: grid-template-rows 480ms cubic-bezier(.4, 0, .2, 1), opacity 360ms ease, visibility 0s; }
+  .ui-sidebar { min-height: 0; overflow: hidden; width: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .ui-grid-project { row-gap: 0; }
+  .ui-grid-project .ui-sidebar-slot { grid-template-rows: 0fr; transition: grid-template-rows 480ms cubic-bezier(.4, 0, .2, 1), opacity 300ms ease, visibility 0s 480ms; }
   .ui-profile { grid-row: span 2; }
   .ui-profile-image { max-height: 17rem; width: 100%; }
   .ui-search-desktop { display: none; }
@@ -257,3 +266,26 @@ img { max-width: 100%; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .001ms !important; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+.ui-language-control { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: .7rem; color: var(--ui-text); }
+@media (max-width: 479.98px) {
+  .ui-header { flex-wrap: wrap; }
+  .ui-brand { gap: .25rem; font-size: .8rem; }
+  .ui-header-actions .ui-icon-button, .ui-language-control { width: 2.25rem; min-width: 2.25rem; }
+}
+@media (max-width: 359.98px) {
+  .ui-brand span { max-width: 4.2rem; white-space: normal; line-height: 1.15; }
+}
+@media (min-width: 768px) and (max-width: 899.98px) {
+  .ui-desktop-nav { display: none; }
+  .ui-menu-toggle { display: inline-flex; }
+}
+
+/* 主题与语言共用紧凑的菜单行和选中态。 */
+.ui-theme-mode-popover, .ui-language-popover { padding: .35rem; }
+.ui-theme-mode-popover .ui-popover-item, .ui-language-popover .ui-popover-item { padding: .45rem .75rem; min-height: 2.5rem; line-height: 1.4; }
+.ui-language-popover { min-width: 10rem; }
+.ui-language-symbol { font-size: 1.1rem; font-weight: 500; line-height: 1; }
+.ui-language-symbol > span { font-size: .75rem; margin-left: -.15rem; }
+.ui-language-control:has(.ui-language-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: 100%; }
+

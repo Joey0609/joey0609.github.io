@@ -6,7 +6,7 @@ import { pageMeta } from "../../lib/seo";
 export function meta() { return pageMeta("Archive", "Browse articles by year, category and tag.", "/archive/"); }
 import type { PostSummary } from "../../lib/content-types";
 import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
+import { useI18n } from "../../i18n/LocaleProvider";
 
 export function loader() {
 	return { posts: contentIndex.posts };
@@ -18,6 +18,7 @@ interface PostGroup {
 }
 
 export default function ArchivePage() {
+	const { i18n, text } = useI18n();
 	const { posts } = useLoaderData<typeof loader>();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const [mounted, setMounted] = useState(false);
@@ -144,7 +145,7 @@ export default function ArchivePage() {
 							key={`${tag}-${index}`}
 							type="button"
 							className="ui-filter-chip"
-							aria-label={`Remove tag ${tag}`}
+							aria-label={text(`移除标签 ${tag}`, `移除標籤 ${tag}`, `Remove tag ${tag}`)}
 							onClick={() => removeTag(index)}
 						>
 							#{tag} ×
@@ -152,13 +153,13 @@ export default function ArchivePage() {
 					))}
 					{(selectedTags.length > 0 || selectedCategories.length > 0 || uncategorized) && (
 						<button type="button" className="ui-muted" onClick={clearFilters}>
-							Clear filters
+							{text("清除筛选", "清除篩選", "Clear filters")}
 						</button>
 					)}
 			</div>
 
 			{filteredPosts.length === 0 ? (
-				<p className="ui-card ui-muted">No posts found.</p>
+				<p className="ui-card ui-muted">{text("没有找到文章。", "找不到文章。", "No posts found.")}</p>
 			) : (
 				<div className="ui-card ui-archive-list">
 					{groups.map((group: PostGroup) => (

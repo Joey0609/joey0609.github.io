@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { siteConfig } from "@/config";
 import type { Heading } from "../../lib/content-types";
+import { useI18n } from "../../i18n/LocaleProvider";
 
 type Props = { headings: Heading[] };
 type Indicator = { top: number; height: number } | null;
@@ -12,6 +13,7 @@ function removeTrailingHash(text: string) {
 }
 
 export function TableOfContents({ headings }: Props) {
+	const { text } = useI18n();
 	const reduceMotion = useReducedMotion();
 	const navRef = useRef<HTMLElement>(null);
 	const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -117,8 +119,8 @@ export function TableOfContents({ headings }: Props) {
 	if (!siteConfig.toc.enable || visibleHeadings.length === 0) return null;
 
 	return (
-		<nav className="ui-toc" aria-label="Table of contents" ref={navRef}>
-			<div className="ui-toc-label">On this page</div>
+		<nav className="ui-toc" aria-label={text("目录", "目錄", "Table of contents")} ref={navRef}>
+			<div className="ui-toc-label">{text("本页内容", "本頁內容", "On this page")}</div>
 			<div className="ui-toc-links">
 				{indicator && (
 					<motion.div

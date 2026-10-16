@@ -9,18 +9,18 @@ import {
 
 import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
 import { siteConfig } from "@/config";
-import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
+import { useI18n } from "@/i18n/LocaleProvider";
 import { Icon } from "../../ui/Icon";
 import { useTheme, type ThemeMode } from "./ThemeProvider";
 
-const modes: { value: ThemeMode; key: I18nKey; icon: string }[] = [
-	{ value: LIGHT_MODE, key: I18nKey.lightMode, icon: "sun" },
-	{ value: DARK_MODE, key: I18nKey.darkMode, icon: "moon" },
-	{ value: AUTO_MODE, key: I18nKey.systemMode, icon: "system" },
+const modes: { value: ThemeMode; label: (text: (zhCN: string, zhTW: string, en: string) => string) => string; icon: string }[] = [
+	{ value: LIGHT_MODE, label: (text) => text("浅色模式", "淺色模式", "Light mode"), icon: "sun" },
+	{ value: DARK_MODE, label: (text) => text("深色模式", "深色模式", "Dark mode"), icon: "moon" },
+	{ value: AUTO_MODE, label: (text) => text("跟随系统", "跟隨系統", "System mode"), icon: "system" },
 ];
 
 export function ThemeControls() {
+	const { text } = useI18n();
 	const { mode, setMode, hue, setHue, resetHue } = useTheme();
 	const reduceMotion = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
@@ -143,7 +143,7 @@ export function ThemeControls() {
 						ref={colorTriggerRef}
 						className="ui-icon-button"
 						type="button"
-						aria-label={i18n(I18nKey.themeColor)}
+						aria-label={text("主题颜色", "主題色彩", "Theme color")}
 						aria-haspopup="dialog"
 						aria-expanded={colorOpen}
 						onClick={() => {
@@ -158,18 +158,18 @@ export function ThemeControls() {
 							<motion.div
 								className="ui-popover ui-theme-color-popover"
 								role="dialog"
-								aria-label={i18n(I18nKey.themeColor)}
+								aria-label={text("主题颜色", "主題色彩", "Theme color")}
 								{...panelMotion}
 							>
 								<div className="ui-theme-color-heading">
 									<div className="ui-theme-color-label-group">
 										<label className="ui-theme-color-title" htmlFor="theme-hue">
-											{i18n(I18nKey.themeColor)}
+											{text("主题颜色", "主題色彩", "Theme color")}
 										</label>
 										<button
 											className={`ui-theme-reset-button${defaultHue ? " ui-theme-reset-hidden" : ""}`}
 											type="button"
-											aria-label="Reset to Default"
+											aria-label={text("恢复默认", "還原預設", "Reset to default")}
 											aria-hidden={defaultHue}
 											tabIndex={defaultHue ? -1 : 0}
 											disabled={defaultHue}
@@ -189,7 +189,7 @@ export function ThemeControls() {
 									max={360}
 									step={5}
 									value={hue}
-									aria-label={i18n(I18nKey.themeColor)}
+									aria-label={text("主题色", "主題色", "Theme Color")}
 									onChange={(event) => setHue(Number(event.currentTarget.value))}
 								/>
 							</motion.div>
@@ -207,8 +207,8 @@ export function ThemeControls() {
 					ref={modeTriggerRef}
 					className="ui-icon-button"
 					type="button"
-					aria-label="Light/Dark Mode"
-					title={i18n(activeMode.key)}
+					aria-label={text("浅色/深色模式", "淺色/深色模式", "Light/dark mode")}
+					title={activeMode.label(text)}
 					aria-haspopup="menu"
 					aria-expanded={modeOpen}
 					onKeyDown={handleModeTriggerKeyDown}
@@ -221,7 +221,7 @@ export function ThemeControls() {
 						<motion.div
 							className="ui-popover ui-theme-mode-popover"
 							role="menu"
-							aria-label="Color theme"
+							aria-label={text("颜色主题", "色彩主題", "Color theme")}
 							onKeyDown={handleModeMenuKeyDown}
 							{...panelMotion}
 						>
@@ -242,7 +242,7 @@ export function ThemeControls() {
 									}}
 								>
 									<Icon name={item.icon} />
-									<span>{i18n(item.key)}</span>
+									<span>{item.label(text)}</span>
 								</button>
 							))}
 						</motion.div>
@@ -252,3 +252,4 @@ export function ThemeControls() {
 		</div>
 	);
 }
+

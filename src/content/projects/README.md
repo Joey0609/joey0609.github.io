@@ -1,0 +1,19 @@
+# 项目内容
+
+在此目录中为每个项目添加一个 Markdown 文件。项目列表发布在 `/project/`。例如，`sample.md` 对应 `/project/sample/`；子目录会生成嵌套 slug。
+
+支持以下 frontmatter：
+
+```yaml
+title: 项目名称
+published: 2025-01-01
+updated: 2025-02-01 # optional
+draft: false # optional, defaults to false
+description: 项目简介 # optional
+image: ./cover.png # optional, 图片路径相对于当前 Markdown 文件
+showCover: true # optional, defaults to true
+lang: zh_CN # optional
+slug: custom-path # optional, overrides the file-derived slug
+```
+
+正文使用与文章相同的 Markdown 功能和编译流程。项目与文章分别索引，不支持标签或分类字段。`page` 和以 `page/` 开头的 slug 为分页保留，不能用于项目。

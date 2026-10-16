@@ -3,6 +3,7 @@ import { Icon } from "./Icon";
 
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+import { useI18n } from "@/i18n/LocaleProvider";
 import type { PostSummary } from "@/lib/content-types";
 
 function formatDate(value: string): string {
@@ -21,6 +22,8 @@ function categoryToArchiveQuery(category: string): string {
 }
 
 export function PostMeta({ post }: { post: PostSummary }) {
+  const { i18n, text } = useI18n();
+  const project = post.url.startsWith("/project/");
 	const hasDistinctUpdate = Boolean(post.updated && post.updated !== post.published);
 	return (
 		<div className="ui-post-meta">
@@ -40,18 +43,18 @@ export function PostMeta({ post }: { post: PostSummary }) {
 				</div>
 			)}
 
-			<div className="ui-meta-category">
+			{!project && <div className="ui-meta-category">
 				<span className="meta-icon"><Icon name="book" /></span>
 				<Link
 					to={{ pathname: "/archive/", search: categoryToArchiveQuery(post.category) }}
-					aria-label={`View all posts in the ${post.category || i18n(I18nKey.uncategorized)} category`}
+					aria-label={`${text("查看分类：", "查看分類：", "Category: ")}${post.category || i18n(I18nKey.uncategorized)}`}
 					className="link-lg transition text-50 text-sm font-medium hover:text-[var(--primary)] whitespace-nowrap"
 				>
 					{post.category || i18n(I18nKey.uncategorized)}
 				</Link>
-			</div>
+			</div>}
 
-			<div className="ui-meta-tags">
+			{!project && <div className="ui-meta-tags">
 				<span className="meta-icon"><Icon name="tag" /></span>
 				<div className="ui-meta-tag-list">
 					{post.tags.length > 0 ? (
@@ -60,18 +63,19 @@ export function PostMeta({ post }: { post: PostSummary }) {
 								{index > 0 && <span className="ui-meta-tag-divider" aria-hidden="true">/</span>}
 								<Link
 									to={{ pathname: "/archive/", search: `?tag=${encodeURIComponent(tag.trim())}` }}
-									aria-label={`View all posts with the ${tag.trim()} tag`}
-									className="link-lg transition text-50 text-sm font-medium hover:text-[var(--primary)] whitespace-nowrap"
+									aria-label={`${text("查看标签：", "查看標籤：", "Tag: ")}${tag.trim()}`}
+									className="link-lg transition text-50 text-[.875rem] leading-none font-medium hover:text-[var(--primary)] whitespace-nowrap"
 								>
 									{tag.trim()}
 								</Link>
 							</span>
 						))
 					) : (
-						<span className="text-50 text-sm font-medium">{i18n(I18nKey.noTags)}</span>
+						<span className="text-50 text-[.875rem] leading-none font-medium">{i18n(I18nKey.noTags)}</span>
 					)}
 				</div>
-			</div>
+			</div>}
 		</div>
 	);
 }
+

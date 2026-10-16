@@ -42,8 +42,16 @@ export interface CompiledPost extends PostSummary {
   headings: Heading[];
 }
 
+// 项目独立存储和路由；标签与分类固定为空以便复用文章卡片展示类型。
+export type ProjectSummary = PostSummary;
+export interface CompiledProject extends ProjectSummary {
+	html: string;
+	headings: Heading[];
+}
+
 export interface ContentIndex {
   posts: PostSummary[];
+  projects: ProjectSummary[];
   about: { title: string; contentFile: string };
   profileImage?: ImageAsset;
   bannerImage?: ImageAsset;

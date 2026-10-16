@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Link } from "../../ui/Link";
 import { Icon } from "../../ui/Icon";
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "../../i18n/LocaleProvider";
 
 type SearchItem = {
 	url: string;
@@ -64,6 +65,7 @@ async function searchFallback(query: string): Promise<SearchItem[]> {
 }
 
 export function Search() {
+	const { text } = useI18n();
 	const reduceMotion = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const mobileButtonRef = useRef<HTMLButtonElement>(null);
@@ -164,8 +166,8 @@ export function Search() {
 					className="ui-search-input"
 					type="search"
 					value={keyword}
-					placeholder="Search"
-					aria-label="Search"
+					placeholder={text("搜索", "搜尋", "Search")}
+					aria-label={text("搜索", "搜尋", "Search")}
 					aria-expanded={showPanel}
 					autoComplete="off"
 					onFocus={() => setOpen(true)}
@@ -176,7 +178,7 @@ export function Search() {
 				ref={mobileButtonRef}
 				className="ui-icon-button ui-search-mobile-button"
 				type="button"
-				aria-label="Open search"
+				aria-label={text("打开搜索", "開啟搜尋", "Open search")}
 				aria-expanded={mobileOpen}
 				onClick={openMobile}
 			>
@@ -187,7 +189,7 @@ export function Search() {
 					<motion.section
 						className="ui-search-panel"
 						role="dialog"
-						aria-label="Search results"
+						aria-label={text("搜索结果", "搜尋結果", "Search results")}
 						initial={reduceMotion ? false : { opacity: 0, y: -6, scale: 0.97 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: -4, scale: 0.98 }}
@@ -200,21 +202,21 @@ export function Search() {
 								className="ui-search-input"
 								type="search"
 								value={keyword}
-								placeholder="Search"
-								aria-label="Search"
+								placeholder={text("搜索", "搜尋", "Search")}
+								aria-label={text("搜索", "搜尋", "Search")}
 								autoComplete="off"
 								onChange={(event) => setKeyword(event.currentTarget.value)}
 							/>
-							<button className="ui-icon-button" type="button" aria-label="Close search" onClick={() => {
+							<button className="ui-icon-button" type="button" aria-label={text("关闭搜索", "關閉搜尋", "Close search")} onClick={() => {
 								setOpen(false);
 								setMobileOpen(false);
 								mobileButtonRef.current?.focus();
 							}}><Icon name="close" size={20} /></button>
 						</div>
 						<div className="ui-search-results" aria-live="polite" aria-busy={loading}>
-							{loading ? <p role="status">Searching…</p> : null}
-							{error ? <p role="alert">Search is unavailable. Please try again.</p> : null}
-							{!loading && !error && keyword.trim() && results.length === 0 ? <p>No results found.</p> : null}
+							{loading ? <p role="status">{text("正在搜索…", "正在搜尋…", "Searching…")}</p> : null}
+							{error ? <p role="alert">{text("搜索暂不可用，请重试。", "搜尋暫時無法使用，請重試。", "Search is unavailable. Please try again.")}</p> : null}
+							{!loading && !error && keyword.trim() && results.length === 0 ? <p>{text("没有找到结果。", "找不到結果。", "No results found.")}</p> : null}
 							{!loading && results.map((item) => (
 								<Link className="ui-search-result" to={item.url} key={`${item.url}:${item.title}`} onClick={() => {
 									setOpen(false);

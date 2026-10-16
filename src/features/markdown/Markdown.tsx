@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type PhotoSwipeLightbox from "photoswipe/lightbox";
 
 import type { ImageAsset } from "../../lib/content-types";
+import { useI18n } from "../../i18n/LocaleProvider";
 
 type MarkdownProps = {
 	html: string;
@@ -31,7 +32,9 @@ function getHashHeading(root: HTMLElement): HTMLElement | null {
 	) ?? null;
 }
 
-export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownProps) {
+export function Markdown({ html, cover, coverAlt }: MarkdownProps) {
+	const { text: localize, locale } = useI18n();
+	const resolvedCoverAlt = coverAlt ?? localize("文章封面", "文章封面", "Article cover");
 	const rootRef = useRef<HTMLElement>(null);
 	const liveRef = useRef<HTMLSpanElement>(null);
 
@@ -72,7 +75,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 				const previousTimer = copyTimers.get(button);
 				if (previousTimer) clearTimeout(previousTimer);
 				button.classList.add("success");
-				reportCopyStatus("Code copied to clipboard.");
+				reportCopyStatus(localize("代码已复制到剪贴板。", "程式碼已複製到剪貼簿。", "Code copied to clipboard."));
 				const timer = setTimeout(() => {
 					button.classList.remove("success");
 					copyTimers.delete(button);
@@ -80,7 +83,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 				copyTimers.set(button, timer);
 			} catch {
 				if (disposed) return;
-				reportCopyStatus("Could not copy code. Please select and copy it manually.");
+				reportCopyStatus(localize("无法复制代码，请手动选择并复制。", "無法複製程式碼，請手動選取並複製。", "Could not copy code. Please select and copy it manually."));
 			}
 		};
 
@@ -101,6 +104,9 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 						hideAnimationDuration: reduceMotion ? 0 : 333,
 						zoomAnimationDuration: reduceMotion ? 0 : 333,
 						wheelToZoom: true,
+            closeTitle: localize("关闭", "關閉", "Close"),
+            zoomTitle: localize("缩放", "縮放", "Zoom"),
+            errorMsg: localize("图片加载失败。", "圖片載入失敗。", "The image could not be loaded."),
 						arrowPrev: false,
 						arrowNext: false,
 						imageClickAction: "close",
@@ -142,7 +148,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 			event.preventDefault();
 			event.stopImmediatePropagation();
 			void openImage(image).catch(() => {
-				if (!disposed) reportCopyStatus("Image preview is unavailable.");
+				if (!disposed) reportCopyStatus(localize("图片预览暂不可用。", "圖片預覽暫時無法使用。", "Image preview is unavailable."));
 			});
 		};
 
@@ -153,7 +159,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 			if (!image || !root.contains(image)) return;
 			event.preventDefault();
 			void openImage(image).catch(() => {
-				if (!disposed) reportCopyStatus("Image preview is unavailable.");
+				if (!disposed) reportCopyStatus(localize("图片预览暂不可用。", "圖片預覽暫時無法使用。", "Image preview is unavailable."));
 			});
 		};
 
@@ -193,7 +199,10 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 			}
 		};
 
-		const imageSelector = IMAGE_SELECTOR;
+		for (const button of root.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
+      button.setAttribute("aria-label", localize("复制代码", "複製程式碼", "Copy code"));
+    }
+    const imageSelector = IMAGE_SELECTOR;
 		const images = Array.from(root.querySelectorAll<HTMLImageElement>(imageSelector));
 		for (const image of images) {
 			imageAttributes.set(image, {
@@ -203,7 +212,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 			});
 			if (!image.hasAttribute("tabindex")) image.tabIndex = 0;
 			if (!image.hasAttribute("role")) image.setAttribute("role", "button");
-			if (!image.hasAttribute("aria-label")) image.setAttribute("aria-label", `Open image preview: ${image.alt || "article image"}`);
+			if (!image.hasAttribute("aria-label")) image.setAttribute("aria-label", `${localize("打开图片预览：", "開啟圖片預覽：", "Open image preview: ")}${image.alt || localize("文章图片", "文章圖片", "article image")}`);
 		}
 
 		root.addEventListener("click", copyCode);
@@ -245,13 +254,13 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 					if (disposed) return;
 					const description = card.querySelector<HTMLElement>(".gc-description");
 					if (description) {
-						description.textContent = (data.description || "Description not set").replace(/:[a-zA-Z0-9_]+:/g, "");
+						description.textContent = (data.description || localize("未设置描述", "未設定描述", "Description not set")).replace(/:[a-zA-Z0-9_]+:/g, "");
 					}
 					const setText = (selector: string, value: string) => {
 						const element = card.querySelector<HTMLElement>(selector);
 						if (element) {
 							element.textContent = value;
-							const labels: Record<string, string> = { ".gc-stars": "Stars", ".gc-forks": "Forks", ".gc-license": "License" };
+							const labels: Record<string, string> = { ".gc-stars": localize("星标", "星標", "Stars"), ".gc-forks": localize("派生", "分支", "Forks"), ".gc-license": localize("许可证", "授權條款", "License") };
 							const label = labels[selector];
 							if (label) element.setAttribute("aria-label", `${label}: ${value}`);
 						}
@@ -259,12 +268,12 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 					setText(".gc-stars", formatCompact(data.stargazers_count ?? 0));
 					setText(".gc-forks", formatCompact(data.forks ?? 0));
 					setText(".gc-license", data.license?.spdx_id || "no-license");
-					setText(".gc-language", data.language || "Unknown");
+					setText(".gc-language", data.language || localize("未知", "未知", "Unknown"));
 					const statValues: Record<string, string> = {
 						stars: formatCompact(data.stargazers_count ?? 0),
 						forks: formatCompact(data.forks ?? 0),
 						license: data.license?.spdx_id || "no-license",
-						language: data.language || "Unknown",
+						language: data.language || localize("未知", "未知", "Unknown"),
 					};
 					for (const stat of card.querySelectorAll<HTMLElement>("[data-github-stats]")) {
 						const value = statValues[stat.dataset.githubStats || ""];
@@ -310,7 +319,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 				else image.setAttribute("aria-label", attributes.label);
 			}
 		};
-	}, [html, cover?.src, cover?.originalSrc, cover?.width, cover?.height, coverAlt]);
+	}, [html, cover?.src, cover?.originalSrc, cover?.width, cover?.height, resolvedCoverAlt, locale, localize]);
 
 	return (
 		<article className="ui-markdown-article" ref={rootRef}>
@@ -320,7 +329,7 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 						<img
 							src={cover.src}
 							data-original-src={cover.originalSrc || cover.src}
-							alt={coverAlt}
+							alt={resolvedCoverAlt}
 							width={cover.width}
 							height={cover.height}
 							loading="eager"
@@ -333,3 +342,5 @@ export function Markdown({ html, cover, coverAlt = "Article cover" }: MarkdownPr
 		</article>
 	);
 }
+
+

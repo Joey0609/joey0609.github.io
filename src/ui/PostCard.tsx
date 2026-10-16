@@ -2,11 +2,12 @@ import { Link, postTransitionName } from "./Link";
 import { Icon } from "./Icon";
 
 import I18nKey from "@/i18n/i18nKey";
-import { i18n } from "@/i18n/translation";
+import { useI18n } from "@/i18n/LocaleProvider";
 import type { PostSummary } from "@/lib/content-types";
 import { PostMeta } from "./PostMeta";
 
 export function PostCard({ post }: { post: PostSummary }) {
+  const { i18n, text } = useI18n();
 	const coverSrc = post.cover?.src || post.image;
 	// showCover 仅控制详情页，列表封面沿用原站的 image 字段语义。
 	const hasCover = Boolean(coverSrc);
@@ -42,7 +43,7 @@ export function PostCard({ post }: { post: PostSummary }) {
 				<Link className="ui-post-cover" to={postUrl} aria-label={post.title}>
 					<img
 						src={coverSrc}
-						alt={`Cover image of ${post.title}`}
+						alt={`${text("封面：", "封面：", "Cover: ")}${post.title}`}
 						width={post.cover?.width}
 						height={post.cover?.height}
 						loading="lazy"
@@ -58,3 +59,4 @@ export function PostCard({ post }: { post: PostSummary }) {
 		</article>
 	);
 }
+

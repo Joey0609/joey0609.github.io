@@ -5,6 +5,9 @@ import { PAGE_SIZE } from "../constants/constants";
 export default [
   index("routes/home.tsx"),
   ...(contentIndex.posts.length > PAGE_SIZE ? [route(":page", "routes/home.tsx", { id: "paginated-home" })] : []),
+  route("project", "routes/projects.tsx"),
+  ...(contentIndex.projects?.length > PAGE_SIZE ? [route("project/page/:page", "routes/projects.tsx", { id: "paginated-projects" })] : []),
+  ...(contentIndex.projects?.length ? [route("project/*", "routes/project.tsx")] : []),
   route("posts/*", "routes/post.tsx"),
   route("archive", "routes/archive.tsx"),
   route("about", "routes/about.tsx"),

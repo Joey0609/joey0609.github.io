@@ -41,7 +41,7 @@ import { pluginLanguageBadge } from "../../src/plugins/expressive-code/language-
 import { pluginCustomCopyButton } from "../../src/plugins/expressive-code/custom-copy-button";
 import { parseDirectiveNode } from "../../src/plugins/remark-directive-rehype.js";
 import { AdmonitionComponent } from "../../src/plugins/rehype-component-admonition.mjs";
-import type { ContentIndex, CompiledPost, Heading, ImageAsset, PostSummary } from "../../src/lib/content-types";
+import type { ContentIndex, CompiledPost, CompiledProject, Heading, ImageAsset, PostSummary, ProjectSummary } from "../../src/lib/content-types";
 
 const root = process.cwd();
 const output = path.join(root, "src/generated");
@@ -54,6 +54,7 @@ if (!development) {
   await fs.rm(assetDir, { recursive: true, force: true });
 }
 await fs.mkdir(path.join(output, "posts"), { recursive: true });
+await fs.mkdir(path.join(output, "projects"), { recursive: true });
 await fs.mkdir(assetDir, { recursive: true });
 
 // 只输出正在使用的图标，首屏离线 SVG 渲染，不把整套图标库送到浏览器。
@@ -75,6 +76,12 @@ const frontmatter = z.object({
   draft: z.boolean().default(false), description: z.string().default(""),
   image: z.string().default(""), showCover: z.boolean().default(true),
   tags: z.array(z.string()).default([]), category: z.string().nullable().default(""),
+  lang: z.string().default(""), slug: z.string().optional(),
+});
+const projectFrontmatter = z.object({
+  title: z.string(), published: z.coerce.date(), updated: z.coerce.date().optional(),
+  draft: z.boolean().default(false), description: z.string().default(""),
+  image: z.string().default(""), showCover: z.boolean().default(true),
   lang: z.string().default(""), slug: z.string().optional(),
 });
 const ec = new ExpressiveCode({
@@ -182,13 +189,16 @@ async function compile(body: string, source: string) {
   return { html: String(result), headings, words, minutes, excerpt, plainText };
 }
 
-async function files(directory: string): Promise<string[]> {
-  const entries = await fs.readdir(directory, { withFileTypes: true });
-  const groups = await Promise.all(entries.map(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : Promise.resolve(entry.name.endsWith(".md") ? [path.join(directory, entry.name)] : [])));
+async function files(directory: string, excludeReadme = false): Promise<string[]> {
+  let entries: import("node:fs").Dirent[];
+  try { entries = await fs.readdir(directory, { withFileTypes: true }); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return []; throw error; }
+  const groups = await Promise.all(entries.map(entry => entry.isDirectory() ? files(path.join(directory, entry.name), excludeReadme) : Promise.resolve(entry.name.endsWith(".md") && !(excludeReadme && entry.name.toLowerCase() === "readme.md") ? [path.join(directory, entry.name)] : [])));
   return groups.flat().sort();
 }
 
 const posts: CompiledPost[] = [];
+const projects: CompiledProject[] = [];
 const search: { title: string; url: string; text: string }[] = [];
 const postRoot = path.join(root, "src/content/posts");
 for (const source of await files(postRoot)) {
@@ -223,16 +233,38 @@ for (let i = 0; i < posts.length; i++) {
   post.prevSlug = posts[i + 1]?.slug; post.prevTitle = posts[i + 1]?.title;
   await fs.writeFile(path.join(output, post.contentFile), JSON.stringify(post));
 }
+const projectRoot = path.join(root, "src/content/projects");
+for (const source of await files(projectRoot, true)) {
+  const parsed = matter(await fs.readFile(source, "utf8"));
+  const data = projectFrontmatter.parse(parsed.data);
+  if (data.draft && !development) continue;
+  const slug = (data.slug || path.relative(projectRoot, source).replace(/\\/g, "/").replace(/\.md$/, "").toLowerCase().replace(/\s+/g, "-")).replace(/^\/+|\/+$/g, "");
+  if (!slug || slug.split("/").some(part => part === "." || part === "..")) throw new Error(`Invalid project slug: ${slug}`);
+  if (/^page(?:\/|$)/i.test(slug)) throw new Error(`Reserved project slug: ${slug}`);
+  if (projects.some(project => project.slug === slug)) throw new Error(`Duplicate project slug: ${slug}`);
+  const compiled = await compile(parsed.content, source);
+  const contentFile = `projects/${createHash("sha256").update(slug).digest("hex").slice(0, 20)}.json`;
+  const project: CompiledProject = {
+    ...data, slug, url: `/project/${slug}/`, published: data.published.toISOString(), updated: data.updated?.toISOString(), tags: [], category: "",
+    ...compiled, cover: data.image ? await imageAsset(data.image, path.dirname(source)) : undefined,
+    contentFile, source: path.relative(root, source).replace(/\\/g, "/"),
+  };
+  projects.push(project);
+  search.push({ title: project.title, url: project.url, text: compiled.plainText });
+}
+projects.sort((a, b) => b.published.localeCompare(a.published));
+for (const project of projects) await fs.writeFile(path.join(output, project.contentFile), JSON.stringify(project));
 const aboutSource = path.join(root, "src/content/spec/about.md");
 const about = await compile(matter(await fs.readFile(aboutSource, "utf8")).content, aboutSource);
 await fs.writeFile(path.join(output, "about.json"), JSON.stringify(about));
 search.push({ title: "About Me", url: "/about/", text: about.plainText });
 const index: ContentIndex = {
   posts: posts.map(({ html, headings, rssHtml, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as PostSummary; }),
+  projects: projects.map(({ html, headings, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as ProjectSummary; }),
   about: { title: "About", contentFile: "about.json" },
   profileImage: profileConfig.avatar ? await imageAsset(profileConfig.avatar, path.join(root, "src")) : undefined,
   bannerImage: siteConfig.banner.src ? await imageAsset(siteConfig.banner.src, path.join(root, "src")) : undefined,
-  routes: ["/", "/archive/", "/about/", ...posts.map(post => post.url), ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/${i + 2}/`)],
+  routes: ["/", "/archive/", "/about/", "/project/", ...posts.map(post => post.url), ...projects.map(project => project.url), ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/${i + 2}/`), ...Array.from({ length: Math.max(0, Math.ceil(projects.length / PAGE_SIZE) - 1) }, (_, i) => `/project/page/${i + 2}/`)],
 };
 await fs.writeFile(path.join(output, "content-index.json"), JSON.stringify(index, null, 2));
 await fs.writeFile(path.join(output, "code.css"), [await ec.getBaseStyles(), await ec.getThemeStyles(), ...codeStyles].join("\n"));

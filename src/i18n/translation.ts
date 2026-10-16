@@ -1,48 +1,23 @@
 import { siteConfig } from "../config";
 import type I18nKey from "./i18nKey";
 import { en } from "./languages/en";
-import { es } from "./languages/es";
-import { id } from "./languages/id";
-import { ja } from "./languages/ja";
-import { ko } from "./languages/ko";
-import { th } from "./languages/th";
-import { tr } from "./languages/tr";
-import { vi } from "./languages/vi";
 import { zh_CN } from "./languages/zh_CN";
 import { zh_TW } from "./languages/zh_TW";
 
-export type Translation = {
-	[K in I18nKey]: string;
-};
-
-const defaultTranslation = en;
-
-const map: { [key: string]: Translation } = {
-	es: es,
-	en: en,
-	en_us: en,
-	en_gb: en,
-	en_au: en,
-	zh_cn: zh_CN,
-	zh_tw: zh_TW,
-	ja: ja,
-	ja_jp: ja,
-	ko: ko,
-	ko_kr: ko,
-	th: th,
-	th_th: th,
-	vi: vi,
-	vi_vn: vi,
-	id: id,
-	tr: tr,
-	tr_tr: tr,
-};
-
-export function getTranslation(lang: string): Translation {
-	return map[lang.toLowerCase()] || defaultTranslation;
+export type Locale = "zh_CN" | "zh_TW" | "en";
+export type Translation = { [K in I18nKey]: string };
+export const locales: { value: Locale; label: string }[] = [
+  { value: "zh_CN", label: "简体中文" },
+  { value: "zh_TW", label: "繁體中文" },
+  { value: "en", label: "English" },
+];
+export function isLocale(value: unknown): value is Locale {
+  return locales.some(locale => locale.value === value);
 }
-
+export function getTranslation(lang: string): Translation {
+  const normalized = lang.toLowerCase().replace("-", "_");
+  return normalized === "en" ? en : normalized === "zh_tw" ? zh_TW : zh_CN;
+}
 export function i18n(key: I18nKey): string {
-	const lang = siteConfig.lang || "en";
-	return getTranslation(lang)[key];
+  return getTranslation(siteConfig.lang)[key];
 }

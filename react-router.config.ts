@@ -1,9 +1,9 @@
 import type { Config } from "@react-router/dev/config";
-import fs from "node:fs";
+import contentIndex from "./src/generated/content-index.json";
 
-const index = JSON.parse(fs.readFileSync("src/generated/content-index.json", "utf8"));
 export default {
   appDirectory: "src/app",
   ssr: false,
-  async prerender() { return [...index.routes, "/404/"]; },
+  // 显式导入内容索引，让开发服务跟踪依赖并在新增页面后刷新预渲染清单。
+  async prerender() { return [...contentIndex.routes, "/404/"]; },
 } satisfies Config;
