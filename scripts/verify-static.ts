@@ -166,8 +166,8 @@ async function main(): Promise<void> {
 		const document = parseDocument(await readFile(htmlFile, "utf8"));
 		const nodes = descendants(document.children as DomNode[], () => true);
     const searchBody = nodes.some(node => node.attribs && Object.hasOwn(node.attribs, "data-pagefind-body"));
-    if (route === "/") assert(searchBody, "Home About page must be included in the search index");
-    if (route === "/about/") assert(!searchBody, "Legacy /about/ page must not duplicate the home page in the search index");
+    if (route === "/") assert(!searchBody, "Home scene must not be included in the search index");
+    if (route === "/about/") assert(searchBody, "About page must be included in the search index");
 		const title = nodes.find((node) => node.name === "title");
 		assert(Boolean(title && textContent(title).trim()), `${route}: missing non-empty HTML title`);
 		const description = nodes.find(

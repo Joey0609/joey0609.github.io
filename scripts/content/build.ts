@@ -262,7 +262,7 @@ for (const project of projects) await fs.writeFile(path.join(output, project.con
 const aboutSource = path.join(root, "src/content/spec/about.md");
 const about = await compile(matter(await fs.readFile(aboutSource, "utf8")).content, aboutSource);
 await fs.writeFile(path.join(output, "about.json"), JSON.stringify(about));
-search.push({ title: "About Me", url: "/", text: about.plainText });
+search.push({ title: "About Me", url: "/about/", text: about.plainText });
 const index: ContentIndex = {
   posts: posts.map(({ html, headings, rssHtml, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as PostSummary; }),
   projects: projects.map(({ html, headings, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as ProjectSummary; }),

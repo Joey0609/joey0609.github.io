@@ -291,5 +291,5 @@ img { max-width: 100%; }
 .ui-language-popover { min-width: 10rem; }
 .ui-language-symbol { font-size: 1.1rem; font-weight: 500; line-height: 1; }
 .ui-language-symbol > span { font-size: .75rem; margin-left: -.15rem; }
-.ui-language-control:has(.ui-language-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: 100%; }
+.ui-language-control:has(.ui-language-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: max(100%, 10rem); }
 

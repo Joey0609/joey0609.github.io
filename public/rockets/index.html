@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>四型火箭 · Joey0609</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b111b;--ink:#e8eef7;--muted:#8e9db4;--rule:#ffffff18;--panel:#111b29;--accent:#9aaeff;--paper:#172337;font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    :root.light{color-scheme:light;--bg:#eaf0f7;--ink:#18273b;--muted:#61718a;--rule:#243e601f;--panel:#f6f8fc;--accent:#445dd0;--paper:#dbe5f3}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);transition:background .25s,color .25s}button,input{font:inherit}button,a,input{outline-offset:5px}a{color:inherit;text-underline-offset:4px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+    .page{max-width:1560px;margin:auto;padding:28px 5vw 38px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--rule)}.brand{text-decoration:none;font-size:15px;font-weight:650;letter-spacing:.025em}.brand span{font-weight:400;color:var(--muted);padding-left:15px;margin-left:15px;border-left:1px solid var(--rule)}.theme{border:1px solid var(--rule);border-radius:30px;padding:9px 16px;color:var(--ink);background:transparent;font-size:13px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:30px 0 28px}h1{font-size:clamp(28px,3.1vw,48px);font-weight:550;letter-spacing:-.05em;margin:0 0 12px}.intro p{color:var(--muted);font-size:14px;line-height:1.8;margin:0;max-width:53ch}.note{font-size:11px!important;text-align:right;white-space:nowrap}.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule)}
+    .specimen{position:relative;min-width:0;border-right:1px solid var(--rule);padding:18px 14px 20px}.specimen:first-child{border-left:1px solid var(--rule)}.model-stage{height:clamp(390px,51vh,620px);position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,var(--paper),transparent 69%)}.model-stage:after{content:"";position:absolute;left:12%;right:12%;bottom:13%;border-top:1px solid var(--rule);pointer-events:none}.model-stage .model{position:absolute;inset:0;z-index:1}.model-stage svg{display:block;width:100%;height:100%;overflow:visible}.number{position:absolute;top:12px;left:8px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}.specimen h2{font-size:18px;letter-spacing:-.02em;font-weight:600;margin:14px 0 6px}.en{font-size:11px;letter-spacing:.04em;color:var(--muted);margin:0 0 16px}.facts{display:flex;gap:14px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}.facts b{font-weight:550;color:var(--ink)}.feature{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px;margin:12px 0}.download{font-size:12px;color:var(--accent);text-decoration:none}.download:hover{text-decoration:underline}
+    .controls{display:flex;align-items:center;gap:26px;padding:23px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}.scrub{display:flex;gap:16px;align-items:center;font-size:13px;flex:1;min-width:260px}.scrub input{accent-color:var(--accent);width:min(100%,350px);min-width:80px;height:24px}.scrub output{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);width:32px}.toggle{display:flex;align-items:center;gap:9px;font-size:13px;cursor:pointer}.toggle input{accent-color:var(--accent);width:16px;height:16px}.reset{border:1px solid var(--rule);color:var(--ink);background:transparent;padding:8px 14px;border-radius:6px;font-size:12px}.footer{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;margin-top:22px;font-size:11px;line-height:1.8;color:var(--muted)}.footer p{margin:0;max-width:65ch}.sources{display:flex;gap:15px;flex-wrap:wrap}.status{font-size:12px;color:var(--muted);min-height:1.5em;margin:12px 0 0}
+    @media(max-width:900px){.page{padding-inline:24px}.models{grid-template-columns:repeat(2,minmax(0,1fr))}.specimen:nth-child(3){border-left:1px solid var(--rule)}.specimen:nth-child(-n+2){border-bottom:1px solid var(--rule)}.intro{display:block}.note{text-align:left;margin-top:12px!important}.model-stage{height:440px}.footer{flex-direction:column;gap:12px}}
+    @media(max-width:480px){.page{padding:18px 16px}.brand span{display:none}.intro{padding-block:26px}h1{font-size:30px}.specimen{padding-inline:9px}.model-stage{height:350px}.specimen h2{font-size:16px}.facts{gap:9px;font-size:11px}.feature{font-size:11px;min-height:56px}.controls{gap:15px}.scrub{flex-basis:100%}.en{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <header><a class="brand" href="/">Joey0609<span>火箭模型预览</span></a><button class="theme" id="theme" type="button">切换浅色</button></header>
+  <section class="intro"><div><h1>向星空，先看清每一处细节。</h1><p>四种火箭，四种鲜明的轮廓。箭体、助推器、级间结构与尾焰分别成层，为后续连续滚动动画准备。</p></div><p class="note">独立归一展示 · 非等比例对照<br>透明背景 · 原生 SVG</p></section>
+  <main class="models">
+    <article class="specimen"><div class="model-stage"><span class="number">01</span><div class="model" data-model="./cz-5.svg" role="img" aria-label="长征五号分层模型"></div></div><h2>长征五号</h2><p class="en">Long March 5 · CZ-5</p><div class="facts"><span>高度 <b>57 m</b></span><span>芯级 <b>Ø 5 m</b></span></div><p class="feature">参照所提供图片重绘<br>肋纹、管线与助推器尾翼</p><a class="download" href="./cz-5.svg" download>下载分层 SVG ↗</a></article>
+    <article class="specimen"><div class="model-stage"><span class="number">02</span><div class="model" data-model="./starship.svg" role="img" aria-label="星舰与 Super Heavy 分层模型"></div></div><h2>星舰</h2><p class="en">Starship / Super Heavy</p><div class="facts"><span>高度 <b>124 m</b></span><span>直径 <b>Ø 9 m</b></span></div><p class="feature">不锈钢箭体、隔热瓦与襟翼<br>官网公开概念构型</p><a class="download" href="./starship.svg" download>下载分层 SVG ↗</a></article>
+    <article class="specimen"><div class="model-stage"><span class="number">03</span><div class="model" data-model="./falcon-9.svg" role="img" aria-label="猎鹰9号分层模型"></div></div><h2>猎鹰 9 号</h2><p class="en">Falcon 9 · Reference edition</p><div class="facts"><span>高度 <b>70 m</b></span><span>芯级 <b>Ø 3.7 m</b></span></div><p class="feature">一级、整流罩与星箭顺序分离<br><a href="./falcon-9.html">打开猎鹰 9 号专属演示 ↗</a></p><a class="download" href="./falcon-9.svg" download>下载分层 SVG ↗</a></article>
+    <article class="specimen"><div class="model-stage"><span class="number">04</span><div class="model" data-model="./cz-2f.svg" role="img" aria-label="长征二号F分层模型"></div></div><h2>长征二号 F</h2><p class="en">Long March 2F · Shenzhou</p><div class="facts"><span>高度 <b>58.34 m</b></span><span>芯级 <b>Ø 3.35 m</b></span></div><p class="feature">顶部逃逸塔与四枚助推器<br>神舟载人构型</p><a class="download" href="./cz-2f.svg" download>下载分层 SVG ↗</a></article>
+  </main>
+  <section class="controls" aria-label="模型展示控制"><label class="scrub">分离进程<input id="separate" type="range" min="0" max="100" value="0"><output for="separate" id="progress">0%</output></label><label class="toggle"><input type="checkbox" id="plume">显示尾焰</label><button class="reset" id="reset" type="button">复位</button></section>
+  <p class="status" role="status" id="status">正在载入矢量模型…</p>
+  <footer class="footer"><p>矢量外观示意，参考所提供素材及公开总体尺寸与结构特征绘制，非工程图。表面管线、投影和尾焰经过艺术化简化；分离控制用于展示图层，不代表真实飞行时序。</p><div class="sources"><a href="https://www.cnsa.gov.cn/n6758824/n6759008/n6759011/c6794064/content.html" target="_blank" rel="noopener noreferrer">长征五号资料</a><a href="https://www.spacex.com/vehicles/starship/design" target="_blank" rel="noopener noreferrer">星舰资料</a><a href="https://www.spacex.com/vehicles/falcon-9/" target="_blank" rel="noopener noreferrer">猎鹰资料</a><a href="https://www.cmse.gov.cn/col/col919/index.html" target="_blank" rel="noopener noreferrer">长二 F 资料</a></div></footer>
+</div>
+<script src="./preview.js"></script>
+</body>
+</html>
+
+
+

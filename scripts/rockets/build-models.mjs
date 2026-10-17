@@ -1,0 +1,35 @@
+import fs from "node:fs/promises";
+
+// 原创二维外观模型。总比例参考官方公开参数，表面细节为适合网页的示意表达。
+const output = new URL("../../public/rockets/", import.meta.url);
+await fs.mkdir(output, { recursive: true });
+const g = (id, layer, body, extra = "") => `<g id="${id}" data-layer="${layer}" ${extra}>${body}</g>`;
+const rings = (x, w, top, bottom, gap, color = "#67768a", opacity = ".35") => Array.from({length:Math.floor((bottom-top)/gap)+1},(_,i)=>`<path d="M${x} ${top+i*gap}h${w}" fill="none" stroke="${color}" stroke-width=".55" opacity="${opacity}"/>`).join("");
+const boltLine = (x, y, w, n=9) => Array.from({length:n},(_,i)=>`<circle cx="${x+i*w/(n-1)}" cy="${y}" r=".55" fill="#657286"/>`).join("");
+const engine = (id,x,y,w,h) => `<g id="${id}"><path d="M${x-w*.22} ${y}H${x+w*.22}L${x+w*.49} ${y+h}Q${x} ${y+h+2} ${x-w*.49} ${y+h}Z" fill="url(#nozzle)" stroke="#38414e" stroke-width=".55"/>${rings(x-w*.37,w*.74,y+h*.45,y+h*.9,h*.12,"#8f9aaa",".42")}<ellipse cx="${x}" cy="${y+h}" rx="${w*.48}" ry="1.6" fill="#161e2b" stroke="#a4abb7" stroke-width=".5"/></g>`;
+const defs = (body) => `<defs><linearGradient id="white"><stop stop-color="#7d8b9b"/><stop offset=".16" stop-color="#dce4ec"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".66" stop-color="#eaf0f5"/><stop offset=".88" stop-color="#bcc8d4"/><stop offset="1" stop-color="#596879"/></linearGradient><linearGradient id="steel"><stop stop-color="#424f61"/><stop offset=".13" stop-color="#9aa5af"/><stop offset=".29" stop-color="#f4f6f7"/><stop offset=".35" stop-color="#a2abb4"/><stop offset=".48" stop-color="#d4d9de"/><stop offset=".65" stop-color="#6e7c89"/><stop offset=".78" stop-color="#c8ced4"/><stop offset="1" stop-color="#394756"/></linearGradient><linearGradient id="black"><stop stop-color="#111721"/><stop offset=".35" stop-color="#343f4d"/><stop offset=".72" stop-color="#1e2632"/><stop offset="1" stop-color="#080d15"/></linearGradient><linearGradient id="nozzle"><stop stop-color="#161c25"/><stop offset=".4" stop-color="#6a7886"/><stop offset=".6" stop-color="#a5aeb4"/><stop offset="1" stop-color="#242e3b"/></linearGradient><linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2ffff"/><stop offset=".2" stop-color="#cceaff" stop-opacity=".95"/><stop offset=".55" stop-color="#7d9dff" stop-opacity=".7"/><stop offset="1" stop-color="#6376ff" stop-opacity="0"/></linearGradient><pattern id="tiles" width="6" height="5.2" patternUnits="userSpaceOnUse"><path d="M1.5 0h3L6 2.6 4.5 5.2h-3L0 2.6Z" fill="#17212c" stroke="#47515a" stroke-width=".3"/></pattern><pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v4H0Z" fill="#26313f" stroke="#8e9aab" stroke-width=".6"/></pattern>${body}</defs>`;
+async function save(filename,prefix,title,description,body,extraDefs="") {
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="1000" viewBox="0 0 320 1000" role="img" aria-labelledby="title desc"><title id="title">${title}</title><desc id="desc">${description}</desc>${defs(extraDefs)}${body}</svg>`;
+  // 每个型号的所有资源 ID 都隔离，四个模型内联到同一页面时不会发生渐变串用。
+  svg=svg.replace(/id="([^"]+)"/g,(_,id)=>`id="${prefix}-${id}"`).replace(/url\(#([^)]+)\)/g,(_,id)=>`url(#${prefix}-${id})`).replace('aria-labelledby="title desc"',`aria-labelledby="${prefix}-title ${prefix}-desc"`);
+  await fs.writeFile(new URL(filename,output),svg+"\n");
+}
+
+// Falcon 9 保留用户提供的精确矢量轮廓，并补齐材质与动画分层。
+await import("./build-falcon-reference.mjs");
+
+// Starship：采用官网 124 m 全栈 / 9 m 直径的公开概念外形，不冒充特定飞行编号。
+const shipOutline="M160 50C142 65 132 94 130 121V384H190V121C188 94 178 65 160 50Z";
+const forwardFlap=(side)=>g(`forward-flap-${side<0?'left':'right'}`,"forward-flap",`<path d="M${160+side*22} 102L${160+side*38} 122L${160+side*39} 175L${160+side*28} 161Z" fill="url(#steel)" stroke="#65717e" stroke-width=".8"/><path d="M${160+side*29} 121L${160+side*34} 157" stroke="#26313c" stroke-width="2.5"/>`);
+const aftFlap=(side)=>g(`aft-flap-${side<0?'left':'right'}`,"aft-flap",`<path d="M${160+side*28} 286L${160+side*49} 332L${160+side*50} 378H${160+side*29}Z" fill="url(#steel)" stroke="#68788a" stroke-width=".8"/><path d="M${160+side*32} 304L${160+side*44} 341V368" fill="none" stroke="#273443" stroke-width="2"/>`);
+const shipBody=`<path d="${shipOutline}" fill="url(#steel)" stroke="#596c7e" stroke-width=".75"/>${rings(131,58,136,376,12,"#3a4857",".55")}<path d="M160 50C142 65 132 94 130 121V384H158V65Z" fill="url(#tiles)" opacity=".96"/><path d="M158 66V382" stroke="#1b2735" stroke-width="1.1"/><path d="M185 132V373" stroke="#e4e9ed" stroke-width=".8" opacity=".65"/><path d="M175 150V371" stroke="#6d7884" stroke-width="1.8"/>${Array.from({length:8},(_,i)=>`<rect x="173.5" y="${170+i*25}" width="3" height="1.8" fill="#b6bec7"/>`).join("")}<text x="174" y="246" font-family="Arial,sans-serif" font-size="4.5" fill="#202d3b" text-anchor="middle" transform="rotate(-90 174 246)">STARSHIP</text>`;
+const gridFin=(side)=>g(`grid-fin-${side<0?'left':'right'}`,"grid-fin",`<path d="M${160+side*29} 430l${side*23} 5v22l${-side*23} -7Z" fill="url(#mesh)" stroke="#8e9eac" stroke-width="1.2"/><path d="M${160+side*30} 432v17" stroke="#d3dae1" stroke-width="2"/>`);
+const booster=`<rect x="130" y="411" width="60" height="427" fill="url(#steel)" stroke="#5b7085" stroke-width=".75"/>${rings(131,58,416,835,12,"#384a5c",".55")}<path d="M134 417V835M187 416V835" stroke="#c4cdd5" stroke-width=".8"/>${rings(132,56,755,830,5,"#283b4c",".7")}<path d="M179 465V815" stroke="#54616e" stroke-width="3.5"/><path d="M180 465V815" stroke="#ced4d9" stroke-width=".9"/>${Array.from({length:13},(_,i)=>`<path d="M176 ${477+i*25}h6" stroke="#273c50" stroke-width="1"/>`).join("")}<path d="M131 817h58v31h-58Z" fill="url(#black)"/><path d="M133 825h54M133 833h54" stroke="#8091a3" stroke-width=".7"/>`;
+const raptors=[];
+for(const [count,radius,offset] of [[20,24,0],[10,14,.15],[3,4,0]])for(let i=0;i<count;i++){const a=2*Math.PI*i/count+offset;raptors.push({x:160+radius*Math.cos(a),y:847+radius*.22*Math.sin(a)});}
+raptors.sort((a,b)=>a.y-b.y);
+const starBody=g("plume","plume",'<path d="M128 866Q160 889 192 866L175 998H145Z" fill="url(#fire)"/>','opacity="0"')+g("vehicle","vehicle",g("super-heavy","core-stage",booster+gridFin(-1)+gridFin(1)+g("grid-fin-front","grid-fin",'<path d="M150 427h20v9h-20Z" fill="url(#mesh)" stroke="#98a3ae" stroke-width=".8"/>'))+g("hot-stage","interstage",'<rect x="130" y="384" width="60" height="27" fill="url(#black)" stroke="#7f8e9c" stroke-width=".6"/>'+Array.from({length:14},(_,i)=>`<rect x="${132+i*4.1}" y="389" width="2.2" height="16" rx=".7" fill="#a2aeb9"/>`).join("")+rings(130,60,385,411,25,"#d8e0e7",".8"))+g("ship","upper-stage",forwardFlap(-1)+aftFlap(-1)+shipBody+forwardFlap(1)+aftFlap(1),'data-separate-y="-28"')+g("engines","engines",raptors.map((e,i)=>engine(`raptor-${String(i+1).padStart(2,'0')}`,e.x,e.y,5.5,15)).join("")));
+await save("starship.svg","ss","星舰与 Super Heavy / 124 米公开概念构型","参考官网 124 米总高、9 米直径、52 米飞船和 33 台助推级发动机的公开参数。外观示意，并非特定试飞箭号或工程图。",starBody);
+console.log("Wrote reference-based Falcon 9 and layered Starship SVG models.");
+
+
