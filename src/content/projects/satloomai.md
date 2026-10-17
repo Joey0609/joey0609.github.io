@@ -6,6 +6,10 @@ lang: zh_CN
 slug: satloomai
 showCover: false
 draft: false
+projectLinks:
+  - label: joey0609/satloomai
+    url: https://github.com/Joey0609/SatLoomAI
+    icon: github
 ---
 
 ## 项目概述

@@ -34,6 +34,21 @@ export interface PostSummary {
   prevTitle?: string;
   nextSlug?: string;
   nextTitle?: string;
+  projectLinks?: ProjectLink[];
+  projectStats?: ProjectStat[];
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+  icon: "github" | "website";
+}
+
+export interface ProjectStat {
+  label: string;
+  value?: string;
+  sourceUrl?: string;
+  valuePath?: string;
 }
 
 export interface CompiledPost extends PostSummary {

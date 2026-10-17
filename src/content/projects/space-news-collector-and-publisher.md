@@ -6,6 +6,10 @@ lang: zh_CN
 slug: space-news-collector-and-publisher
 showCover: false
 draft: false
+projectLinks:
+  - label: joey0609/space-news-collector-and-publisher
+    url: https://github.com/Joey0609/space-news-collector-and-publisher
+    icon: github
 ---
 
 ## 项目概述

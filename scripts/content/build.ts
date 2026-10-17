@@ -83,6 +83,11 @@ const projectFrontmatter = z.object({
   draft: z.boolean().default(false), description: z.string().default(""),
   image: z.string().default(""), showCover: z.boolean().default(true),
   lang: z.string().default(""), slug: z.string().optional(),
+  projectLinks: z.array(z.object({ label: z.string().min(1), url: z.string().url(), icon: z.enum(["github", "website"]) })).default([]),
+  projectStats: z.array(z.object({
+    label: z.string().min(1), value: z.string().min(1).optional(),
+    sourceUrl: z.string().url().optional(), valuePath: z.string().min(1).optional(),
+  }).refine(stat => stat.value || stat.sourceUrl, "A project stat needs a value or sourceUrl")).default([]),
 });
 const ec = new ExpressiveCode({
   themes: [await loadShikiTheme(expressiveCodeConfig.theme as BundledShikiTheme)],

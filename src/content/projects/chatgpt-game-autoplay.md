@@ -6,6 +6,10 @@ lang: zh_CN
 slug: chatgpt-game-autoplay
 showCover: false
 draft: false
+projectLinks:
+  - label: joey0609/chatgpt-game-autoplay
+    url: https://github.com/Joey0609/ChatGPT-Game-AutoPlay
+    icon: github
 ---
 
 ## 项目概述

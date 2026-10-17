@@ -67,7 +67,11 @@ img { max-width: 100%; }
 .ui-post-title-arrow { display: none; }
 .ui-post-description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.65; margin: .9rem 0 1rem; overflow-wrap: anywhere; }
 .ui-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .9rem 0; color: var(--ui-muted); font-size: .86rem; }
-.ui-meta-date, .ui-meta-category, .ui-meta-tags { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.ui-meta-date, .ui-meta-category, .ui-meta-tags, .ui-project-link, .ui-project-stat { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.ui-project-link { color: inherit; text-decoration: none; transition: color .18s ease; }
+.ui-project-link:hover { color: var(--primary); }
+.ui-project-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: .55rem; }
+.ui-project-stat { white-space: nowrap; }
 .ui-meta-tags { align-items: center; }
 .ui-meta-tag-list { display: flex; flex-wrap: wrap; gap: .35rem; line-height: 1.9; }
 .ui-meta-tag-item { display: inline-flex; gap: .3rem; }

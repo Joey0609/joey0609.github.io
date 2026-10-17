@@ -5,6 +5,8 @@ export const iconNames = {
   arrow: "material-symbols:keyboard-arrow-up-rounded",
   mail: "fa6-solid:envelope",
   github: "fa6-brands:github",
+  website: "material-symbols:public",
+  views: "material-symbols:visibility-outline-rounded",
   external: "fa6-solid:arrow-up-right-from-square",
   search: "material-symbols:search",
   palette: "material-symbols:palette-outline",

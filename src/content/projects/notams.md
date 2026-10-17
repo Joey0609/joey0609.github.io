@@ -6,6 +6,17 @@ lang: zh_CN
 slug: notams
 showCover: false
 draft: false
+projectLinks:
+  - label: joey0609/notams
+    url: https://github.com/Joey0609/notams
+    icon: github
+  - label: 在线地图
+    url: https://joey0609.github.io/notams/
+    icon: website
+projectStats:
+  - label: 访问量
+    sourceUrl: https://joey0609.github.io/notams/visits.json
+    valuePath: value
 ---
 
 ## 项目概述

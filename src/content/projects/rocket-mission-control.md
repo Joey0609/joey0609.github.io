@@ -6,6 +6,10 @@ lang: zh_CN
 slug: rocket-mission-control
 showCover: false
 draft: false
+projectLinks:
+  - label: joey0609/rocket-mission-control
+    url: https://github.com/Joey0609/rocket-mission-control
+    icon: github
 ---
 
 ## 项目概述
