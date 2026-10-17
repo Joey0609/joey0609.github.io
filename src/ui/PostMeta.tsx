@@ -64,14 +64,14 @@ export function PostMeta({ post }: { post: PostSummary }) {
 								<Link
 									to={{ pathname: "/archive/", search: `?tag=${encodeURIComponent(tag.trim())}` }}
 									aria-label={`${text("查看标签：", "查看標籤：", "Tag: ")}${tag.trim()}`}
-									className="link-lg transition text-50 text-[.875rem] leading-none font-medium hover:text-[var(--primary)] whitespace-nowrap"
+									className="link-lg transition text-50 font-medium hover:text-[var(--primary)] whitespace-nowrap"
 								>
 									{tag.trim()}
 								</Link>
 							</span>
 						))
 					) : (
-						<span className="text-50 text-[.875rem] leading-none font-medium">{i18n(I18nKey.noTags)}</span>
+						<span className="text-50 font-medium">{i18n(I18nKey.noTags)}</span>
 					)}
 				</div>
 			</div>}
