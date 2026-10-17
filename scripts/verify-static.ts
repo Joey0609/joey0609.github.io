@@ -165,6 +165,9 @@ async function main(): Promise<void> {
 		checkedRouteCount++;
 		const document = parseDocument(await readFile(htmlFile, "utf8"));
 		const nodes = descendants(document.children as DomNode[], () => true);
+    const searchBody = nodes.some(node => node.attribs && Object.hasOwn(node.attribs, "data-pagefind-body"));
+    if (route === "/") assert(searchBody, "Home About page must be included in the search index");
+    if (route === "/about/") assert(!searchBody, "Legacy /about/ page must not duplicate the home page in the search index");
 		const title = nodes.find((node) => node.name === "title");
 		assert(Boolean(title && textContent(title).trim()), `${route}: missing non-empty HTML title`);
 		const description = nodes.find(
@@ -196,7 +199,7 @@ async function main(): Promise<void> {
 		if (!(await exists(pageFile))) continue;
 		const document = parseDocument(await readFile(pageFile, "utf8"));
 		const nodes = descendants(document.children as DomNode[], () => true);
-		const articleTitle = nodes.find(
+const articleTitle = nodes.find(
 			(node) =>
 				node.name === "h1" &&
 				(node.attribs?.class ?? "").split(/\s+/).includes("ui-article-title"),
@@ -271,8 +274,8 @@ async function main(): Promise<void> {
 			0,
 		);
 		assert(
-			pageCount === publicPosts.length + 1,
-			`Pagefind page_count ${pageCount} != published posts + about (${publicPosts.length + 1})`,
+			pageCount === publicPosts.length + index.projects.length + 1,
+			`Pagefind page_count ${pageCount} != published posts + projects + about (${publicPosts.length + index.projects.length + 1})`,
 		);
 	}
 
@@ -282,7 +285,7 @@ async function main(): Promise<void> {
 	console.log(
 		`Static artifact coverage: ${checkedRouteCount}/${index.routes.length} routes, ` +
 			`${checkedPostCount} posts, ${checkedResourceCount} local resources, ` +
-			`RSS ${publicPosts.length}, Pagefind expected ${publicPosts.length + 1} pages. ` +
+			`RSS ${publicPosts.length}, Pagefind expected ${publicPosts.length + index.projects.length + 1} pages. ` +
 			"These checks cover generated files only; interactive behavior was not tested.",
 	);
 	if (failures.length > 0) {

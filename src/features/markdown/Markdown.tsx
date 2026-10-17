@@ -8,6 +8,7 @@ type MarkdownProps = {
 	html: string;
 	cover?: ImageAsset;
 	coverAlt?: string;
+  indexForSearch?: boolean;
 };
 
 const IMAGE_SELECTOR = ".custom-md img, #post-cover img";
@@ -32,7 +33,7 @@ function getHashHeading(root: HTMLElement): HTMLElement | null {
 	) ?? null;
 }
 
-export function Markdown({ html, cover, coverAlt }: MarkdownProps) {
+export function Markdown({ html, cover, coverAlt, indexForSearch = true }: MarkdownProps) {
 	const { text: localize, locale } = useI18n();
 	const resolvedCoverAlt = coverAlt ?? localize("文章封面", "文章封面", "Article cover");
 	const rootRef = useRef<HTMLElement>(null);
@@ -323,7 +324,7 @@ export function Markdown({ html, cover, coverAlt }: MarkdownProps) {
 
 	return (
 		<article className="ui-markdown-article" ref={rootRef}>
-			<div className="prose dark:prose-invert prose-base !max-w-none custom-md" data-pagefind-body>
+			<div className="prose dark:prose-invert prose-base !max-w-none custom-md" data-pagefind-body={indexForSearch ? true : undefined}>
 				{cover && (
 					<figure id="post-cover">
 						<img
@@ -342,5 +343,3 @@ export function Markdown({ html, cover, coverAlt }: MarkdownProps) {
 		</article>
 	);
 }
-
-

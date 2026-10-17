@@ -257,14 +257,14 @@ for (const project of projects) await fs.writeFile(path.join(output, project.con
 const aboutSource = path.join(root, "src/content/spec/about.md");
 const about = await compile(matter(await fs.readFile(aboutSource, "utf8")).content, aboutSource);
 await fs.writeFile(path.join(output, "about.json"), JSON.stringify(about));
-search.push({ title: "About Me", url: "/about/", text: about.plainText });
+search.push({ title: "About Me", url: "/", text: about.plainText });
 const index: ContentIndex = {
   posts: posts.map(({ html, headings, rssHtml, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as PostSummary; }),
   projects: projects.map(({ html, headings, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as ProjectSummary; }),
   about: { title: "About", contentFile: "about.json" },
   profileImage: profileConfig.avatar ? await imageAsset(profileConfig.avatar, path.join(root, "src")) : undefined,
   bannerImage: siteConfig.banner.src ? await imageAsset(siteConfig.banner.src, path.join(root, "src")) : undefined,
-  routes: ["/", "/archive/", "/about/", "/project/", ...posts.map(post => post.url), ...projects.map(project => project.url), ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/${i + 2}/`), ...Array.from({ length: Math.max(0, Math.ceil(projects.length / PAGE_SIZE) - 1) }, (_, i) => `/project/page/${i + 2}/`)],
+  routes: ["/", "/blogs/", "/archive/", "/about/", "/project/", ...posts.map(post => post.url), ...projects.map(project => project.url), ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/blogs/page/${i + 2}/`), ...Array.from({ length: Math.max(0, Math.ceil(projects.length / PAGE_SIZE) - 1) }, (_, i) => `/project/page/${i + 2}/`)],
 };
 await fs.writeFile(path.join(output, "content-index.json"), JSON.stringify(index, null, 2));
 await fs.writeFile(path.join(output, "code.css"), [await ec.getBaseStyles(), await ec.getThemeStyles(), ...codeStyles].join("\n"));

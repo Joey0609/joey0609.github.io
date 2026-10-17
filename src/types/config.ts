@@ -40,6 +40,7 @@ export enum LinkPreset {
 	Archive = 1,
 	About = 2,
   Project = 3,
+  Blogs = 4,
 }
 
 export type NavBarLink = {
@@ -92,4 +93,3 @@ export type BlogPostData = {
 export type ExpressiveCodeConfig = {
 	theme: string;
 };
-

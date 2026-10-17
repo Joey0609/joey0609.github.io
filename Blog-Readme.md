@@ -106,7 +106,7 @@ pnpm create fuwari@latest
 
 ## 项目内容与界面语言
 
-- 顶部导航提供首页、项目、关于和 GitHub；归档仍可通过分类、标签和原 URL 访问。
+- 顶部导航依次提供 About、Projects、Blogs 和 GitHub（随界面语言翻译）。默认首页 `/` 显示 About，原文章列表位于 `/blogs/`；原 `/about/` 地址保留，归档仍可通过分类、标签和原 URL 访问。
 - 在 `src/content/projects/` 添加 Markdown 项目，内容格式见该目录的 README。项目独立显示在 `/project/`，不会进入首页文章列表、归档或 RSS；搜索和站点地图包含公开项目。
 - 项目列表与详情隐藏左侧个人资料、分类和标签栏，不提供标签或分类筛选。
 - 界面仅支持简体中文（默认）、繁体中文、英文。右上角的语言选择会保存到本地；文章和项目正文保留各自原文。默认语言在 `src/config.ts` 设置，翻译在 `src/i18n/languages/`。

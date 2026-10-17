@@ -42,9 +42,9 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.Home,
-		LinkPreset.Project,
 		LinkPreset.About,
+		LinkPreset.Project,
+		LinkPreset.Blogs,
 		{
 			name: "GitHub",
 			url: "https://github.com/joey0609", // 内部链接不应包含基础路径，因为会自动添加
@@ -82,4 +82,3 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 	// 请选择深色主题，因为此博客主题目前仅支持深色背景
 	theme: "github-dark",
 };
-
