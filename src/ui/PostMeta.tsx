@@ -14,7 +14,7 @@ function formatDate(value: string): string {
 function formatStat(value: string | null | undefined, sourceUrl?: string): string {
 	if (sourceUrl && value === undefined) return "加载中";
 	if (sourceUrl && value === null) return "暂不可用";
-	if (value !== undefined && /^\d+$/.test(value)) return new Intl.NumberFormat("zh-CN").format(Number(value));
+	if (typeof value === "string" && /^\d+$/.test(value)) return new Intl.NumberFormat("zh-CN").format(Number(value));
 	return value || "";
 }
 
