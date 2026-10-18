@@ -1,6 +1,7 @@
 /* Home 场景单独布局，其他内容页继续使用原有网格。 */
 .ui-is-home { max-width: none; padding: 0; }
 .ui-is-home > .ui-header { max-width: 75rem; margin: auto; }
+.ui-is-home .ui-back-to-top { bottom: 6rem; }
 .ui-grid.ui-grid-home { display: block; margin: 0; }
 .ui-home-main { min-width: 0; }
 .ui-home-content { width: min(70rem, calc(100% - 3rem)); margin: 0 auto; padding: 5rem 0 2rem; scroll-margin-top: 6rem; }
@@ -11,25 +12,40 @@
 .intro-track { --intro-header: 72px; height: 800svh; position: relative; overflow-anchor: none; }
 .intro-viewport { --intro-space: 0%; --intro-stars: 0; --intro-ending: 0; --intro-greeting: 1; --intro-countdown: 0; --intro-progress: 0%; --intro-sky-top: color-mix(in srgb, #7294bf, #07101f var(--intro-space)); --intro-sky-middle: color-mix(in srgb, #dfb5b2, #0b172b var(--intro-space)); --intro-sky-bottom: color-mix(in srgb, #ffdbad, #101f35 var(--intro-space)); height: calc(100svh - var(--intro-header)); min-height: 480px; position: sticky; top: var(--intro-header); overflow: clip; isolation: isolate; background: #1b304b; color: #fff; }
 .dark .intro-viewport { --intro-sky-top: color-mix(in srgb, #263e65, #050c18 var(--intro-space)); --intro-sky-middle: color-mix(in srgb, #876c93, #0a1427 var(--intro-space)); --intro-sky-bottom: color-mix(in srgb, #edab8f, #0d1c31 var(--intro-space)); }
-.intro-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
-.intro-viewport { background: linear-gradient(var(--intro-sky-top), var(--intro-sky-middle) 55%, var(--intro-sky-bottom)); }
+.intro-viewport { --intro-layer-sky: 0; --intro-layer-stars: 1; --intro-layer-coast: 2; --intro-layer-earth: 3; --intro-layer-vehicle: 4; --intro-layer-studio: 5; --intro-layer-shade: 6; --intro-layer-copy: 7; }
+.intro-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-star-art { z-index: var(--intro-layer-stars); }
+.intro-flight-art { z-index: var(--intro-layer-vehicle); }
+.intro-viewport { min-height: 0; background: linear-gradient(var(--intro-sky-top), var(--intro-sky-middle) 55%, var(--intro-sky-bottom)); }
 .intro-plane { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; will-change: transform; pointer-events: none; }
 .intro-plane img { max-width: none; display: block; }
 .intro-sky-plane, .intro-coast-plane { width: 1600px; height: 900px; }
-.intro-sky-plane { z-index: 0; mask-image: linear-gradient(transparent, #000 13%); }
-.intro-coast-plane { z-index: 1; }
+.intro-sky-plane { z-index: var(--intro-layer-sky); mask-image: linear-gradient(transparent, #000 13%); }
+.intro-coast-plane { z-index: var(--intro-layer-coast); }
 .intro-coast-plane > img { position: absolute; inset: 0; mask-image: linear-gradient(90deg, #000 91%, transparent); }
-.intro-ocean { position: absolute; left: -10000px; top: 436px; width: 20000px; height: 10000px; background: var(--intro-ocean, #4b88ac); }
-.intro-earth-plane { width: 2200px; height: 1238px; z-index: 2; }
-.intro-studio-plane { width: 850px; height: 930px; z-index: 4; mask-image: linear-gradient(#000 88%, transparent); }
-.intro-studio-plane > div { width: 100%; height: 100%; mask-image: linear-gradient(90deg, transparent, #000 6%); }
-.intro-studio-plane img { position: absolute; inset: 0; will-change: opacity; }
-.intro-studio-plane .intro-studio-ledge { inset: 680px auto auto -50px; width: 950px; height: 220px; }
-.intro-vignette { z-index: 5; }
-.intro-greeting, .intro-countdown, .intro-ending, .intro-bottom, .intro-scroll-hint, .intro-progress, .intro-model-error, .intro-noscript { z-index: 6; }
-.intro-landscape-dark { display: none; }
-.dark .intro-landscape-dark { display: block; }
-.dark .intro-landscape-light { display: none; }
+.intro-ocean { position: absolute; left: -10000px; top: 436px; width: 20000px; height: 10000px; background-color: var(--intro-ocean, #4b88ac); background-image: linear-gradient(#7199bbef 0px, #527fa6e6 120px, #385f83dc 400px), url('/intro/ocean-surface.webp'); background-size: auto, 400px 400px; }
+.dark .intro-ocean { background-image: linear-gradient(#3b68a1ef 0px, #315b8ce6 120px, #1d466edc 400px), url('/intro/ocean-surface.webp'); }
+.intro-earth-plane { width: 2200px; height: 1238px; z-index: var(--intro-layer-earth); }
+.intro-studio-plane { width: 850px; height: 930px; z-index: var(--intro-layer-studio); }
+.intro-studio-plane > div { width: 100%; height: 100%; }
+.intro-studio-plane img { position: absolute; inset: 0; }
+.intro-studio-fixed { z-index: 1; }
+.intro-actor-standing { z-index: 2; will-change: opacity; }
+.intro-studio-table-front { z-index: 3; clip-path: polygon(0% 61%, 44% 59%, 94% 68%, 94% 73%, 0% 66%); }
+.intro-studio-rail-front { z-index: 3; clip-path: polygon(65% 55.4%, 100% 57%, 100% 59%, 65% 57.2%); }
+/* 坐姿抠图注册到 850 坐标中的键盘锚点；不能按透明画布边界居中。 */
+.intro-actor-seated { z-index: 4; transform-origin: 0 0; transform: translate(-42px, 158px) rotate(-2.4deg) scale(.8); will-change: opacity; }
+.intro-studio-chair-front { z-index: 5; clip-path: polygon(1.5% 57%, 5% 55.8%, 19.5% 56%, 23% 58%, 27% 68%, 29% 72%, 39% 72%, 50% 73%, 50% 76%, 40% 77%, 37% 84%, 43% 84%, 49% 87%, 49% 90%, 38% 92%, 35% 100%, 0% 100%, 0% 96%, 17% 92%, 7% 90%, 4% 86%); }
+/* 实体岩壁承托露台，右侧藤蔓覆盖裁边；中央窗口不覆盖原有家具和人物。 */
+.intro-studio-plane .intro-studio-edge { inset: 180px auto auto -100px; width: 1100px; height: 800px; z-index: 6; clip-path: polygon(0 72%, 7% 76%, 14% 79%, 21% 81%, 29% 78%, 36% 82%, 43% 77%, 51% 81%, 58% 79%, 65% 82%, 73% 77%, 81% 72%, 88% 67%, 94% 70%, 100% 75%, 100% 100%, 0 100%); }
+.intro-studio-plane .intro-studio-edge-back { inset: 80px auto auto -100px; width: 1100px; height: 800px; z-index: 0; }
+.intro-studio-loading [data-studio-layer] { visibility: hidden; }
+.intro-studio-loading-poster { z-index: 4; }
+.intro-vignette { z-index: var(--intro-layer-shade); }
+.intro-greeting, .intro-countdown, .intro-ending, .intro-bottom, .intro-scroll-hint, .intro-progress, .intro-model-error, .intro-noscript { z-index: var(--intro-layer-copy); }
+.intro-coast-plane > .intro-landscape-dark { display: none; }
+.dark .intro-coast-plane > .intro-landscape-dark { display: block; }
+.dark .intro-coast-plane > .intro-landscape-light { display: none; }
 .dark .intro-viewport { --intro-ocean: #1d456e; }
 .intro-distant-clouds { filter: blur(12px); }
 .intro-sun, .intro-distant-clouds { opacity: var(--intro-ground, 1); }
@@ -42,7 +58,7 @@
 .intro-greeting > p { margin: 0 0 .75rem; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 500; }
 .intro-greeting h1 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.35; white-space: pre-line; margin: 0 0 1.2rem; }
 .intro-greeting > span { font-size: .95rem; opacity: .8; }
-.intro-countdown { position: absolute; left: 14%; top: 39%; font: 500 clamp(2.8rem, 7vw, 6rem)/1.1 'JetBrains Mono Variable', monospace; letter-spacing: -.07em; opacity: var(--intro-countdown); pointer-events: none; }
+.intro-countdown { position: absolute; right: 14%; top: 39%; font: 500 clamp(2.8rem, 7vw, 6rem)/1.1 'JetBrains Mono Variable', monospace; letter-spacing: -.07em; opacity: var(--intro-countdown); pointer-events: none; }
 .intro-ending { position: absolute; width: min(46rem, 90%); text-align: center; left: 50%; top: 37%; transform: translate(-50%, calc((1 - var(--intro-ending)) * 25px)); opacity: var(--intro-ending); visibility: hidden; }
 .intro-track[data-progress^="0.9"] .intro-ending, .intro-track[data-progress="1.0000"] .intro-ending { visibility: visible; }
 .intro-ending p { color: #bbcee9; font-size: 1rem; letter-spacing: .06em; }
@@ -71,6 +87,10 @@
 .intro-track:has(.intro-noscript) .intro-studio-plane { inset: 0; width: 100%; height: 100%; mask: none; transform: none; }
 .intro-track:has(.intro-noscript) .intro-studio-plane > div { mask: none; }
 .intro-track:has(.intro-noscript) .intro-studio-plane img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.intro-track:has(.intro-noscript) .intro-studio-plane [data-studio-layer] { display: none; }
+.intro-track:has(.intro-noscript) .intro-studio-plane .intro-studio-chair-front { display: none; }
+.intro-track:has(.intro-noscript) .intro-studio-loading-poster { display: none; }
+.intro-track:has(.intro-noscript) .intro-studio-fallback { transform: none; z-index: 0; }
 .intro-track:has(.intro-noscript) .intro-studio-ledge { display: none; }
 .intro-reduced { height: auto; }
 .intro-reduced .intro-viewport { position: relative; top: 0; height: min(700px, 85svh); }
@@ -80,7 +100,6 @@
 @media (max-width: 767px) {
   .intro-track { height: 650svh; }
   .intro-track.intro-reduced { height: auto; }
-  .intro-viewport { min-height: 460px; }
   .intro-greeting { left: 1.4rem; right: 1.4rem; top: 6%; max-width: none; }
   .intro-greeting > p { font-size: 1.25rem; }
   .intro-greeting h1 { font-size: clamp(1.6rem, 6.5vw, 2.1rem); }
@@ -88,9 +107,15 @@
   .intro-bottom { bottom: 1.3rem; left: 1.2rem; right: 1.2rem; }
   .intro-chapter { max-width: 50%; font-size: .7rem; }
   .intro-scroll-hint { bottom: 5rem; }
-  .intro-countdown { top: 20%; left: 1.5rem; font-size: 3.3rem; }
+  .intro-countdown { top: 20%; right: 1.5rem; font-size: 3.3rem; }
   .intro-ending { top: 30%; }
   .ui-home-content { width: calc(100% - 1.5rem); padding-top: 2.5rem; }
   .ui-home-section-heading a { font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .intro-track { height: auto; } .intro-viewport { position: relative; top: 0; } .intro-scroll-hint { display: none; } }
+@media (max-height: 500px) and (min-aspect-ratio: 16/9) {
+  .intro-countdown { right: 16%; top: 32%; font-size: 3rem; }
+  .intro-ending { top: 8%; }
+  .intro-ending h2 { margin: .5rem 0 1rem; font-size: 1.6rem; }
+  .intro-scroll-hint { display: none; }
+}

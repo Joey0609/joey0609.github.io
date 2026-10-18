@@ -1,0 +1,18 @@
+{
+  "mode": "built-in imagegen",
+  "date": "2026-10-18",
+  "prompts": [
+    {
+      "asset": "public/intro/studio-empty-v2.webp",
+      "prompt": "Remove ONLY the standing young man from this image. Reconstruct the small missing balcony rail, deck and plants behind him naturally. Everything else is absolutely pixel-registered: preserve exact square canvas, viewpoint, desk, chair, computer, books, mugs, warm lamp, roof, railing and alpha holes. Do not move, restyle or resize furniture. Preserve all existing transparency and fill the removed person's silhouette with transparency wherever it opens onto the distant view. Do not add sky or scenery. This is the STATIC studio layer for a layered animation; no people anywhere."
+    },
+    {
+      "asset": "public/intro/character-seated-v2.webp",
+      "prompt": "Extract ONLY the seated young man including his visible hair, face, hoodie, hands typing, pants and visible legs from this exact image onto transparency. Preserve EXACT original square canvas size and character pixel positions, proportions, pose and warm light. Do not center or crop or enlarge him. Remove ALL furniture, laptop, desk, lamp, chair, railing, plants, roof and floor; preserve transparent holes where furniture obscured the body. His hands must remain at their exact original keyboard coordinates. No shadows outside the character. No new drawing of covered anatomy. This is an animation character layer registered back onto the unchanged studio image."
+    },
+    {
+      "asset": "public/intro/character-standing-v2.webp",
+      "prompt": "Extract ONLY the standing young man including visible hair, head, hoodie, hands on rail, pants and shoes from this exact image onto transparency. Preserve EXACT original square canvas size and character pixel positions, proportions, pose and warm light. Do not center or crop or enlarge him. Remove ALL furniture, desk, laptop, lamp, chair, railing, plants, roof and floor; keep transparent holes where desk, books or rail obscured body. His shoes and hand must remain at exact original deck and railing coordinates. No shadows outside character. No new drawing of covered anatomy. This is an animation character layer registered back onto unchanged studio image."
+    }
+  ]
+}

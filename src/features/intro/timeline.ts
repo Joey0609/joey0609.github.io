@@ -1,3 +1,5 @@
+import { sceneLayout } from "./sceneLayout";
+
 /** 所有运镜与任务事件均按进度求值，支持直接定位和反向回看。 */
 export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -10,16 +12,35 @@ export function keyframes(p: number, points: readonly (readonly [number, number]
   return points[points.length - 1][1];
 }
 
-export function sampleScene(p: number, mobile = false) {
+export function sampleScene(p: number, mobile = false, aspect = 1600 / 900) {
   const flight = ease(.435, .875, p);
-  const rise = keyframes(p, [[0, 0], [.49, 0], [.56, -100], [.66, -390], [.78, -750], [1, -850]]);
-  // 世界坐标始终保持，镜头从工作室拉远、越过露台，再追随同一枚火箭。
-  const targetX = keyframes(p, [[0, mobile ? 430 : 460], [.12, mobile ? 510 : 550], [.28, mobile ? 700 : 760], [.38, 1240], [.445, 1370], [1, 1395]]);
-  const zoom = keyframes(p, [[0, mobile ? 1.25 : 2.75], [.12, 1.8], [.27, 1.05], [.37, 1.15], [.445, 1.7], [.61, 1.7], [.74, 3.2], [.85, 2.8], [.97, 1.6], [1, 1.6]]);
-  // 地面仍可见时不越过海岸画布边界；升空后再自然将主体移到镜头中央。
-  const cx = mix(Math.min(targetX, 1600 - (mobile ? 230 : 800) / zoom), targetX, ease(.58, .7, p));
-  const cy = keyframes(p, [[0, mobile ? 450 : 500], [.12, 460], [.28, 430], [.38, 500], [.445, 500], [.64, 430], [.7, 340], [.76, 320], [.88, 430], [1, 430]]) + rise;
-  return { p, flight, rise, cx, cy, zoom, stand: ease(.12, .205, p), walk: ease(.205, .275, p), space: ease(.59, .72, p), stars: ease(.86, .975, p), ending: ease(.95, .99, p) };
+  // 一条三次贝塞尔轨迹：竖直离台，逐渐侧向加速，释放载荷前到达水平。
+  // 姿态取轨迹切线，不在每个角度关键帧暂停，也不把整幅背景一起旋转。
+  const t = ease(.49, .74, p), u = 1 - t;
+  const driftX = 3 * u * t * t * 180 + t * t * t * 650 + 420 * ease(.74, 1, p);
+  const rise = -3 * u * u * t * 560 - 3 * u * t * t * 850 - t * t * t * 850;
+  const tangentX = 6 * u * t * 180 + 3 * t * t * 470;
+  const tangentY = 3 * u * u * 560 + 6 * u * t * 290 + 0;
+  const pitch = Math.atan2(tangentX, tangentY) * 180 / Math.PI;
+  const angle = pitch * Math.PI / 180;
+  const vehicleLift = -75 * ease(.16, .43, clamp(flight / .84));
+  const focusLocalX = mix(160, 241, ease(.76, .85, p));
+  const focusLocalY = keyframes(p, [[0, 450], [.61, 450], [.74, 170], [.85, 409], [1, 409]]) + vehicleLift;
+  const dx = focusLocalX - sceneLayout.rocket.axisX, dy = focusLocalY - sceneLayout.rocket.engineY;
+  const engineX = sceneLayout.launchPad.x + driftX;
+  const engineY = sceneLayout.launchPad.y - (sceneLayout.rocket.padY - sceneLayout.rocket.engineY) * sceneLayout.rocket.scale + rise;
+  const focusX = engineX + (dx * Math.cos(angle) - dy * Math.sin(angle)) * sceneLayout.rocket.scale;
+  const focusY = engineY + (dx * Math.sin(angle) + dy * Math.cos(angle)) * sceneLayout.rocket.scale;
+  const approach = ease(.28, .445, p);
+  const introX = keyframes(p, [[0, mobile ? 430 : 460], [.12, mobile ? 510 : 550], [.28, mobile ? 700 : 760], [1, mobile ? 700 : 760]]);
+  const introY = keyframes(p, [[0, mobile ? 500 : 550], [.12, 460], [.28, 430], [1, 430]]);
+  const leftOffset = keyframes(p, [[0, mobile ? 24 : 90], [.61, mobile ? 24 : 90], [.74, mobile ? 15 : 60], [.85, 0], [1, 0]]);
+  const cx = mix(introX, focusX + leftOffset, approach);
+  const cy = mix(introY, focusY + mix(-17.6, 0, ease(.49, .74, p)), approach);
+  // 火箭局部比例固定；海岸、发射台和火箭的放大只来自这一个相机缩放。
+  const zoom = keyframes(p, [[0, mobile ? 1.05 : 1.35], [.12, 1.2], [.27, 1.05], [.37, 1.5], [.445, 3.12], [.61, 2.925], [.74, 3.9], [.85, 3.38], [.97, 2.6], [1, 2.6]])
+    * mix(1, Math.min(1, (1600 / 900) / aspect), ease(.30, .42, p));
+  return { p, flight, rise, driftX, pitch, engineX, engineY, cx, cy, zoom, space: ease(.59, .72, p), stars: ease(.86, .975, p), ending: ease(.95, .99, p) };
 }
 
 export const chapters = [
@@ -30,3 +51,5 @@ export const chapters = [
   { at: .76, cn: "让想象抵达", tw: "讓想像抵達", en: "Ideas, taking flight" },
   { at: .9, cn: "寻此苦旅，终抵群星", tw: "尋此苦旅，終抵群星", en: "Per aspera ad astra" },
 ] as const;
+
+

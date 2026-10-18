@@ -4,6 +4,7 @@ import { StudioForeground } from "./layers/StudioForeground";
 import { createFlightRenderer } from "./flight/renderFlight.js";
 import { styleRocket } from "./flight/styleRocket";
 import { chapters, clamp, ease, mix, sampleScene } from "./timeline";
+import { projectPlane, sceneLayout } from "./sceneLayout";
 import "./intro.css";
 
 type FlightRenderer = { refs: Record<string, any>; render: (p: number, time?: number, still?: boolean) => void };
@@ -23,6 +24,7 @@ export function HomeIntro() {
   const earthRef = useRef<HTMLDivElement>(null);
   const landscapeRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
+  const endingRef = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const [modelFailed, setModelFailed] = useState(false);
   const [ready, setReady] = useState(0);
@@ -63,55 +65,62 @@ export function HomeIntro() {
     if (!track || !viewport || !world) return;
     let frame = 0, top = 0, range = 1, currentChapter = -1, visible = true;
     let mobile = viewport.clientWidth / viewport.clientHeight < 1.15;
-    let screenScale = 1;
+    let screenScale = 1, aspect = 1600 / 900, lastProgress: number | null = null;
     const seatedAvatar = studioRef.current?.querySelector<HTMLElement>("[data-avatar=seated]") ?? null;
     const standingAvatar = studioRef.current?.querySelector<HTMLElement>("[data-avatar=standing]") ?? null;
     const satelliteParts = (rendererRef.current?.refs.satellites ?? []).map((node: SVGGElement) => ({ node, body: node.querySelector("[data-satellite-body]"), star: node.querySelector("[data-satellite-star]") }));
     const set = (node: Element | null, attr: string, value: string | number) => node?.setAttribute(attr, String(value));
     const measure = () => {
-      const previousRange = range, previousTop = top;
-      const previousProgress = clamp((scrollY - previousTop) / previousRange);
-      const inScene = previousRange > 1 && scrollY >= previousTop && scrollY <= previousTop + previousRange;
+      const previousRange = range;
+      // 旋转时浏览器可能先夹紧 scrollY；保留上一帧进度，不能用夹紧后的旧坐标反算。
+      const previousProgress = lastProgress ?? 0;
+      const inScene = previousRange > 1 && lastProgress !== null && previousProgress > 0 && previousProgress < 1 && visible;
       const header = document.querySelector(".ui-header")?.getBoundingClientRect().height ?? 72;
       track.style.setProperty("--intro-header", `${header}px`);
       top = track.getBoundingClientRect().top + scrollY - header;
       range = Math.max(1, track.offsetHeight - viewport.offsetHeight);
       mobile = viewport.clientWidth / viewport.clientHeight < 1.15;
-      screenScale = Math.max(viewport.clientWidth / 1600, viewport.clientHeight / 900);
+      aspect = viewport.clientWidth / viewport.clientHeight;
+      screenScale = Math.max(viewport.clientWidth / sceneLayout.width, viewport.clientHeight / sceneLayout.height);
       if (!reduced && inScene && Math.abs(previousRange - range) > 1) scrollTo({ top: top + previousProgress * range, behavior: "instant" });
       wake();
     };
     const draw = () => {
       frame = 0;
       const p = reduced ? 0 : clamp((scrollY - top) / range);
-      const s = sampleScene(p, mobile);
+      lastProgress = p;
+      const s = sampleScene(p, mobile, aspect);
       if (p > .16 && !flightAssets) setFlightAssets(true);
       track.dataset.progress = p.toFixed(4);
       viewport.style.setProperty("--intro-space", `${s.space * 100}%`);
       viewport.style.setProperty("--intro-ground", String(1 - s.space));
       viewport.style.setProperty("--intro-stars", String(ease(.56, .73, p)));
       viewport.style.setProperty("--intro-ending", String(s.ending));
+      if (endingRef.current) {
+        endingRef.current.inert = s.ending < .01;
+        endingRef.current.setAttribute("aria-hidden", String(s.ending < .01));
+      }
       viewport.style.setProperty("--intro-greeting", String(1 - ease(.08, .17, p)));
       viewport.style.setProperty("--intro-countdown", String(ease(.385, .415, p) * (1 - ease(.49, .515, p))));
       viewport.style.setProperty("--intro-progress", `${p * 100}%`);
       set(world, "transform", `translate(800 450) scale(${s.zoom}) translate(${-s.cx} ${-s.cy})`);
       // 海岸、发射台和火箭共用世界镜头，地理位置不在接近过程中切换。
-      const horizon = 450 + (436 - s.cy) * s.zoom;
+      const horizon = 450 + (sceneLayout.horizon - s.cy) * s.zoom;
       const worldScale = screenScale * s.zoom;
-      if (landscapeRef.current) landscapeRef.current.style.transform = `matrix(${worldScale},0,0,${worldScale},${-s.cx * worldScale},${-s.cy * worldScale})`;
-      if (skyRef.current) skyRef.current.style.transform = `matrix(${screenScale},0,0,${screenScale},${-800 * screenScale},${(horizon - 1100) * screenScale})`;
-      const rocketScale = mix(.13, .36, ease(.28, .445, p));
-      set(rocketRef.current, "transform", `translate(${1420 - 160 * rocketScale} ${600 - 930 * rocketScale + s.rise}) scale(${rocketScale})`);
+      if (landscapeRef.current) landscapeRef.current.style.transform = projectPlane(worldScale, -s.cx, -s.cy);
+      if (skyRef.current) skyRef.current.style.transform = projectPlane(screenScale, -800, horizon - 1100);
+      const rocketScale = sceneLayout.rocket.scale;
+      set(rocketRef.current, "transform", `translate(${s.engineX} ${s.engineY}) rotate(${s.pitch}) scale(${rocketScale}) translate(${-sceneLayout.rocket.axisX} ${-sceneLayout.rocket.engineY})`);
       const studioScale = worldScale * mix(1, .8, ease(.12, .28, p));
       if (studioRef.current) {
         studioRef.current.style.visibility = p > .5 ? "hidden" : "visible";
-        studioRef.current.style.transform = `matrix(${studioScale},0,0,${studioScale},${(40 - s.cx) * worldScale},${-s.cy * worldScale})`;
+        studioRef.current.style.transform = projectPlane(studioScale, (sceneLayout.studio.x - s.cx) * worldScale / studioScale, (sceneLayout.studio.y - s.cy) * worldScale / studioScale);
       }
       const pose = ease(.12, .255, p);
       if (seatedAvatar) seatedAvatar.style.opacity = String(1 - pose);
       if (standingAvatar) standingAvatar.style.opacity = String(pose);
       const earthY = mix(1200, 570, ease(.625, .74, p)) + 200 * ease(.85, 1, p);
-      if (earthRef.current) earthRef.current.style.transform = `matrix(${screenScale},0,0,${screenScale},${-1100 * screenScale},${(earthY - 870) * screenScale})`;
+      if (earthRef.current) earthRef.current.style.transform = projectPlane(screenScale, -1100, earthY - 870);
       const count = track.querySelector<HTMLOutputElement>("[data-countdown]");
       if (count) {
         const n = Math.max(0, 3 - Math.floor(clamp((p - .415) / .065) * 4));
@@ -124,22 +133,26 @@ export function HomeIntro() {
       const renderer = rendererRef.current;
       if (renderer) {
         renderer.render(s.flight, p * 30000, true);
-        // 发射台固定在世界坐标中，抵消火箭总成上升；后续自然退出镜头。
-        set(renderer.refs.ground, "transform", `translate(0 ${-s.rise / rocketScale})`);
-        const departure = ease(.86, .94, p) * 9000;
-        if (departure > 0) {
-          set(renderer.refs.first, "transform", `translate(-35 ${1230 + departure}) rotate(-8 160 350)`);
-          for (const side of ["left", "right"]) {
-            const node = renderer.refs[side];
-            set(node, "transform", `translate(0 ${departure}) ${node.getAttribute("transform")}`);
-          }
-          set(renderer.refs.second, "transform", `translate(0 ${1076 + departure})`);
-          set(renderer.refs.payload, "transform", `translate(18 ${-1154 - departure}) rotate(5 160 150)`);
-        }
+        // 抵消总成的横移、上升和俯仰，塔架与排焰平台始终固定在原海岸落点。
+        set(renderer.refs.ground, "transform", `translate(${sceneLayout.rocket.axisX} ${sceneLayout.rocket.engineY}) rotate(${-s.pitch}) translate(${-s.driftX / rocketScale} ${-s.rise / rocketScale}) translate(${-sceneLayout.rocket.axisX} ${-sceneLayout.rocket.engineY})`);
+        // 弃置件沿世界坐标向下离场；不能沿不断旋转的火箭局部轴退出。
+        // 每帧保留共享渲染器的分离位移，再追加单调增加的离场距离，避免重设位置后飞回。
+        const angle = s.pitch * Math.PI / 180;
+        const withdraw = (node: Element, distance: number) => {
+          set(node, "transform", `translate(${Math.sin(angle) * distance} ${Math.cos(angle) * distance}) ${node.getAttribute("transform")}`);
+        };
+        withdraw(renderer.refs.first, 18000 * ease(.68, .81, p));
+        for (const side of ["left", "right"]) withdraw(renderer.refs[side], 16000 * ease(.735, .84, p));
+        const upperDeparture = 14000 * ease(.80, .94, p);
+        withdraw(renderer.refs.second, upperDeparture);
+        // 载荷已自由飞行，抵消二级父组新增的世界位移，不能被带回或一起拖走。
+        withdraw(renderer.refs.payload, -upperDeparture);
         satelliteParts.forEach(({ node: satellite, body, star }: {node: SVGGElement; body: Element | null; star: Element | null}, i: number) => {
           const shrink = ease(.88, .97, p), center = i - 5.5;
+          const released = ease(.78, .88, p);
           const base = satellite.getAttribute("transform") || "";
-          satellite.setAttribute("transform", `${base} translate(${center * 70 * shrink} ${Math.sin(i * 2.1) * 400 * shrink})`);
+          // 同一批卫星共同散开，减少竖直排队感；两维轨迹仍按进度确定性求值。
+          satellite.setAttribute("transform", `${base} translate(${center * (30 * released + 70 * shrink)} ${(-center * 40 + Math.sin(i * 2.4) * 55) * released + Math.sin(i * 2.1) * 400 * shrink})`);
           set(body, "transform", `translate(19 0) scale(${1 - shrink}) translate(-19 0)`);
           set(star, "opacity", shrink);
         });
@@ -167,8 +180,10 @@ export function HomeIntro() {
       <div ref={landscapeRef} className="intro-plane intro-coast-plane" aria-hidden="true"><div className="intro-ocean"/><img className="intro-landscape-dark" src="/intro/coast-dusk.webp" width="1600" height="900" alt=""/><img className="intro-landscape-light" src="/intro/coast-dawn.webp" width="1600" height="900" alt=""/></div>
       <div ref={earthRef} className="intro-plane intro-earth-plane" aria-hidden="true">{flightAssets && <img src="/intro/earth.webp" width="2200" height="1238" alt=""/>}</div>
       <div ref={studioRef} className="intro-plane intro-studio-plane" aria-hidden="true"><StudioForeground/></div>
-      <svg className="intro-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg className="intro-art intro-star-art" data-scene-layer="stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g className="intro-starfield" fill="#d9eaff">{starSeeds.map((star, i) => <circle key={i} cx={star.x} cy={star.y} r={star.r} opacity={.35 + (i % 6) * .1}/>)}</g>
+      </svg>
+      <svg className="intro-art intro-flight-art" data-scene-layer="vehicle" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g ref={worldRef} transform="translate(800 450) scale(2.75) translate(-460 -500)">
           <g ref={rocketRef} transform="translate(1349.2 504.1) scale(.13)"><g visibility={ready ? "hidden" : "visible"}><path d="M150 890V130q10-40 20 0v760Z" fill="#edf2f6"/><path d="M150 410h20v60h-20Z" fill="#1b2634"/><path d="M140 899h40v20h-40Z" fill="#8893a3"/></g><g ref={modelRef}/></g>
         </g>
@@ -176,7 +191,7 @@ export function HomeIntro() {
       <div className="intro-vignette" aria-hidden="true"/>
       <div className="intro-greeting"><p>Joey0609</p><h1>{text("脚踏实地，仰望星空。", "腳踏實地，仰望星空。", "Feet on the ground.\nEyes on the stars.")}</h1></div>
       <output className="intro-countdown" data-countdown="" aria-label={text("发射倒计时", "發射倒數", "Launch countdown")}>T−03</output>
-      <div className="intro-ending"><p>Per aspera ad astra</p><h2>{text("寻此苦旅，终抵群星。", "尋此苦旅，終抵群星。", "Through hardship, to the stars.")}</h2><button type="button" onClick={skip}>{text("探索我的世界", "探索我的世界", "Explore my world")} <span aria-hidden="true">↓</span></button></div>
+      <div ref={endingRef} className="intro-ending" inert aria-hidden="true"><p>Per aspera ad astra</p><h2>{text("寻此苦旅，终抵群星。", "尋此苦旅，終抵群星。", "Through hardship, to the stars.")}</h2><button type="button" onClick={skip}>{text("探索我的世界", "探索我的世界", "Explore my world")} <span aria-hidden="true">↓</span></button></div>
       <div className="intro-bottom"><p className="intro-chapter">{locale === "en" ? chapters[chapter].en : locale === "zh_TW" ? chapters[chapter].tw : chapters[chapter].cn}</p><button type="button" className="intro-skip" onClick={skip}>{reduced ? text("探索项目", "探索專案", "Explore projects") : text("跳过开场", "略過開場", "Skip intro")} <span aria-hidden="true">↘</span></button></div>
       <div className="intro-scroll-hint" aria-hidden="true"><span/><p>{text("向下滚动，向上探索", "向下捲動，向上探索", "Scroll down. Look up.")}</p></div>
       <div className="intro-progress" aria-hidden="true"/>

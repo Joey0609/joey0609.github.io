@@ -39,9 +39,11 @@ export function styleRocket(root: Element) {
     { id: "upper-stage", x: 0, y: 205.2, w: 320, h: 103.8 },
     { id: "stage-1", x: 0, y: 309, w: 320, h: 571 },
   ];
+  const coveredGeometry: Element[] = [];
   for (const piece of pieces) {
     const group = root.querySelector(`#f9-${piece.id}`);
     if (!group || !defs) continue;
+    coveredGeometry.push(...Array.from(group.children));
     const clip = document.createElementNS(ns, "clipPath");
     clip.id = `intro-painted-${piece.id}`;
     const rect = document.createElementNS(ns, "rect");
@@ -55,4 +57,10 @@ export function styleRocket(root: Element) {
     // 原几何作为纹理尚未解码时的底色，避免加载时出现空白火箭。
     group.append(image);
   }
+  // 材质解码成功后不再绘制被完全覆盖的复杂矢量；失败时仍使用原模型。
+  const surface = new Image();
+  surface.src = "/intro/falcon-painted.webp";
+  surface.decode().then(() => coveredGeometry.forEach(node => {
+    if (node.isConnected) node.setAttribute("visibility", "hidden");
+  })).catch(() => { /* 原始几何保留作材质加载失败的后备。 */ });
 }
