@@ -42,9 +42,10 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.About,
+		LinkPreset.Home,
 		LinkPreset.Project,
 		LinkPreset.Blogs,
+		LinkPreset.About,
 		{
 			name: "GitHub",
 			url: "https://github.com/joey0609", // 内部链接不应包含基础路径，因为会自动添加

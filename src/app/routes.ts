@@ -3,7 +3,7 @@ import contentIndex from "../generated/content-index.json";
 import { PAGE_SIZE } from "../constants/constants";
 
 export default [
-  index("routes/about.tsx"),
+  index("routes/home.tsx"),
   route("blogs", "routes/blogs.tsx"),
   ...(contentIndex.posts.length > PAGE_SIZE ? [route("blogs/page/:page", "routes/blogs.tsx", { id: "paginated-blogs" })] : []),
   route("project", "routes/projects.tsx"),

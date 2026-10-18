@@ -1,0 +1,45 @@
+// 喷管外壁采用喉部后快速扩张、出口段逐渐变直的轮廓；不是翻口的喇叭。
+export const vacuumEngine = `<g id="f9-engine-mount"><path d="M147 308h26v4h-26z" fill="#b2bac0" stroke="#56616e" stroke-width=".5"/><path d="M150 311l5 8M170 311l-5 8" stroke="#a3adb6" stroke-width="1.5"/></g>
+<g id="f9-engine-chamber"><path d="M156 310h8l2 5-3 5h-6l-3-5Z" fill="url(#f9-vacuum-metal)" stroke="#8995a1" stroke-width=".5"/><path d="M155 313h10M155 315h10M157 318h6" stroke="#c1c9cc" stroke-width=".55"/></g>
+<g id="f9-engine-nozzle"><path d="M157 319h6C164 322 169 324 172 330C176 337 177 346 177.7 357Q160 360.4 142.3 357C143 346 144 337 148 330C151 324 156 322 157 319Z" fill="url(#f9-vacuum-metal)" stroke="#929ba3" stroke-width=".55"/>
+<path d="M147 332Q160 334.5 173 332" fill="none" stroke="#596877" stroke-width="1.1"/>
+${Array.from({length:12},(_,i)=>{const y=334+i*1.8,w=13.4+Math.sqrt(i/11)*3.7;return `<path d="M${160-w} ${y}Q160 ${y+1.7} ${160+w} ${y}" fill="none" stroke="${i%3?'#a0a8ae':'#495360'}" stroke-width=".3" stroke-opacity=".5"/>`;}).join('')}
+<path d="M154.5 322C147 328 145.2 341 144.6 354" fill="none" stroke="#d4d8da" stroke-width=".7" stroke-opacity=".55"/><ellipse cx="160" cy="357" rx="17.7" ry="2.6" fill="#121c28" stroke="#a0a9b0" stroke-width=".65"/><ellipse cx="160" cy="357" rx="15.6" ry="1.6" fill="#3a4149"/>
+<path d="M151 334v18M156 335v19M164 335v19M169 334v18" stroke="#c4ccd0" stroke-opacity=".17" stroke-width=".45"/></g>
+<g id="f9-engine-plumbing" fill="none"><path d="M166 310h5c5 0 6 4 4 8l-5 2v8" stroke="#555f6b" stroke-width="2.6"/><path d="M166 310h5c5 0 6 4 4 8l-5 2v8" stroke="#adb8c0" stroke-width="1.25"/><path d="M151 309v9l3 3v7M165 312l5 2" stroke="#a6b0b8" stroke-width="1.3"/><circle cx="174" cy="312.5" r="2.6" fill="#6e7c89" stroke="#c1cad0" stroke-width=".65"/><path d="M173 311h2M174 311v3" stroke="#354453" stroke-width=".55"/></g>`;
+
+const seaEngine=(x,y,back=false)=>`<g transform="translate(${x} ${y})" ${back?'opacity=".7"':''}><path d="M-2-3h4v4h-4Z" fill="#89949d"/><path d="M-1.2 0h2.4c.4 1.8 1.7 2.6 2.3 4.8.5 1.9.7 4.5.9 7.7Q0 14.2-4.4 12.5c.2-3.2.4-5.8.9-7.7C-2.9 2.6-1.6 1.8-1.2 0Z" fill="url(#f9-vacuum-metal)" stroke="#9da8ae" stroke-width=".35"/><path d="M-3 4.7Q0 5.5 3 4.7M-3.7 8.7Q0 9.7 3.7 8.7" fill="none" stroke="#a4adb5" stroke-width=".3"/><ellipse cy="12.5" rx="4.4" ry=".9" fill="#212b36" stroke="#8b97a0" stroke-width=".35"/></g>`;
+// 侧视仅保留五个外露喷口的简化轮廓，上部由尾舱遮挡。
+const sideNozzles=[{x:143,y:864},{x:177,y:864},{x:160-17*Math.SQRT1_2,y:865.4},{x:160+17*Math.SQRT1_2,y:865.4},{x:160,y:866}];
+export const seaEngines=`${sideNozzles.map(e=>seaEngine(e.x,e.y)).join('')}<path d="M139 854h42v17h-42Z" fill="#29343e" stroke="#808c96" stroke-width=".5"/><path d="M140 868h40" stroke="#91a0aa" stroke-width=".6"/>`;
+
+export const flightDefs=`<linearGradient id="f9-plume-hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf1"/><stop offset=".12" stop-color="#fff1b4"/><stop offset=".4" stop-color="#ffc76f"/><stop offset=".75" stop-color="#ea8053" stop-opacity=".65"/><stop offset="1" stop-color="#df653c" stop-opacity="0"/></linearGradient>
+<linearGradient id="f9-unified-core" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffffe3"/><stop offset=".75" stop-color="#ffe68c" stop-opacity=".95"/><stop offset="1" stop-color="#ffac50" stop-opacity="0"/></linearGradient>
+<linearGradient id="f9-core-edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".015" stop-color="#fff"/><stop offset=".985" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="f9-core-soft" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#f9-core-edge)"/></mask>
+<linearGradient id="f9-ground-right" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="354" y2="0"><stop stop-color="#fffde6"/><stop offset=".2" stop-color="#ffdc91"/><stop offset=".52" stop-color="#fba268" stop-opacity=".7"/><stop offset=".8" stop-color="#ed9364" stop-opacity=".25"/><stop offset="1" stop-color="#e89570" stop-opacity="0"/></linearGradient>
+<linearGradient id="f9-ground-left" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="-34" y2="0"><stop stop-color="#fffde6"/><stop offset=".2" stop-color="#ffdc91"/><stop offset=".52" stop-color="#fba268" stop-opacity=".7"/><stop offset=".8" stop-color="#ed9364" stop-opacity=".25"/><stop offset="1" stop-color="#e89570" stop-opacity="0"/></linearGradient>
+<radialGradient id="f9-plume-scatter" cx=".5" cy=".15" r=".73"><stop stop-color="#dce6fa" stop-opacity=".6"/><stop offset=".3" stop-color="#aeb9d8" stop-opacity=".3"/><stop offset=".65" stop-color="#adb6d0" stop-opacity=".1"/><stop offset="1" stop-color="#aebed4" stop-opacity="0"/></radialGradient>
+<linearGradient id="f9-plume-edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".4"/><stop offset=".4" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="f9-plume-soft" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#f9-plume-edge)"/></mask>
+<linearGradient id="f9-plume-vac" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e0e6ff" stop-opacity=".6"/><stop offset=".28" stop-color="#abaadf" stop-opacity=".28"/><stop offset=".7" stop-color="#9c9fc9" stop-opacity=".1"/><stop offset="1" stop-color="#aebed4" stop-opacity="0"/></linearGradient>
+<radialGradient id="f9-smoke-gradient"><stop stop-color="#c9cfd0" stop-opacity=".65"/><stop offset=".55" stop-color="#acb4bd" stop-opacity=".46"/><stop offset="1" stop-color="#91a0b2" stop-opacity="0"/></radialGradient>
+<radialGradient id="f9-ground-glow"><stop stop-color="#ffebba" stop-opacity=".9"/><stop offset=".4" stop-color="#ffaf63" stop-opacity=".35"/><stop offset="1" stop-color="#e2753c" stop-opacity="0"/></radialGradient>`;
+
+export const firstPlume=`<g id="f9-plume" data-layer="plume" opacity="0"><g id="f9-plume-flow" opacity="1">
+<path id="f9-plume-envelope" d="M140 908h40l18 116h-76Z" fill="url(#f9-plume-hot)" mask="url(#f9-plume-soft)" opacity="0"/>
+<path id="f9-plume-core" d="M138.6 878h42.8v48l-10.4 52h-22l-10.4-52Z" fill="url(#f9-unified-core)" mask="url(#f9-core-soft)" opacity="1"/>
+<g id="f9-shock-cells"/>
+<path id="f9-plume-veil" d="M141 878Q90 950 50 1120h220Q230 950 179 878Z" fill="url(#f9-plume-scatter)" mask="url(#f9-plume-soft)" opacity="0"/>
+<g id="f9-plume-filaments" fill="none" stroke="url(#f9-plume-vac)" stroke-width="1.4" opacity="0">${Array.from({length:7},()=>'<path d="M160 878v100"/>').join('')}</g>
+</g></g>`;
+export const secondPlume=`<g id="f9-vacuum-plume" data-layer="vacuum-plume" opacity="0"><path id="f9-vacuum-envelope" d="M143 359C128 380 90 467 60 530Q160 590 260 530C230 467 192 380 177 359Z" fill="url(#f9-plume-scatter)"/><path id="f9-vacuum-core" d="M147 359h26l12 74q-25 20-50 0Z" fill="url(#f9-plume-hot)" mask="url(#f9-plume-soft)" opacity=".45"/><path id="f9-vacuum-streams" d="M147 361Q124 405 95 485M173 361q23 44 52 124M152 362q-9 65-28 135M168 362q9 65 28 135" fill="none" stroke="url(#f9-plume-vac)" stroke-width="1.5" opacity=".45"/></g>`;
+
+export const groundScene=`<g id="f9-ground" data-layer="launch-site" opacity="0"><g id="f9-launch-tower" stroke="#526678" fill="#314354" stroke-width="1"><path d="M72 208h19v676H72Z"/><path d="M72 208l19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 34 19 34-19 30" fill="none" stroke="#8394a1" stroke-width="1.3"/><path d="M91 287h38l10 15h-48M91 530h43v8H91"/><path id="f9-service-arm" d="M125 287h18v6h-18Z" fill="#a0a9af"/></g>
+<path d="M-100 938h520v34H-100Z" fill="#42505e"/><path d="M-100 938h520" stroke="#97a2aa" stroke-width="1"/>
+<path d="M111 886h98v12h-98Z M114 898h12l-6 40h-18Z M194 898h12l12 40h-18Z" fill="#707e8a" stroke="#9aa4ac" stroke-width=".7"/><path d="M143 885h34v14h-34Z" fill="#192835"/>
+<path d="M143 899Q142 917 127 932Q160 939 193 932Q178 917 177 899Z" fill="#273645"/><path d="M148 903Q152 927 160 931Q168 927 172 903" stroke="#718496" stroke-width="1.5" fill="none"/>
+<g id="f9-trench-fire" opacity="0"><ellipse id="f9-impact-glow" cx="160" cy="929" rx="110" ry="63" fill="url(#f9-ground-glow)"/>
+<g fill="none" stroke-linecap="round"><path id="f9-trench-right-haze" d="M160 904Q160 937 354 934" stroke="url(#f9-ground-right)" stroke-width="48" opacity=".32"/><path id="f9-trench-left-haze" d="M160 904Q160 937-34 934" stroke="url(#f9-ground-left)" stroke-width="48" opacity=".32"/><path id="f9-trench-right-stream" d="M160 904Q160 937 354 934" stroke="url(#f9-ground-right)" stroke-width="22"/><path id="f9-trench-left-stream" d="M160 904Q160 937-34 934" stroke="url(#f9-ground-left)" stroke-width="22"/></g></g>
+<g id="f9-pad-steam" opacity="0">${Array.from({length:22},(_,i)=>{const sign=i%2?1:-1,x=160+sign*(35+(i%11)*15),y=935-(i%5)*7;return `<ellipse cx="${x}" cy="${y}" rx="${30+(i%4)*9}" ry="${19+(i%5)*6}" fill="url(#f9-smoke-gradient)"/>`;}).join('')}</g>
+</g>`;

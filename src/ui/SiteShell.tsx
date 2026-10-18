@@ -25,7 +25,7 @@ export function SiteShell({ index, children }: { index: ContentIndex; children: 
   const menuLinks = navBarConfig.links.map(link => typeof link === "number" ? [
     { name: i18n(I18nKey.home), url: "/" },
     { name: i18n(I18nKey.archive), url: "/archive/" },
-    { name: i18n(I18nKey.about), url: "/" },
+    { name: i18n(I18nKey.about), url: "/about/" },
     { name: text("项目", "專案", "Projects"), url: "/project/" },
     { name: text("博客", "部落格", "Blogs"), url: "/blogs/" },
   ][link] : link).filter(Boolean);
@@ -53,7 +53,7 @@ export function SiteShell({ index, children }: { index: ContentIndex; children: 
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [menuOpen]);
-  const navItems = menuLinks.map(link => link && ("external" in link && link.external ? <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Icon name="external" size={13} /></a> : <NavLink key={link.url} viewTransition={!projectPage && !/^\/project(?:\/|$)/.test(link.url)} to={link.url} end={link.url === "/"} className={link.url === "/" && location.pathname === "/about/" ? "active" : undefined}>{link.name}</NavLink>));
+  const navItems = menuLinks.map(link => link && ("external" in link && link.external ? <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Icon name="external" size={13} /></a> : <NavLink key={link.url} viewTransition={!projectPage && !/^\/project(?:\/|$)/.test(link.url)} to={link.url} end={link.url === "/"} >{link.name}</NavLink>));
   return <div className={`ui-site ${siteConfig.banner.enable ? "ui-has-banner" : ""} ${location.pathname === "/" ? "ui-is-home" : ""}`}>
     <a className="ui-skip-link" href="#main-content">{text("跳至正文", "跳至正文", "Skip to content")}</a>
     <header className="ui-header" ref={navRef}>
@@ -67,7 +67,7 @@ export function SiteShell({ index, children }: { index: ContentIndex; children: 
     <div className={`ui-grid${projectPage ? " ui-grid-project" : ""}`}>
       <div className="ui-sidebar-slot" inert={projectPage} aria-hidden={projectPage}>
       <aside className="ui-sidebar" aria-label={text("博客信息", "部落格資訊", "Blog information")}>
-        <section className="ui-card ui-profile"><Link to="/" aria-label={i18n(I18nKey.about)}>{index.profileImage && <img className="ui-profile-image" src={index.profileImage.src} width={index.profileImage.width} height={index.profileImage.height} alt={text("作者头像", "作者頭像", "Author profile image")} />}</Link><h2>{profileConfig.name}</h2><span className="ui-profile-rule" /><p>{profileConfig.bio}</p><div className="ui-social-links">{profileConfig.links.map(link => <a key={link.url} href={link.url} aria-label={link.name} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"><Icon name={link.icon} size={24} /></a>)}</div></section>
+        <section className="ui-card ui-profile"><Link to="/about/" aria-label={i18n(I18nKey.about)}>{index.profileImage && <img className="ui-profile-image" src={index.profileImage.src} width={index.profileImage.width} height={index.profileImage.height} alt={text("作者头像", "作者頭像", "Author profile image")} />}</Link><h2>{profileConfig.name}</h2><span className="ui-profile-rule" /><p>{profileConfig.bio}</p><div className="ui-social-links">{profileConfig.links.map(link => <a key={link.url} href={link.url} aria-label={link.name} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"><Icon name={link.icon} size={24} /></a>)}</div></section>
         <section className="ui-card ui-widget"><h2>{i18n(I18nKey.categories)}</h2><ul className="ui-categories">{categories.map(([name, count]) => <li key={name}><Link to={getCategoryUrl(name)}>{name || i18n(I18nKey.uncategorized)}<span>{count}</span></Link></li>)}</ul></section>
         <section className="ui-card ui-widget"><h2>{i18n(I18nKey.tags)}</h2><motion.div className="ui-tags" animate={{ height: tags.length < 20 || tagsOpen ? "auto" : 120 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 32 }}>{tags.map(([name, count]) => <Link key={name} to={getTagUrl(name)} title={`${count} ${i18n(I18nKey.postsCount)}`}>{name}</Link>)}</motion.div>{tags.length >= 20 && <button className="ui-text-button" type="button" aria-expanded={tagsOpen} onClick={() => setTagsOpen(value => !value)}>{tagsOpen ? text("收起", "收起", "Less") : i18n(I18nKey.more)}</button>}</section>
       </aside>

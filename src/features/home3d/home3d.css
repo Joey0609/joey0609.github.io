@@ -1,0 +1,25 @@
+.ui-is-home { max-width: none; padding: 0; }
+.ui-is-home > .ui-header { max-width: 73rem; margin: auto; }
+.ui-is-home > .ui-grid { display: block; margin: 0; }
+.ui-is-home > .ui-grid > .ui-sidebar-slot { display: none; }
+.ui-is-home > .ui-footer { max-width: 73rem; margin-inline: auto; }
+.home3d-story { height: 850svh; position: relative; }
+.home3d-sticky { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); min-height: 300px; overflow: hidden; isolation: isolate; background: #14283c; }
+.home3d-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem,8vw,8rem); color: #e8e1d1; background: radial-gradient(ellipse at 80% 90%,#476475,transparent 65%),#172b41; }
+.home3d-fallback h1 { font-size: clamp(3rem,7vw,7rem); line-height: 1.02; margin: 1.5rem 0; letter-spacing: -.04em; font-weight: 500; }
+.home3d-fallback a { margin-top: 2rem; text-decoration: underline; }
+.home3d-skip { position: absolute; top: 1rem; right: 1rem; padding: .7rem 1rem; border-radius: 2rem; border: 1px solid #ffffff45; background: #172b41dc; color: #f1e9de; z-index: 2; }
+.home3d-ending { position: absolute; bottom: 18%; left: 5%; right: 5%; text-align: center; font-size: clamp(1.2rem,3vw,2.2rem); color: #fff1da; pointer-events: none; }
+.home3d-debug { position: absolute; bottom: 1rem; left: 1rem; display: flex; gap: .75rem; align-items: center; padding: .5rem; color: white; background: #172b41dc; border-radius: .5rem; font-size: .8rem; }
+.home3d-debug input { max-width: 35vw; }
+.home3d-compact { height: calc(100svh - 4.5rem); }
+.home3d-content { max-width: 73rem; margin: auto; padding: 4rem 1rem; scroll-margin-top: 6rem; outline: none; }
+.home3d-content h2 { font-size: 1.7rem; margin: 2rem 0 1rem; }
+.home3d-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.home3d-card { padding: 1.4rem; display: block; }
+.home3d-card h3 { font-weight: 700; margin-bottom: .7rem; }
+.home3d-card p { color: var(--ui-muted); line-height: 1.7; }
+.home3d-links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; color: var(--primary); }
+@media(max-width:768px) { .home3d-cards { grid-template-columns: 1fr; } .home3d-story { height: 750svh; } .home3d-compact { height: calc(100svh - 4.6rem); } .home3d-sticky { top:4.6rem; height:calc(100svh - 4.6rem); } }
+@media(prefers-reduced-motion:reduce) { .home3d-story { height:calc(100svh - 4.6rem); } }
+@media(scripting:none) { .home3d-story { height:calc(100svh - 4.6rem); } }

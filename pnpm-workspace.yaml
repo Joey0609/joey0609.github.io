@@ -1,0 +1,5 @@
+# 仅允许运行现有构建工具的安装脚本。
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true

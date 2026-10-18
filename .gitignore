@@ -252,3 +252,6 @@ QQbotServer
 test
 tests
 .firecrawl
+
+# Local Home 3D QA captures
+.home3d-qa/
