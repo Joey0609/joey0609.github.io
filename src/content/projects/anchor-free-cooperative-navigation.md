@@ -87,6 +87,7 @@ UWB 模块使用双边双向测距，典型测距精度为 **5–20 cm**。这�
 
 ## 相关文章
 
+- 正式发表论文：[Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/document/11772507/) — IPIN 2026，IEEE Xplore。
 - [无基站多目标方位自动对齐：Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](/posts/005_anchor_free_auto_alignment/anchor_free_auto_alignment/)
 - [严格实时与轻量化足载惯导：Strictly Real-Time and Lightweight Foot-Mounted Inertial Navigation](/posts/004_realtime_footmounted_ins/real_time_foot_mounted_ins/)
 

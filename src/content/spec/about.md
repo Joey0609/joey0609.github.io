@@ -29,6 +29,8 @@ Built a complete multi-node cooperative positioning platform, including sensing 
 
 **Tech Stack**: ESP32-C6, STM32, BMI088, ADXL355, FreeRTOS, UWB/IMU Fusion, Electron, MATLAB
 
+**Published Paper**: [Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/document/11772507/) — IPIN 2026, IEEE.
+
 ### 2. Deep Learning Based Multi-scenario PDR
 *Jan 2026 – Present* | 👤 **Project Leader**
 

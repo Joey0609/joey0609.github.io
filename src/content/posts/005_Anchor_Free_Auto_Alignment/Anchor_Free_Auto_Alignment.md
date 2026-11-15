@@ -9,7 +9,9 @@ category: Research
 draft: false
 ---
 :::note
-📄 **IEEE Paper**:  [Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/) (IEEE Conference, 2026)
+📄 **Published Paper**: [Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/document/11772507/) — 2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN).
+
+**DOI**: [10.1109/IPIN72673.2026.11772507](https://doi.org/10.1109/IPIN72673.2026.11772507) · Added to IEEE Xplore on November 12, 2026.
 :::
 
 We built a **multi-target cooperative positioning system** that enables a group of users to localize themselves relative to each other in **GNSS-denied environments** (indoor, underground, dense urban) **without any pre-deployed base stations, anchor nodes, or absolute heading references**.
@@ -35,5 +37,5 @@ Throughout data collection, each node's foot-mounted module independently ran IN
 The results demonstrate that the algorithm **successfully reconstructed continuous multi-node trajectories** under real sensor noise, synchronization errors, and complex motion patterns — providing an **autonomous initialization scheme** for multi-device cooperative navigation in GNSS-denied environments.
 
 :::note
-📄 **Paper**: [Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/) — IEEE Conference, 2026
-:::note
+📄 **Paper**: [Anchor-Free Multi-Target Azimuth Auto-Alignment with UWB and IMU](https://ieeexplore.ieee.org/document/11772507/) — IPIN 2026
+:::
