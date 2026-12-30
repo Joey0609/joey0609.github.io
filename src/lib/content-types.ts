@@ -36,6 +36,16 @@ export interface PostSummary {
   nextTitle?: string;
   projectLinks?: ProjectLink[];
   projectStats?: ProjectStat[];
+  featured?: {
+    order: number;
+    title?: string;
+    label?: string;
+    brief?: string;
+    artwork?: string;
+    icon?: "adjust" | "globe" | "rocket";
+    stars?: number;
+  };
+  references?: { label: string; url: string; source: "DOI" | "IEEE Xplore" }[];
 }
 
 export interface ProjectLink {

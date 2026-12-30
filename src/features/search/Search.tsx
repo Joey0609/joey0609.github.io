@@ -1,4 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useOrbitMotion } from "../orbit/MotionPreference";
 import { Link } from "../../ui/Link";
 import { Icon } from "../../ui/Icon";
 import { useEffect, useRef, useState } from "react";
@@ -66,7 +67,7 @@ async function searchFallback(query: string): Promise<SearchItem[]> {
 
 export function Search() {
 	const { text } = useI18n();
-	const reduceMotion = useReducedMotion();
+	const { reduced: reduceMotion } = useOrbitMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const mobileButtonRef = useRef<HTMLButtonElement>(null);
 	const desktopInputRef = useRef<HTMLInputElement>(null);
@@ -158,7 +159,12 @@ export function Search() {
 	};
 
 	return (
-		<div className="ui-search" ref={rootRef}>
+		<div className="ui-search" ref={rootRef} onBlur={event => {
+			if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+				setOpen(false);
+				setMobileOpen(false);
+			}
+		}}>
 			<div className="ui-search-desktop">
 				<span className="ui-search-icon"><Icon name="search" size={20} /></span>
 				<input

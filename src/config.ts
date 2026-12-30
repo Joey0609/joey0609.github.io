@@ -9,8 +9,8 @@ import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	siteUrl: "https://joey0609.github.io/", // 站点正式网址，用于订阅、SEO 和站点地图
-	title: "Joey's Blog",
-	subtitle: "Welcome to my personal blog!",
+	title: "Joey0609",
+	subtitle: "近地轨道 · Low Orbit",
 	lang: "zh_CN", // 仅支持 zh_CN、zh_TW、en，默认简体中文
 	themeColor: {
 		hue: 250, // 主题色默认色相，范围 0 到 360。例如：红色: 0, 青色: 200, 蓝色: 250, 粉色: 345
@@ -31,6 +31,7 @@ export const siteConfig: SiteConfig = {
 		depth: 2, // 目录中显示的最大标题深度，从 1 到 3
 	},
 	favicon: [
+		{ src: "/orbit/sky-orbit.svg", sizes: "any" },
 		// 将此数组留空以使用默认 favicon
 		// {
 		//   src: '/favicon/icon.png',    // favicon 的路径，相对于 /public 目录
@@ -42,19 +43,16 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.About,
+		LinkPreset.Home,
 		LinkPreset.Project,
 		LinkPreset.Blogs,
-		{
-			name: "GitHub",
-			url: "https://github.com/joey0609", // 内部链接不应包含基础路径，因为会自动添加
-			external: true, // 显示外部链接图标，并在新标签页中打开
-		},
+		LinkPreset.Research,
+		LinkPreset.About,
 	],
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/avatar.jpg", // 相对于 /src 目录。如果以 '/' 开头则相对于 /public 目录
+	avatar: "/orbit/avatar.webp",
 	name: "Joey0609",
 	bio: "Per aspera ad astra.\n寻此苦旅，终抵群星。",
 	links: [

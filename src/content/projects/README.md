@@ -22,6 +22,13 @@ projectStats: # optional, fixed value or JSON endpoint
   - label: 访问量
     sourceUrl: https://example.com/visits.json
     valuePath: value # nested JSON path, defaults to value
+featured: # 可选；首页按 order 从小到大取前三个。未填写的项目仍会自动进入项目列表。
+  order: 1
+  title: 首页短标题 # 省略时使用 title
+  brief: 轮播短句 # 省略时使用 description 或正文首段
+  label: 项目类型
+  icon: globe # globe / rocket / adjust
+  stars: 0 # 可选的离线星数；有 GitHub 仓库链接时在浏览器中刷新
 ```
 
 正文使用与文章相同的 Markdown 功能和编译流程。项目与文章分别索引，不支持标签或分类字段。`page` 和以 `page/` 开头的 slug 为分页保留，不能用于项目。

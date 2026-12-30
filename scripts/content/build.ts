@@ -83,6 +83,13 @@ const projectFrontmatter = z.object({
   draft: z.boolean().default(false), description: z.string().default(""),
   image: z.string().default(""), showCover: z.boolean().default(true),
   lang: z.string().default(""), slug: z.string().optional(),
+  featured: z.object({
+    order: z.number().int().positive(), title: z.string().optional(),
+    label: z.string().optional(), brief: z.string().optional(),
+    artwork: z.string().regex(/^\/(?!\/)/).optional(),
+    icon: z.enum(["adjust", "globe", "rocket"]).optional(),
+    stars: z.number().int().nonnegative().optional(),
+  }).optional(),
   projectLinks: z.array(z.object({ label: z.string().min(1), url: z.string().url(), icon: z.enum(["github", "website"]) })).default([]),
   projectStats: z.array(z.object({
     label: z.string().min(1), value: z.string().min(1).optional(),
@@ -152,6 +159,7 @@ async function compile(body: string, source: string) {
   let excerpt = "";
   let plainText = "";
   const headings: Heading[] = [];
+  const references: NonNullable<PostSummary["references"]> = [];
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
     .use(() => (tree: MarkdownRoot) => {
       plainText = mdText(tree);
@@ -181,6 +189,13 @@ async function compile(body: string, source: string) {
       const images: Element[] = [];
       visit(tree, "element", node => {
         if (/^h[1-6]$/.test(node.tagName)) headings.push({ depth: Number(node.tagName[1]), slug: String(node.properties.id || ""), text: htmlText(node) });
+        // 只提取正文中已有的论文直链，忽略出版商首页和重复引用。
+        if (node.tagName === "a" && typeof node.properties.href === "string") {
+          const url = node.properties.href;
+          const source = /^https:\/\/ieeexplore\.ieee\.org\/document\/\d+/i.test(url) ? "IEEE Xplore"
+            : /^https:\/\/(?:dx\.)?doi\.org\/10\.\d+\/.+/i.test(url) ? "DOI" : null;
+          if (source && !references.some(ref => ref.url === url)) references.push({ label: htmlText(node).trim() || source, url, source });
+        }
         if (node.tagName === "img") images.push(node);
       });
       for (const image of images) {
@@ -191,7 +206,7 @@ async function compile(body: string, source: string) {
     .use(rehypeAutolinkHeadings, { behavior: "append", properties: { className: ["anchor"], "data-pagefind-ignore": true }, content: h("span", { class: "anchor-icon", "aria-hidden": "true" }, "#") })
     .use(rehypeStringify);
   const result = await processor.process(body);
-  return { html: String(result), headings, words, minutes, excerpt, plainText };
+  return { html: String(result), headings, words, minutes, excerpt, plainText, ...(references.length ? { references } : {}) };
 }
 
 async function files(directory: string, excludeReadme = false): Promise<string[]> {
@@ -262,14 +277,17 @@ for (const project of projects) await fs.writeFile(path.join(output, project.con
 const aboutSource = path.join(root, "src/content/spec/about.md");
 const about = await compile(matter(await fs.readFile(aboutSource, "utf8")).content, aboutSource);
 await fs.writeFile(path.join(output, "about.json"), JSON.stringify(about));
-search.push({ title: "About Me", url: "/", text: about.plainText });
+search.push({ title: "About Me", url: "/about/", text: about.plainText });
 const index: ContentIndex = {
   posts: posts.map(({ html, headings, rssHtml, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as PostSummary; }),
   projects: projects.map(({ html, headings, ...metadata }) => { const { plainText, ...summary } = metadata as typeof metadata & { plainText?: string }; return summary as ProjectSummary; }),
   about: { title: "About", contentFile: "about.json" },
   profileImage: profileConfig.avatar ? await imageAsset(profileConfig.avatar, path.join(root, "src")) : undefined,
   bannerImage: siteConfig.banner.src ? await imageAsset(siteConfig.banner.src, path.join(root, "src")) : undefined,
-  routes: ["/", "/blogs/", "/archive/", "/about/", "/project/", ...posts.map(post => post.url), ...projects.map(project => project.url), ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/blogs/page/${i + 2}/`), ...Array.from({ length: Math.max(0, Math.ceil(projects.length / PAGE_SIZE) - 1) }, (_, i) => `/project/page/${i + 2}/`)],
+  routes: ["/", "/blogs/", "/archive/", "/about/", "/project/", "/research/",
+    ...posts.map(post => post.url), ...projects.map(project => project.url),
+    ...Array.from({ length: Math.max(0, Math.ceil(posts.length / PAGE_SIZE) - 1) }, (_, i) => `/blogs/page/${i + 2}/`),
+    ...Array.from({ length: Math.max(0, Math.ceil(projects.length / PAGE_SIZE) - 1) }, (_, i) => `/project/page/${i + 2}/`)],
 };
 await fs.writeFile(path.join(output, "content-index.json"), JSON.stringify(index, null, 2));
 await fs.writeFile(path.join(output, "code.css"), [await ec.getBaseStyles(), await ec.getThemeStyles(), ...codeStyles].join("\n"));

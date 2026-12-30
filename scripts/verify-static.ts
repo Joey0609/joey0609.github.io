@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 import { parseDocument } from "htmlparser2";
 import matter from "gray-matter";
 import { siteConfig } from "../src/config";
+import { PAGE_SIZE } from "../src/constants/constants";
+import activityData from "../src/features/orbit/activity.json";
+import { isActivity } from "../src/features/orbit/activityData";
 import type { ContentIndex } from "../src/lib/content-types.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -52,6 +55,10 @@ function descendants(nodes: DomNode[], predicate: (node: DomNode) => boolean): D
 function textContent(node: DomNode): string {
 	if (node.type === "text") return node.data ?? "";
 	return (node.children ?? []).map(textContent).join("");
+}
+
+function hasClass(node: DomNode, name: string): boolean {
+	return node.attribs?.class?.split(/\s+/).includes(name) ?? false;
 }
 
 function routeDirectory(route: string): string {
@@ -165,9 +172,79 @@ async function main(): Promise<void> {
 		checkedRouteCount++;
 		const document = parseDocument(await readFile(htmlFile, "utf8"));
 		const nodes = descendants(document.children as DomNode[], () => true);
-    const searchBody = nodes.some(node => node.attribs && Object.hasOwn(node.attribs, "data-pagefind-body"));
-    if (route === "/") assert(searchBody, "Home About page must be included in the search index");
-    if (route === "/about/") assert(!searchBody, "Legacy /about/ page must not duplicate the home page in the search index");
+		const searchBody = nodes.some(node => node.attribs && Object.hasOwn(node.attribs, "data-pagefind-body"));
+		const links = nodes.filter(node => node.name === "a");
+		const tools = nodes.find(node => hasClass(node, "orbit-tools"));
+		const buttons = descendants(tools?.children ?? [], node => node.name === "button");
+		assert(buttons.length === 4 && hasClass(buttons[0], "sky-toggle") &&
+			buttons[1].attribs?.["aria-controls"] === "language-menu" && hasClass(buttons[2], "ui-search-mobile-button") &&
+			buttons[3].attribs?.["aria-controls"] === "site-preferences",
+			`${route}: expected theme, language, search and more buttons in the shared header`);
+		const footer = nodes.find(node => hasClass(node, "orbit-footer"));
+		const footerLinks = descendants(footer?.children ?? [], node => node.name === "a").map(node => node.attribs?.href);
+		assert(footerLinks.join(" ") === "/archive/ /rss.xml /sitemap-index.xml",
+			`${route}: expected only archive, RSS and sitemap links in the shared footer`);
+		if (route === "/about/") assert(searchBody, "About page must be included in the search index");
+		if (route === "/" || route === "/project/") {
+			const nav = nodes.find(node => node.name === "nav" && hasClass(node, "orbit-nav"));
+			const entries = descendants(nav?.children ?? [], node => node.name === "a");
+			assert(entries[0]?.attribs?.href === "/" && entries[1]?.attribs?.href === "/project/",
+				`${route}: expected separate Home and Projects links at the start of the navigation`);
+			const current = entries.filter(node => node.attribs?.["aria-current"] === "page");
+			assert(current.length === 1 && current[0].attribs?.href === route, `${route}: incorrect current navigation link`);
+		}
+		if (route === "/") {
+			assert(!searchBody, "Home scene must not be included in the search index");
+			const main = nodes.find(node => node.name === "main");
+			assert(main?.children?.find(node => node.name)?.attribs?.id === "home-content", "Home must start with the welcome board");
+			const board = nodes.find(node => hasClass(node, "orbit-board"));
+			const activity = nodes.filter(node => hasClass(node, "orbit-activity"));
+			assert(activity.length === 1 && board?.children?.includes(activity[0]), "Expected one GitHub contribution chart on the welcome board");
+			const feed = await readJson<unknown>(path.join(CLIENT_DIR, "_generated/activity.json"));
+			assert(isActivity(feed) && JSON.stringify(feed) === JSON.stringify(activityData), "Invalid or stale GitHub activity feed");
+			const dots = nodes.filter(node => hasClass(node, "activity-dot"));
+			const info = nodes.find(node => hasClass(node, "activity-info"));
+			const total = descendants(info?.children ?? [], node => node.name === "b")[0];
+			assert(dots.length === activityData.counts.length && dots.map(dot => dot.attribs?.["data-level"]).join("") === activityData.levels,
+				"Prerendered contribution chart differs from the calendar");
+			assert(total && Number(textContent(total)) === activityData.counts.reduce((sum, n) => sum + n, 0), "Incorrect GitHub contribution total");
+			assert(!nodes.some(node => hasClass(node, "feature-auto")), "Unexpected pause button on the featured card");
+			const player = board?.children?.find(node => hasClass(node, "orbit-music"));
+			const controls = descendants(player?.children ?? [], node => node.name === "button" || node.name === "input");
+			const audio = player?.children?.find(node => node.name === "audio")?.attribs;
+			assert(audio?.["data-src"] === "/orbit/canon.m4a" && !audio.src && audio.preload === "none" && !("autoplay" in audio),
+				"Home must load Canon on demand without autoplay");
+			assert(controls.some(node => node.name === "button" && node.attribs?.["aria-label"]) &&
+				controls.some(node => node.attribs?.type === "range" && node.attribs["aria-label"]),
+				"Expected accessible playback and seek controls");
+			if (audio?.["data-src"]) await checkLocalResource(audio["data-src"], route);
+			const latest = links.find(node => node.attribs?.["data-latest-post"] !== undefined);
+			const first = publicPosts[0];
+			assert(first ? latest?.attribs?.href === first.url && textContent(latest).includes(first.title) : !latest,
+				"Home does not link to the newest published Markdown article");
+			const featured = index.projects.filter(p => p.featured && !p.draft)
+				.sort((a, b) => a.featured!.order - b.featured!.order).slice(0, 3).map(p => p.url);
+			const cards = links.filter(node => node.attribs?.["data-featured-project"]).map(node => node.attribs?.href);
+			assert(JSON.stringify(cards) === JSON.stringify(featured), "Featured project links differ from project frontmatter");
+		}
+		if (route === "/archive/") {
+			const archived = new Set(links.map(link => link.attribs?.href));
+			for (const post of publicPosts) assert(archived.has(post.url), `Missing article in archive: ${post.url}`);
+		}
+		const listing = /^\/(blogs|project)(?:\/page\/(\d+))?\/$/.exec(route);
+		if (listing || route === "/research/") {
+			const offset = (Number(listing?.[2] || 1) - 1) * PAGE_SIZE;
+			const entries = listing?.[1] === "project" ? index.projects : publicPosts;
+			const expected = listing ? entries.slice(offset, offset + PAGE_SIZE)
+				: publicPosts.filter(p => /^research$/i.test(p.category.trim()) || p.references?.length);
+			const cards = nodes.filter(node => node.name === "article" && node.attribs?.["data-content-slug"]);
+			assert(cards.length === expected.length, `${route}: wrong number of entries`);
+			for (const [position, post] of expected.entries()) {
+				const cardLinks = descendants(cards[position]?.children || [], node => node.name === "a");
+				assert(cardLinks.some(node => node.attribs?.href === post.url && textContent(node) === post.title),
+					`${route}: missing or misordered card for ${post.url}`);
+			}
+		}
 		const title = nodes.find((node) => node.name === "title");
 		assert(Boolean(title && textContent(title).trim()), `${route}: missing non-empty HTML title`);
 		const description = nodes.find(
@@ -192,6 +269,11 @@ async function main(): Promise<void> {
 	}
 
 	const routeSet = new Set(index.routes);
+	const fallback = await readJson<{ url: string; title: string }[]>(path.join(CLIENT_DIR, "_generated/search.json"));
+	const indexed = new Map(fallback.map(entry => [entry.url, entry.title]));
+	for (const entry of [...publicPosts, ...index.projects]) {
+		assert(indexed.get(entry.url) === entry.title, `Missing fallback search entry: ${entry.url}`);
+	}
 	for (const post of publicPosts) {
 		checkedPostCount++;
 		assert(routeSet.has(post.url), `${post.url}: post URL is missing from content index routes`);
@@ -199,7 +281,7 @@ async function main(): Promise<void> {
 		if (!(await exists(pageFile))) continue;
 		const document = parseDocument(await readFile(pageFile, "utf8"));
 		const nodes = descendants(document.children as DomNode[], () => true);
-const articleTitle = nodes.find(
+		const articleTitle = nodes.find(
 			(node) =>
 				node.name === "h1" &&
 				(node.attribs?.class ?? "").split(/\s+/).includes("ui-article-title"),
@@ -209,7 +291,7 @@ const articleTitle = nodes.find(
 			`${post.url}: h1.ui-article-title does not match source title`,
 		);
 		assert(
-			nodes.some((node) => node.attribs?.class?.split(/\s+/).includes("custom-md")),
+			nodes.some((node) => hasClass(node, "custom-md")),
 			`${post.url}: missing .custom-md article body`,
 		);
 
@@ -250,8 +332,7 @@ const articleTitle = nodes.find(
 	if (await exists(sitemapFile)) {
 		const sitemap = parseDocument(await readFile(sitemapFile, "utf8"), { xmlMode: true });
 		const sitemapLocs = descendants(sitemap.children as DomNode[], (node) => node.name === "loc")
-			.map((node) => textContent(node).trim())
-			.filter((loc) => !loc.endsWith("/404/") && !loc.endsWith("/404"));
+			.map((node) => textContent(node).trim());
 		const expectedLocs = index.routes
 			.filter((route) => route !== "/404" && route !== "/404/")
 			.map(absoluteRoute);
@@ -263,6 +344,13 @@ const articleTitle = nodes.find(
 
 	const sitemapIndexFile = path.join(CLIENT_DIR, "sitemap-index.xml");
 	assert(await exists(sitemapIndexFile), "Missing sitemap-index.xml");
+	if (await exists(sitemapIndexFile)) {
+		const sitemapIndex = parseDocument(await readFile(sitemapIndexFile, "utf8"), { xmlMode: true });
+		const locs = descendants(sitemapIndex.children as DomNode[], (node) => node.name === "loc");
+		assert(locs.length === 1 && textContent(locs[0]).trim() === absoluteRoute("sitemap-0.xml"),
+			"Sitemap index must point to the public sitemap-0.xml");
+	}
+
 	const pagefindFile = path.join(CLIENT_DIR, "pagefind", "pagefind-entry.json");
 	assert(await exists(pagefindFile), "Missing Pagefind pagefind-entry.json");
 	if (await exists(pagefindFile)) {

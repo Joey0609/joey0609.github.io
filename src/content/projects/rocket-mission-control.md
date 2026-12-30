@@ -4,6 +4,13 @@ published: 2026-10-17
 description: 面向发射直播与任务演示的火箭控制台，整合任务倒计时、遥测仪表盘、发动机状态、事件时间轴、型号配置和多端实时同步。
 lang: zh_CN
 slug: rocket-mission-control
+featured:
+  order: 3
+  title: 火箭发射控制台
+  label: 发射直播与模拟遥测
+  brief: 在直播中同步展示发射进度和模拟遥测数据
+  icon: rocket
+  stars: 6
 showCover: false
 draft: false
 projectLinks:

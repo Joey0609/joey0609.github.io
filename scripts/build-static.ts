@@ -1,29 +1,14 @@
 import { copyFile, mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import RSS from "rss";
 import { siteConfig } from "../src/config.ts";
 import type { CompiledPost, ContentIndex } from "../src/lib/content-types.ts";
+import { makeRss, makeSitemap, makeSitemapIndex } from "../src/lib/site-xml.server.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLIENT_DIR = path.join(ROOT, "build", "client");
 const GENERATED_DIR = path.join(ROOT, "src", "generated");
 const SITE_URL = siteConfig.siteUrl;
-const INVALID_XML_CHARS =
-	/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFDD0-\uFDEF\uFFFE\uFFFF]/g;
-
-function escapeXml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&apos;");
-}
-
-function absoluteUrl(route: string): string {
-	return new URL(route.replace(/^\/+/, ""), SITE_URL).href;
-}
 
 function generatedFile(contentFile: string): string {
 	const filePath = path.resolve(GENERATED_DIR, contentFile);
@@ -106,14 +91,6 @@ async function normalizeRouteDirectories(routes: string[]): Promise<void> {
 	}
 }
 
-function makeSitemap(routes: string[]): string {
-	const locs = routes
-		.filter((route) => route !== "/404/" && route !== "/404")
-		.map((route) => `  <url><loc>${escapeXml(absoluteUrl(route))}</loc></url>`)
-		.join("\n");
-	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs}\n</urlset>\n`;
-}
-
 async function main(): Promise<void> {
 	const indexPath = path.join(GENERATED_DIR, "content-index.json");
 	const notFoundPage = path.join(CLIENT_DIR, "404", "index.html");
@@ -132,44 +109,14 @@ async function main(): Promise<void> {
 		posts.push(await readJson<CompiledPost>(generatedFile(summary.contentFile)));
 	}
 
-	const feed = new RSS({
-		title: siteConfig.title,
-		description: siteConfig.subtitle || "No description",
-		site_url: SITE_URL,
-		feed_url: absoluteUrl("rss.xml"),
-		language: siteConfig.lang,
-		custom_namespaces: {
-			content: "http://purl.org/rss/1.0/modules/content/",
-		},
-	});
-	for (const post of posts) {
-		const published = new Date(post.published);
-		if (Number.isNaN(published.getTime())) {
-			throw new Error(`Invalid published date for post ${post.slug}: ${post.published}`);
-		}
-		const cleanHtml = post.rssHtml.replace(INVALID_XML_CHARS, "");
-		feed.item({
-			title: post.title,
-			description: (post.description || "").replace(INVALID_XML_CHARS, ""),
-			url: absoluteUrl(post.url),
-			date: published,
-			custom_elements: [
-				{ "content:encoded": { _cdata: cleanHtml } },
-			],
-		});
-	}
-
-	const sitemapRoutes = [...new Set(index.routes)].filter(
-		(route) => route !== "/404/" && route !== "/404",
-	);
-	const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${escapeXml(absoluteUrl("sitemap-0.xml"))}</loc></sitemap>\n</sitemapindex>\n`;
-	const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /assets/\n\nSitemap: ${absoluteUrl("sitemap-index.xml")}\n`;
+	const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /assets/\n\nSitemap: ${new URL("sitemap-index.xml", SITE_URL).href}\n`;
 
 	await mkdir(CLIENT_DIR, { recursive: true });
 	await Promise.all([
-		writeFile(path.join(CLIENT_DIR, "rss.xml"), feed.xml({ indent: true }), "utf8"),
-		writeFile(path.join(CLIENT_DIR, "sitemap-index.xml"), sitemapIndex, "utf8"),
-		writeFile(path.join(CLIENT_DIR, "sitemap-0.xml"), makeSitemap(sitemapRoutes), "utf8"),
+		copyFile(path.join(ROOT, "src/features/orbit/activity.json"), path.join(CLIENT_DIR, "_generated/activity.json")),
+		writeFile(path.join(CLIENT_DIR, "rss.xml"), makeRss(posts, SITE_URL), "utf8"),
+		writeFile(path.join(CLIENT_DIR, "sitemap-index.xml"), makeSitemapIndex(SITE_URL), "utf8"),
+		writeFile(path.join(CLIENT_DIR, "sitemap-0.xml"), makeSitemap(index, SITE_URL), "utf8"),
 		writeFile(path.join(CLIENT_DIR, "robots.txt"), robotsTxt, "utf8"),
 		writeFile(path.join(CLIENT_DIR, ".nojekyll"), "", "utf8"),
 		copyFile(notFoundPage, path.join(CLIENT_DIR, "404.html")),

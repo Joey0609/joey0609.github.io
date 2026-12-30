@@ -8,7 +8,8 @@
 
 :root { --hue: 250; --ui-text: oklch(.24 .015 var(--hue)); --ui-muted: oklch(.53 .015 var(--hue)); --ui-border: oklch(.86 .02 var(--hue)); --ui-width: 75rem; color-scheme: light; }
 :root.dark { --ui-text: oklch(.91 .01 var(--hue)); --ui-muted: oklch(.68 .015 var(--hue)); --ui-border: oklch(.34 .02 var(--hue)); color-scheme: dark; }
-html { background: var(--page-bg); color: var(--ui-text); font-family: Roboto, system-ui, -apple-system, sans-serif; font-size: 16px; scrollbar-gutter: stable; }
+/* Keep the same viewport width on short and scrolling routes, including classic scrollbars. */
+html { background: var(--page-bg); color: var(--ui-text); font-family: Roboto, system-ui, -apple-system, sans-serif; font-size: 16px; overflow-y: scroll; }
 body { margin: 0; min-width: 0; }
 html, body, .ui-header, .ui-card, .ui-popover, .ui-search-panel, .ui-icon-button, .ui-footer { transition: background-color .2s, color .2s, border-color .2s; }
 button, input { font: inherit; }
@@ -126,7 +127,7 @@ img { max-width: 100%; }
 .ui-back-to-top { position: fixed; bottom: 1.75rem; right: max(1rem, calc((100vw - var(--ui-width)) / 2 - 3.5rem)); background: var(--card-bg); box-shadow: 0 4px 20px #0001; z-index: 30; }
 .ui-theme-controls { display: flex; align-items: center; }
 .ui-theme-control-group { position: relative; }
-.ui-theme-control-group:has(.ui-theme-mode-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: 100%; }
+.ui-theme-control-group:has(.ui-theme-mode-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: max(100%, 10rem); }
 .ui-popover, .ui-search-panel { position: absolute; top: calc(100% + .9rem); right: 0; z-index: 70; padding: .5rem; background: var(--float-panel-bg); border: 1px solid var(--ui-border); border-radius: .9rem; box-shadow: 0 14px 40px #0002; transform-origin: top right; }
 .ui-theme-mode-popover { min-width: 10rem; }
 .ui-popover-item { display: flex; gap: .7rem; align-items: center; width: 100%; border: 0; border-radius: .5rem; background: transparent; color: var(--ui-text); text-align: left; padding: .7rem .8rem; }
@@ -191,8 +192,6 @@ img { max-width: 100%; }
 .ui-button { display: inline-block; padding: .8rem 1.2rem; border-radius: .7rem; color: var(--btn-content); background: var(--btn-regular-bg); }
 .ui-skip-link { position: fixed; top: -5rem; left: 1rem; padding: .8rem; background: var(--card-bg); z-index: 100; border-radius: .5rem; }
 .ui-skip-link:focus { top: .5rem; }
-.ui-navigation-progress { position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--primary); animation: ui-pulse .8s ease-in-out infinite alternate; }
-@keyframes ui-pulse { from { opacity: .35 } to { opacity: 1 } }
 .ui-header { view-transition-name: site-header; }
 ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: cubic-bezier(.22, 1.08, .36, 1); }
 ::view-transition-old(root) { animation: none; }
@@ -271,11 +270,10 @@ img { max-width: 100%; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 
-.ui-language-control { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: .7rem; color: var(--ui-text); }
 @media (max-width: 479.98px) {
   .ui-header { flex-wrap: wrap; }
   .ui-brand { gap: .25rem; font-size: .8rem; }
-  .ui-header-actions .ui-icon-button, .ui-language-control { width: 2.25rem; min-width: 2.25rem; }
+  .ui-header-actions .ui-icon-button { width: 2.25rem; min-width: 2.25rem; }
 }
 @media (max-width: 359.98px) {
   .ui-brand span { max-width: 4.2rem; white-space: normal; line-height: 1.15; }
@@ -285,11 +283,5 @@ img { max-width: 100%; }
   .ui-menu-toggle { display: inline-flex; }
 }
 
-/* 主题与语言共用紧凑的菜单行和选中态。 */
-.ui-theme-mode-popover, .ui-language-popover { padding: .35rem; }
-.ui-theme-mode-popover .ui-popover-item, .ui-language-popover .ui-popover-item { padding: .45rem .75rem; min-height: 2.5rem; line-height: 1.4; }
-.ui-language-popover { min-width: 10rem; }
-.ui-language-symbol { font-size: 1.1rem; font-weight: 500; line-height: 1; }
-.ui-language-symbol > span { font-size: .75rem; margin-left: -.15rem; }
-.ui-language-control:has(.ui-language-popover)::after { content: ''; position: absolute; top: 100%; right: 0; height: 1rem; width: 100%; }
-
+.ui-theme-mode-popover { padding: .35rem; }
+.ui-theme-mode-popover .ui-popover-item { padding: .45rem .75rem; min-height: 2.5rem; line-height: 1.4; }

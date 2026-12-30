@@ -6,10 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   check:
@@ -41,9 +43,14 @@ jobs:
       - name: Run Type Check
         run: pnpm check
 
+      - name: Test contribution calendar
+        run: pnpm exec tsx --test scripts/content/sync-activity.test.ts
+
   build:
     needs: check
     runs-on: ubuntu-latest
+    outputs:
+      unchanged: ${{ steps.activity.outputs.unchanged }}
     permissions:
       contents: read
     steps:
@@ -64,19 +71,29 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Refresh GitHub contributions
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        id: activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm sync:activity
+
       - name: Build site
+        if: steps.activity.outputs.unchanged != 'true'
         run: pnpm build
 
       - name: Verify static artifacts
+        if: steps.activity.outputs.unchanged != 'true'
         run: pnpm verify:static
 
       - name: Upload Pages artifact
+        if: steps.activity.outputs.unchanged != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/client
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.unchanged != 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:

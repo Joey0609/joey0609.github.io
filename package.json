@@ -12,6 +12,7 @@
     "check": "tsc -p tsconfig.json",
     "build": "tsx scripts/content/build.ts && react-router build && tsx scripts/build-static.ts && pagefind --site build/client",
     "preview": "node scripts/serve-static.mjs",
+    "sync:activity": "tsx scripts/content/sync-activity.ts",
     "verify:static": "tsx scripts/verify-static.ts",
     "type-check": "tsc -p tsconfig.json",
     "new-post": "node scripts/new-post.js",

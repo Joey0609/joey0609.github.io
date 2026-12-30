@@ -11,13 +11,6 @@ function formatDate(value: string): string {
 	return value.slice(0, 10);
 }
 
-function formatStat(value: string | null | undefined, sourceUrl?: string): string {
-	if (sourceUrl && value === undefined) return "加载中";
-	if (sourceUrl && value === null) return "暂不可用";
-	if (typeof value === "string" && /^\d+$/.test(value)) return new Intl.NumberFormat("zh-CN").format(Number(value));
-	return value || "";
-}
-
 function categoryToArchiveQuery(category: string): string {
 	const normalized = category.trim();
 	if (
@@ -29,9 +22,15 @@ function categoryToArchiveQuery(category: string): string {
 	return `?category=${encodeURIComponent(normalized)}`;
 }
 
-export function PostMeta({ post }: { post: PostSummary }) {
-  const { i18n, text } = useI18n();
-  const project = post.url.startsWith("/project/");
+export function PostMeta({ post, linksOnly = false }: { post: PostSummary; linksOnly?: boolean }) {
+	const { i18n, text, locale } = useI18n();
+	const project = post.url.startsWith("/project/");
+	function formatStat(value: string | null | undefined, sourceUrl?: string): string {
+		if (sourceUrl && value === undefined) return text("加载中", "載入中", "Loading");
+		if (sourceUrl && value === null) return text("暂不可用", "暫時無法使用", "Unavailable");
+		if (typeof value === "string" && /^\d+$/.test(value)) return new Intl.NumberFormat(locale.replace("_", "-")).format(Number(value));
+		return value || "";
+	}
 	const [liveStats, setLiveStats] = useState<Record<string, string | null>>({});
 	useEffect(() => {
 		const stats = post.projectStats?.filter(stat => stat.sourceUrl) || [];
@@ -59,14 +58,14 @@ export function PostMeta({ post }: { post: PostSummary }) {
 	const hasDistinctUpdate = Boolean(post.updated && post.updated !== post.published);
 	return (
 		<div className="ui-post-meta">
-			<div className="ui-meta-date">
+			{!linksOnly && <div className="ui-meta-date">
 				<span className="meta-icon"><Icon name="calendar" /></span>
 				<time className="text-50 text-sm font-medium" dateTime={post.published}>
 					{formatDate(post.published)}
 				</time>
-			</div>
+			</div>}
 
-			{hasDistinctUpdate && post.updated && (
+			{!linksOnly && hasDistinctUpdate && post.updated && (
 				<div className="ui-meta-date ui-meta-updated">
 					<span className="meta-icon"><Icon name="calendarEdit" /></span>
 					<time className="text-50 text-sm font-medium" dateTime={post.updated}>
@@ -124,4 +123,3 @@ export function PostMeta({ post }: { post: PostSummary }) {
 		</div>
 	);
 }
-

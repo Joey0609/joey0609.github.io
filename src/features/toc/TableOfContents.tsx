@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useOrbitMotion } from "../orbit/MotionPreference";
+import { OrbitIcon } from "../orbit/OrbitIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { siteConfig } from "@/config";
@@ -14,7 +16,8 @@ function removeTrailingHash(text: string) {
 
 export function TableOfContents({ headings }: Props) {
 	const { text } = useI18n();
-	const reduceMotion = useReducedMotion();
+	const { reduced: reduceMotion } = useOrbitMotion();
+	const [expanded, setExpanded] = useState(false);
 	const navRef = useRef<HTMLElement>(null);
 	const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
 	const frameRef = useRef<number | null>(null);
@@ -114,14 +117,17 @@ export function TableOfContents({ headings }: Props) {
 				element.style.scrollMarginTop = previousScrollMargins[index];
 			});
 		};
-	}, [visibleHeadings, scheduleUpdate]);
+	}, [visibleHeadings, scheduleUpdate, expanded]);
 
 	if (!siteConfig.toc.enable || visibleHeadings.length === 0) return null;
 
 	return (
-		<nav className="ui-toc" aria-label={text("目录", "目錄", "Table of contents")} ref={navRef}>
-			<div className="ui-toc-label">{text("本页内容", "本頁內容", "On this page")}</div>
-			<div className="ui-toc-links">
+		<nav className="ui-toc orbit-glass" aria-label={text("目录", "目錄", "Table of contents")} ref={navRef}>
+			<div className="ui-toc-label"><OrbitIcon name="list"/>{text("本页目录", "本頁目錄", "On this page")}</div>
+			<button type="button" className="toc-toggle" aria-expanded={expanded} aria-controls="toc-contents" onClick={() => setExpanded(!expanded)}>
+				<OrbitIcon name="list"/>{text("本页目录", "本頁目錄", "On this page")}<OrbitIcon name="down" size={17}/>
+			</button>
+			<div className="ui-toc-links" id="toc-contents">
 				{indicator && (
 					<motion.div
 						className="ui-toc-active-indicator"
@@ -135,6 +141,7 @@ export function TableOfContents({ headings }: Props) {
 					<a
 						className={`ui-toc-link${index === activeIndex ? " ui-toc-active" : ""}`}
 						href={`#${encodeURIComponent(heading.slug)}`}
+						onClick={() => setExpanded(false)}
 						key={`${heading.slug}:${index}`}
 						ref={(node) => { linksRef.current[index] = node; }}
 						aria-current={index === activeIndex ? "location" : undefined}

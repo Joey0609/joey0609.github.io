@@ -3,6 +3,7 @@ import type PhotoSwipeLightbox from "photoswipe/lightbox";
 
 import type { ImageAsset } from "../../lib/content-types";
 import { useI18n } from "../../i18n/LocaleProvider";
+import { useOrbitMotion } from "../orbit/MotionPreference";
 
 type MarkdownProps = {
 	html: string;
@@ -35,6 +36,7 @@ function getHashHeading(root: HTMLElement): HTMLElement | null {
 
 export function Markdown({ html, cover, coverAlt, indexForSearch = true }: MarkdownProps) {
 	const { text: localize, locale } = useI18n();
+	const { reduced: reduceMotion } = useOrbitMotion();
 	const resolvedCoverAlt = coverAlt ?? localize("文章封面", "文章封面", "Article cover");
 	const rootRef = useRef<HTMLElement>(null);
 	const liveRef = useRef<HTMLSpanElement>(null);
@@ -95,7 +97,6 @@ export function Markdown({ html, cover, coverAlt, indexForSearch = true }: Markd
 					import("photoswipe"),
 				]).then(([lightboxModule, photoSwipeModule]) => {
 					if (disposed) return null;
-					const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 					const instance = new lightboxModule.default({
 						gallery: root,
 						children: IMAGE_SELECTOR,
@@ -320,7 +321,7 @@ export function Markdown({ html, cover, coverAlt, indexForSearch = true }: Markd
 				else image.setAttribute("aria-label", attributes.label);
 			}
 		};
-	}, [html, cover?.src, cover?.originalSrc, cover?.width, cover?.height, resolvedCoverAlt, locale, localize]);
+	}, [html, cover?.src, cover?.originalSrc, cover?.width, cover?.height, resolvedCoverAlt, locale, localize, reduceMotion]);
 
 	return (
 		<article className="ui-markdown-article" ref={rootRef}>

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLoaderData, useSearchParams } from "react-router";
+import { useLoaderData, useSearchParams } from "react-router";
+import { Link } from "../../ui/Link";
+import { OrbitIcon, Underline } from "../../features/orbit/OrbitIcon";
+import { useBookmarks } from "../../features/orbit/bookmarks";
 import { contentIndex } from "../../lib/content.server";
 import { pageMeta } from "../../lib/seo";
 
@@ -30,6 +33,8 @@ export default function ArchivePage() {
 	const selectedTags = mounted ? searchParams.getAll("tag") : [];
 	const selectedCategories = mounted ? searchParams.getAll("category") : [];
 	const uncategorized = mounted && searchParams.has("uncategorized");
+	const savedOnly = mounted && searchParams.has("saved");
+	const bookmarks = useBookmarks();
 
 	const categories = useMemo(
 		() =>
@@ -44,22 +49,19 @@ export default function ArchivePage() {
 	);
 
 	const filteredPosts = useMemo(() => {
-		let result = posts;
+		let result = savedOnly ? posts.filter(post => bookmarks.includes(post.url)) : posts;
 		if (selectedTags.length > 0) {
 			result = result.filter((post) =>
 				post.tags.some((tag) => selectedTags.includes(tag)),
 			);
 		}
-		if (selectedCategories.length > 0) {
+		if (selectedCategories.length > 0 || uncategorized) {
 			result = result.filter((post) =>
-				selectedCategories.includes(post.category?.trim() ?? ""),
+				selectedCategories.includes(post.category.trim()) || (uncategorized && !post.category.trim()),
 			);
 		}
-		if (uncategorized) {
-			result = result.filter((post) => !post.category?.trim());
-		}
 		return result;
-	}, [posts, selectedTags, selectedCategories, uncategorized]);
+	}, [posts, selectedTags, selectedCategories, uncategorized, savedOnly, bookmarks]);
 
 	const groups = useMemo(() => {
 		const byYear = new Map<number, PostSummary[]>();
@@ -107,19 +109,25 @@ export default function ArchivePage() {
 		next.delete("tag");
 		next.delete("category");
 		next.delete("uncategorized");
+		next.delete("saved");
 		setSearchParams(next);
 	}
 
 	return (
 		<section className="ui-archive">
-			<header className="ui-page-heading">
-				<h1>{i18n(I18nKey.archive)}</h1>
+			<header className="orbit-page-title">
+				<h1>{i18n(I18nKey.archive)}<Underline/></h1>
 				<p className="ui-muted" aria-live="polite">
 					{filteredPosts.length} {i18n(filteredPosts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
 				</p>
 			</header>
 
-			<div className="ui-filter-row" aria-label={i18n(I18nKey.categories)}>
+			<div className="ui-filter-row orbit-glass" aria-label={i18n(I18nKey.categories)}>
+					<button type="button" className="ui-filter-chip saved-filter" aria-pressed={savedOnly} onClick={() => {
+						const next = new URLSearchParams(searchParams);
+						if (savedOnly) next.delete("saved"); else next.set("saved", "1");
+						setSearchParams(next);
+					}}><OrbitIcon name="bookmark" size={16}/>{text("我的收藏", "我的收藏", "Saved")}</button>
 					<span className="ui-muted">{i18n(I18nKey.categories)}:</span>
 					{categories.map((category) => (
 						<button
@@ -151,7 +159,7 @@ export default function ArchivePage() {
 							#{tag} ×
 						</button>
 					))}
-					{(selectedTags.length > 0 || selectedCategories.length > 0 || uncategorized) && (
+					{(selectedTags.length > 0 || selectedCategories.length > 0 || uncategorized || savedOnly) && (
 						<button type="button" className="ui-muted" onClick={clearFilters}>
 							{text("清除筛选", "清除篩選", "Clear filters")}
 						</button>

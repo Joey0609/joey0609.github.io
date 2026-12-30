@@ -1,9 +1,10 @@
 import type { Config } from "@react-router/dev/config";
 import contentIndex from "./src/generated/content-index.json";
+import buildMode from "./src/generated/build-mode.json";
 
 export default {
   appDirectory: "src/app",
-  ssr: false,
-  // 显式导入内容索引，让开发服务跟踪依赖并在新增页面后刷新预渲染清单。
-  async prerender() { return [...contentIndex.routes, "/404/"]; },
+  // 本地预览按请求读取最新内容，允许打开启动之后才新增的路径。生产环境只输出静态页面。
+  ssr: buildMode.development,
+  prerender: buildMode.development ? undefined : [...contentIndex.routes, "/404/"],
 } satisfies Config;

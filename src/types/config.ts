@@ -41,6 +41,7 @@ export enum LinkPreset {
 	About = 2,
   Project = 3,
   Blogs = 4,
+  Research = 5,
 }
 
 export type NavBarLink = {

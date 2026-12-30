@@ -1,80 +1,109 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { NavLink, useLocation, useNavigation } from "react-router";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLocation, useNavigation } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
 import { Link } from "./Link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { siteConfig, navBarConfig, profileConfig } from "../config";
-import { ThemeControls } from "../features/theme/ThemeControls";
+import { siteConfig, profileConfig } from "../config";
 import { Search } from "../features/search/Search";
+import { useOrbitMotion } from "../features/orbit/MotionPreference";
+import { Navigation, SiteTools } from "../features/orbit/Navigation";
 import type { ContentIndex } from "../lib/content-types";
 import { getCategoryUrl, getTagUrl } from "../utils/url-utils";
 import I18nKey from "../i18n/i18nKey";
-import { useI18n, LanguageControl } from "../i18n/LocaleProvider";
+import { useI18n } from "../i18n/LocaleProvider";
 import { Icon } from "./Icon";
 
-export function SiteShell({ index, children }: { index: ContentIndex; children: ReactNode }) {
+function BlogSidebar({ posts }: Pick<ContentIndex, "posts">) {
   const { i18n, text } = useI18n();
-  const location = useLocation();
-  const projectPage = /^\/project(?:\/|$)/.test(location.pathname);
-  const navigation = useNavigation();
-  const reduced = useReducedMotion();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [tagsOpen, setTagsOpen] = useState(false);
-  const [backVisible, setBackVisible] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const menuLinks = navBarConfig.links.map(link => typeof link === "number" ? [
-    { name: i18n(I18nKey.home), url: "/" },
-    { name: i18n(I18nKey.archive), url: "/archive/" },
-    { name: i18n(I18nKey.about), url: "/" },
-    { name: text("项目", "專案", "Projects"), url: "/project/" },
-    { name: text("博客", "部落格", "Blogs"), url: "/blogs/" },
-  ][link] : link).filter(Boolean);
+  const [expanded, setExpanded] = useState(false);
   const { categories, tags } = useMemo(() => {
-    const categoryMap = new Map<string, number>();
-    const tagMap = new Map<string, number>();
-    for (const post of index.posts) {
-      const category = post.category?.trim() || "";
-      categoryMap.set(category, (categoryMap.get(category) || 0) + 1);
-      for (const tag of post.tags) tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
+    const counts = (values: string[]) => {
+      const result = new Map<string, number>();
+      for (const value of values) result.set(value, (result.get(value) || 0) + 1);
+      return [...result].sort(([a], [b]) => a.localeCompare(b, "en"));
+    };
+    return { categories: counts(posts.map(post => post.category.trim())), tags: counts(posts.flatMap(post => post.tags)) };
+  }, [posts]);
+  return <aside className="ui-sidebar" aria-label={text("博客分类", "部落格分類", "Browse posts")}>
+    <section className="ui-card ui-widget">
+      <h2>{i18n(I18nKey.categories)}</h2>
+      <ul className="ui-categories">
+        <li><Link to="/archive/">{i18n(I18nKey.archive)}<span>{posts.length}</span></Link></li>
+        {categories.map(([name, count]) => <li key={name}><Link to={getCategoryUrl(name)}>{name || i18n(I18nKey.uncategorized)}<span>{count}</span></Link></li>)}
+      </ul>
+    </section>
+    {tags.length > 0 && <section className="ui-card ui-widget">
+      <h2>{i18n(I18nKey.tags)}</h2>
+      <motion.div layout="size" className="ui-tags" id="post-tags">
+        {tags.slice(0, expanded ? tags.length : 12).map(([name, count]) => <Link key={name} to={getTagUrl(name)} title={`${count} ${i18n(I18nKey.postsCount)}`}>{name}</Link>)}
+      </motion.div>
+      {tags.length > 12 && <button className="ui-text-button" type="button" aria-controls="post-tags" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? text("收起", "收起", "Less") : i18n(I18nKey.more)}</button>}
+    </section>}
+  </aside>;
+}
+
+export function SiteShell({ index, year, children }: { index: ContentIndex; year: number; children: ReactNode }) {
+  const { text } = useI18n();
+  const { pathname } = useLocation();
+  const home = pathname === "/";
+  const sidebar = /^\/(?:blogs|archive)(?:\/|$)/.test(pathname);
+  const navigation = useNavigation();
+  const { reduced } = useOrbitMotion();
+  const [backVisible, setBackVisible] = useState(false);
+  const header = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const works = home ? document.getElementById("works") : null;
+    let frame = 0;
+    let worksOffset = 0;
+    let width = window.innerWidth;
+    function measure() {
+      frame = 0;
+      // 手机横竖屏切换会改变首屏高度，浏览作品时保持相对位置。
+      if (works) {
+        if (width !== window.innerWidth && worksOffset <= 1) {
+          window.scrollBy({ top: works.getBoundingClientRect().top - worksOffset, behavior: "instant" });
+        }
+        width = window.innerWidth;
+        worksOffset = works.getBoundingClientRect().top;
+      }
+      const y = window.scrollY;
+      setBackVisible(!home && y > window.innerHeight * .45);
+      header.current?.toggleAttribute("data-compact", y > 44);
     }
-    const compare = (a: [string, number], b: [string, number]) => a[0].toLowerCase().localeCompare(b[0].toLowerCase());
-    return { categories: [...categoryMap].sort(compare), tags: [...tagMap].sort(compare) };
-  }, [index.posts, i18n]);
-  useEffect(() => { setMenuOpen(false); }, [location.pathname, location.search]);
-  useEffect(() => {
-    const scroll = () => setBackVisible(window.scrollY > window.innerHeight * 0.35);
-    window.addEventListener("scroll", scroll, { passive: true }); scroll();
-    return () => window.removeEventListener("scroll", scroll);
-  }, []);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const outside = (event: PointerEvent) => { if (event.target instanceof Node && !navRef.current?.contains(event.target)) setMenuOpen(false); };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); menuButton.current?.focus(); } };
-    document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
-  }, [menuOpen]);
-  const navItems = menuLinks.map(link => link && ("external" in link && link.external ? <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Icon name="external" size={13} /></a> : <NavLink key={link.url} viewTransition={!projectPage && !/^\/project(?:\/|$)/.test(link.url)} to={link.url} end={link.url === "/"} className={link.url === "/" && location.pathname === "/about/" ? "active" : undefined}>{link.name}</NavLink>));
-  return <div className={`ui-site ${siteConfig.banner.enable ? "ui-has-banner" : ""} ${location.pathname === "/" ? "ui-is-home" : ""}`}>
-    <a className="ui-skip-link" href="#main-content">{text("跳至正文", "跳至正文", "Skip to content")}</a>
-    <header className="ui-header" ref={navRef}>
-      <Link to="/" className="ui-brand" aria-label={`${siteConfig.title} home`}><Icon name="home" size={28} /><span>{siteConfig.title}</span></Link>
-      <nav className="ui-desktop-nav" aria-label={text("主导航", "主導覽", "Main navigation")}>{navItems}</nav>
-      <div className="ui-header-actions"><Search /><ThemeControls /><LanguageControl /><motion.button ref={menuButton} type="button" className="ui-icon-button ui-menu-toggle" aria-label={text("菜单", "選單", "Menu")} aria-controls="mobile-navigation" aria-expanded={menuOpen} whileTap={reduced ? undefined : { scale: 0.94 }} onClick={() => setMenuOpen(value => !value)}><Icon name="menu" /></motion.button></div>
-      <AnimatePresence>{menuOpen && <motion.nav id="mobile-navigation" className="ui-mobile-nav ui-popover" aria-label={text("移动端导航", "行動版導覽", "Mobile navigation")} initial={reduced ? false : { scale: 0.96, y: -8 }} animate={{ scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { scale: 0.96, y: -8, opacity: 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}>{navItems}</motion.nav>}</AnimatePresence>
-      {navigation.state !== "idle" && <div className="ui-navigation-progress" aria-label={text("正在加载页面", "正在載入頁面", "Loading page")} />}
+    const update = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
+    };
+  }, [home]);
+
+  return <div className={`ui-site orbit-site${home ? " ui-is-home" : ""}`}>
+    <div className="orbit-sky" aria-hidden="true" />
+    <a className="ui-skip-link" href={home ? "#home-content" : "#main-content"}>{text("跳至正文", "跳至正文", "Skip to content")}</a>
+    <header className="ui-header orbit-header" ref={header}>
+      <Link to="/" className="ui-brand" aria-label={`${profileConfig.name} · ${text("首页", "首頁", "Home")}`}>
+        <img className="brand-night" src="/orbit/sky-orbit.svg" width="48" height="48" alt=""/>
+        <img className="brand-day" src="/orbit/sky-orbit-day.svg" width="48" height="48" alt=""/>
+        <span>{profileConfig.name}</span>
+      </Link>
+      <Navigation />
+      <SiteTools><Search /></SiteTools>
     </header>
-    {siteConfig.banner.enable && <div className="ui-banner"><img src={index.bannerImage?.src || siteConfig.banner.src} alt="" style={{ objectPosition: siteConfig.banner.position || "center" }} />{siteConfig.banner.credit.enable && <a href={siteConfig.banner.credit.url || undefined} target="_blank" rel="noopener noreferrer" className="ui-banner-credit">© {siteConfig.banner.credit.text}</a>}</div>}
-    <div className={`ui-grid${projectPage ? " ui-grid-project" : ""}`}>
-      <div className="ui-sidebar-slot" inert={projectPage} aria-hidden={projectPage}>
-      <aside className="ui-sidebar" aria-label={text("博客信息", "部落格資訊", "Blog information")}>
-        <section className="ui-card ui-profile"><Link to="/" aria-label={i18n(I18nKey.about)}>{index.profileImage && <img className="ui-profile-image" src={index.profileImage.src} width={index.profileImage.width} height={index.profileImage.height} alt={text("作者头像", "作者頭像", "Author profile image")} />}</Link><h2>{profileConfig.name}</h2><span className="ui-profile-rule" /><p>{profileConfig.bio}</p><div className="ui-social-links">{profileConfig.links.map(link => <a key={link.url} href={link.url} aria-label={link.name} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"><Icon name={link.icon} size={24} /></a>)}</div></section>
-        <section className="ui-card ui-widget"><h2>{i18n(I18nKey.categories)}</h2><ul className="ui-categories">{categories.map(([name, count]) => <li key={name}><Link to={getCategoryUrl(name)}>{name || i18n(I18nKey.uncategorized)}<span>{count}</span></Link></li>)}</ul></section>
-        <section className="ui-card ui-widget"><h2>{i18n(I18nKey.tags)}</h2><motion.div className="ui-tags" animate={{ height: tags.length < 20 || tagsOpen ? "auto" : 120 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 32 }}>{tags.map(([name, count]) => <Link key={name} to={getTagUrl(name)} title={`${count} ${i18n(I18nKey.postsCount)}`}>{name}</Link>)}</motion.div>{tags.length >= 20 && <button className="ui-text-button" type="button" aria-expanded={tagsOpen} onClick={() => setTagsOpen(value => !value)}>{tagsOpen ? text("收起", "收起", "Less") : i18n(I18nKey.more)}</button>}</section>
-      </aside>
-      </div>
-      <main id="main-content" className="ui-main" tabIndex={-1}>{children}</main>
+    {!home && siteConfig.banner.enable && <div className="ui-banner"><img src={index.bannerImage?.src || siteConfig.banner.src} alt="" style={{ objectPosition: siteConfig.banner.position || "center" }} />{siteConfig.banner.credit.enable && <a href={siteConfig.banner.credit.url || undefined} target="_blank" rel="noopener noreferrer">© {siteConfig.banner.credit.text}</a>}</div>}
+    <div className={`orbit-layout${sidebar ? " with-sidebar" : ""}`}>
+      <main id="main-content" className={`ui-main${home ? " ui-home-main" : ""}`} aria-busy={navigation.state !== "idle"} tabIndex={-1}>{children}</main>
+      {sidebar && <BlogSidebar posts={index.posts} />}
     </div>
-    <footer className="ui-footer"><p>© {new Date().getFullYear()} {profileConfig.name}. {text("保留所有权利。", "保留所有權利。", "All Rights Reserved.")} <span aria-hidden="true"> / </span> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> / </span> <a href="/sitemap-index.xml">{text("站点地图", "網站地圖", "Sitemap")}</a></p><p>{text("由", "由", "Powered by")} <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a> · {text("设计源自", "設計源自", "Design adapted from")} <a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener noreferrer">Fuwari</a></p></footer>
-    <AnimatePresence>{backVisible && <motion.button type="button" className="ui-back-to-top ui-icon-button" aria-label={text("返回顶部", "返回頂端", "Back to Top")} initial={reduced ? false : { scale: 0.5, y: 15 }} animate={{ scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { scale: 0.5, opacity: 0 }} whileTap={reduced ? undefined : { scale: 0.92 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 350, damping: 26 }} onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}><Icon name="arrow" /></motion.button>}</AnimatePresence>
+    <footer className="ui-footer orbit-footer">
+      <span>© {year} {profileConfig.name}</span>
+      <Link to="/archive/">{text("归档", "歸檔", "Archive")}</Link>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap-index.xml">{text("站点地图", "網站地圖", "Sitemap")}</a>
+    </footer>
+    <AnimatePresence>{backVisible && <motion.button type="button" className="ui-back-to-top ui-icon-button" aria-label={text("返回顶部", "返回頂端", "Back to top")} initial={{ opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .7 }} whileTap={{ scale: .94 }} onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}><Icon name="arrow" size={26}/></motion.button>}</AnimatePresence>
   </div>;
 }
