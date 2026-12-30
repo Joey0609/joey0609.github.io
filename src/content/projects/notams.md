@@ -4,6 +4,7 @@ published: 2026-10-17
 description: 将分散的航空通告与海事安全信息整理为可查询、可对照的地图区域，提供二维地图、三维地球、历史检索、坐标查询、测距与图片导出功能。
 lang: zh_CN
 slug: notams
+image: /orbit/globe.webp
 featured:
   order: 2
   title: NOTAM 航警地图
