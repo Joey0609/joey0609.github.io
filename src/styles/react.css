@@ -196,7 +196,8 @@ img { max-width: 100%; }
 ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: cubic-bezier(.22, 1.08, .36, 1); }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: ui-page-reveal 280ms cubic-bezier(.2, .8, .2, 1) both; }
-::view-transition-old(site-header), ::view-transition-new(site-header), ::view-transition-old(site-sidebar), ::view-transition-new(site-sidebar) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header), ::view-transition-old(site-sidebar), ::view-transition-new(site-sidebar) { animation: none; }
 @keyframes ui-page-reveal { from { clip-path: inset(0 0 4% 0 round 1rem); transform: translateY(5px); } to { clip-path: inset(0 0 0 0 round 0); transform: translateY(0); } }
 .ui-banner { position: absolute; top: 0; left: 0; right: 0; height: 35vh; overflow: hidden; z-index: -1; }
 .ui-banner img { height: 100%; width: 100%; object-fit: cover; }

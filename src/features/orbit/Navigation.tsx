@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, type MotionProps } from "motion/react";
-import { useLocation } from "react-router";
+import { useLocation, useNavigation } from "react-router";
 import { siteConfig, navBarConfig, profileConfig } from "../../config";
 import { LinkPreset } from "../../types/config";
 import { useI18n } from "../../i18n/LocaleProvider";
@@ -12,11 +12,22 @@ import { useOrbitMotion } from "./MotionPreference";
 import { OrbitIcon, type OrbitGlyph } from "./OrbitIcon";
 import { useThemeReveal } from "./useThemeReveal";
 
+function sectionUrl(pathname: string) {
+  const section = pathname.split("/")[1];
+  return section === "posts" || section === "archive" ? "/blogs/" : section ? `/${section}/` : "/";
+}
+
 export function Navigation() {
   const { text } = useI18n();
   const { pathname } = useLocation();
+  const { location: pending } = useNavigation();
   const [hover, setHover] = useState<string | null>(null);
+  const active = sectionUrl(pathname);
+  const highlight = hover ?? (pending ? sectionUrl(pending.pathname) : active);
   const { reduced } = useOrbitMotion();
+  // Let the router's pending destination render before dropping the pointer preview.
+  const clearPreview = () => startTransition(() => setHover(null));
+  useEffect(() => setHover(null), [pathname]);
   const presets: Record<LinkPreset, { url: string; name: string; icon: OrbitGlyph }> = {
     [LinkPreset.Home]: { url: "/", name: text("首页", "首頁", "Home"), icon: "home" },
     [LinkPreset.Project]: { url: "/project/", name: text("我的项目", "我的專案", "Projects"), icon: "tiles" },
@@ -25,18 +36,19 @@ export function Navigation() {
     [LinkPreset.Research]: { url: "/research/", name: text("研究论文", "研究論文", "Research"), icon: "cap" },
     [LinkPreset.About]: { url: "/about/", name: text("关于我", "關於我", "About"), icon: "smile" },
   };
-  const section = pathname.split("/")[1];
-  const active = section === "posts" || section === "archive" ? "/blogs/" : section ? `/${section}/` : "/";
   return <nav className="orbit-nav orbit-glass" aria-label={text("主导航", "主導覽", "Main navigation")}
-    onMouseLeave={() => setHover(null)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(null); }}>
+    onMouseLeave={clearPreview} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) clearPreview(); }}>
     {navBarConfig.links.map(entry => {
       const item = typeof entry === "number" ? presets[entry] : entry;
       const { name, url } = item;
       if ("external" in item && item.external) return <a key={url} href={url} target="_blank" rel="noreferrer">{name}<Icon name="external" size={14}/></a>;
       return <Link key={url} to={url} aria-current={active === url ? "page" : undefined}
-        onPointerEnter={e => { if (e.pointerType === "mouse") setHover(url); }} onFocus={() => setHover(url)}
-        onClick={() => setHover(null)} data-highlight={(hover ?? active) === url || undefined}>
-        {(hover ?? active) === url && <motion.span className="orbit-indicator" layoutId="orbit-navigation"
+        onPointerEnter={e => {
+          // Removing a view-transition snapshot fires pointerenter from <html> under a stationary cursor.
+          if (e.pointerType === "mouse" && e.relatedTarget !== document.documentElement) setHover(url);
+        }} onFocus={() => setHover(url)}
+        data-highlight={highlight === url || undefined}>
+        {highlight === url && <motion.span className="orbit-indicator" layoutId="orbit-navigation" layout="x"
           transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 410, damping: 31, mass: .82 }}/>}
         <OrbitIcon name={"icon" in item ? item.icon : "go"}/><span>{name}</span>
       </Link>;

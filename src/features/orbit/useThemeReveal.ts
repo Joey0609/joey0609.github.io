@@ -9,23 +9,35 @@ export function useThemeReveal(setMode: (mode: ThemeMode) => void, reduced: bool
     // WebKit needs the snapshot gone at touchstart to dispatch the native tap.
     // Mouse clicks may still land on <html> even with pointer-events: none.
     let pressed: HTMLElement | null = null;
-    const controlAt = (e: MouseEvent) => document.elementFromPoint(e.clientX, e.clientY)
-      ?.closest<HTMLElement>(".orbit-header button, .orbit-header a") ?? null;
-    function interrupt(event: PointerEvent) {
+    const selector = ".orbit-header button, .orbit-header a";
+    const controlAt = (e: MouseEvent) => document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(selector) ?? null;
+    function interrupt() {
+      // Include router transitions, falling back to our theme transition on older browsers.
+      const transition = (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition
+        ?? active.current?.transition;
+      if (!transition) return;
+      void transition.ready.catch(() => {});
+      transition.skipTransition();
+    }
+    function onPointerDown(event: PointerEvent) {
       pressed = null;
-      if (!active.current || event.button !== 0 || !event.isPrimary) return;
-      active.current.transition.skipTransition();
-      pressed = controlAt(event);
+      if (event.button !== 0 || !event.isPrimary) return;
+      interrupt();
+      if (event.target === document.documentElement) pressed = controlAt(event);
+      else if (event.target instanceof Element) pressed = event.target.closest(selector);
     }
     function onSnapshotClick(event: MouseEvent) {
       const target = pressed;
       pressed = null;
-      if (target && event.target === document.documentElement && !event.defaultPrevented && controlAt(event) === target) target.click();
+      if (!target || event.target !== document.documentElement || event.defaultPrevented) return;
+      // A new route can start a capture between pointerdown and click.
+      interrupt();
+      if (controlAt(event) === target) target.dispatchEvent(new MouseEvent("click", event));
     }
-    document.addEventListener("pointerdown", interrupt);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("click", onSnapshotClick);
     return () => {
-      document.removeEventListener("pointerdown", interrupt);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("click", onSnapshotClick);
       active.current?.transition.skipTransition();
     };

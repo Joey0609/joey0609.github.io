@@ -84,7 +84,7 @@ export function SiteShell({ index, year, children }: { index: ContentIndex; year
   return <div className={`ui-site orbit-site${home ? " ui-is-home" : ""}`}>
     <div className="orbit-sky" aria-hidden="true" />
     <a className="ui-skip-link" href={home ? "#home-content" : "#main-content"}>{text("跳至正文", "跳至正文", "Skip to content")}</a>
-    <header className="ui-header orbit-header" ref={header}>
+    <motion.header className="ui-header orbit-header" ref={header} layoutRoot layoutScroll>
       <Link to="/" className="ui-brand" aria-label={`${profileConfig.name} · ${text("首页", "首頁", "Home")}`}>
         <img className="brand-night" src="/orbit/sky-orbit.svg" width="48" height="48" alt=""/>
         <img className="brand-day" src="/orbit/sky-orbit-day.svg" width="48" height="48" alt=""/>
@@ -92,7 +92,7 @@ export function SiteShell({ index, year, children }: { index: ContentIndex; year
       </Link>
       <Navigation />
       <SiteTools><Search /></SiteTools>
-    </header>
+    </motion.header>
     {!home && siteConfig.banner.enable && <div className="ui-banner"><img src={index.bannerImage?.src || siteConfig.banner.src} alt="" style={{ objectPosition: siteConfig.banner.position || "center" }} />{siteConfig.banner.credit.enable && <a href={siteConfig.banner.credit.url || undefined} target="_blank" rel="noopener noreferrer">© {siteConfig.banner.credit.text}</a>}</div>}
     <div className={`orbit-layout${sidebar ? " with-sidebar" : ""}`}>
       <main id="main-content" className={`ui-main${home ? " ui-home-main" : ""}`} aria-busy={navigation.state !== "idle"} tabIndex={-1}>{children}</main>
