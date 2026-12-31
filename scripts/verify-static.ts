@@ -8,7 +8,7 @@ import { siteConfig } from "../src/config";
 import { PAGE_SIZE } from "../src/constants/constants";
 import activityData from "../src/features/orbit/activity.json";
 import { isActivity } from "../src/features/orbit/activityData";
-import { isLaunchFeed, launchFeedPath, photoFile } from "../src/features/orbit/launchData";
+import { canCountDown, isLaunchFeed, isLaunchHistory, launchFeedPath, photoFile } from "../src/features/orbit/launchData";
 import type { ContentIndex } from "../src/lib/content-types.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,8 +140,14 @@ async function checkLocalResource(rawUrl: string, pageLabel: string): Promise<vo
 
 async function verifyLaunches(): Promise<void> {
 	const dir = path.join(CLIENT_DIR, launchFeedPath);
-	const feed = await readJson<unknown>(path.join(dir, "index.json"));
+	const feed = await readJson<unknown>(path.join(dir, "upcoming.json"));
+	const history = await readJson<unknown>(path.join(dir, "history.json"));
 	if (!isLaunchFeed(feed)) throw new Error("Invalid launch schedule");
+	if (!isLaunchHistory(history)) throw new Error("Invalid launch archive");
+	const ids = new Set(history.launches.map(l => l.id));
+	assert(feed.launches.every(l => !ids.has(l.id)), "Duplicate launch across schedule and history");
+	const queue = new Set(feed.launches.filter(canCountDown).slice(0, 10));
+	assert(feed.launches.every(l => !l.image || queue.has(l)), "Unexpected photo outside the countdown queue");
 	const photos = new Set(feed.launches.flatMap(({ image }) => image?.file ? [image.file] : []));
 	const files = (await readdir(dir)).filter(name => photoFile.test(name));
 	assert(files.length === photos.size, "Missing or unused launch photos");

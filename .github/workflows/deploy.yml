@@ -75,13 +75,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: pnpm sync:activity
 
-      - name: Restore launch schedule and deduplicated WebP photos
+      - name: Restore launch history, schedule and deduplicated WebP photos
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/cache@v4
         with:
           path: public/_generated/launches
-          key: launch-library-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: launch-library-v1-
+          key: launch-library-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            launch-library-v2-
+            launch-library-v1-
 
       - name: Sync Launch Library 2 and build site
         run: pnpm build

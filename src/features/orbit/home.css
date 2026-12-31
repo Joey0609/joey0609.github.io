@@ -300,7 +300,7 @@ html[lang=en] .orbit-welcome > p br { display: none; }
   .work-copy { padding: 1rem .8rem .65rem; }
   .work-copy > span { display: grid; width: 42px; }
   .work-copy h3 { font-size: 21px; }
-  .orbit-activity { order: -1; margin-block: 2px; padding: 14px; grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .orbit-activity { margin-block: 2px; padding: 14px; grid-template-columns: minmax(0,1fr); gap: .5rem; }
   .activity-info { display: flex; gap: .2rem .65rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
   .activity-info p { margin: 0; }
   .activity-info small { margin-left: auto; font-size: 11px; }

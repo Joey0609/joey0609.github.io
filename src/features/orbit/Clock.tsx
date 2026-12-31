@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../../i18n/LocaleProvider";
-import { Icon } from "../../ui/Icon";
 
 export function useLocalTime() {
   const [now, setNow] = useState<Date>();
@@ -48,32 +47,4 @@ export function Clock({ now }: { now?: Date }) {
     </svg>
     {suffix && <small>{suffix}</small>}
   </button>;
-}
-
-export function Calendar({ now, launchTime, inactive }: { now?: Date; launchTime?: number; inactive: boolean }) {
-  const { text, locale } = useI18n();
-  const [offset, setOffset] = useState(0);
-  const date = now && new Date(now.getFullYear(), now.getMonth() + offset, 1);
-  const weekdays = locale === "en" ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["一", "二", "三", "四", "五", "六", "日"];
-  const skip = date ? (date.getDay() + 6) % 7 : 0;
-  const days = date ? new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate() : 0;
-  const today = now && offset === 0 ? now.getDate() : 0;
-  const launch = launchTime && new Date(launchTime);
-  const marked = launch && date && launch.getFullYear() === date.getFullYear() && launch.getMonth() === date.getMonth() ? launch.getDate() : 0;
-  return <section className="orbit-calendar orbit-glass" inert={inactive} aria-label={text("日历", "日曆", "Calendar")}>
-    <div className="calendar-heading">
-      <button type="button" aria-label={text("回到今天", "回到今天", "Today")} onClick={() => setOffset(0)}>
-        <span aria-live="polite">{date && `${date.getFullYear()}/${pad(date.getMonth() + 1)}${today ? `/${pad(today)}` : ""}`}</span>
-        {today > 0 && now && <span>{now.toLocaleDateString(locale.replace("_", "-"), { weekday: "short" })}</span>}
-      </button>
-      <button type="button" onClick={() => setOffset(offset - 1)} aria-label={text("上个月", "上個月", "Previous month")}><Icon name="chevronLeft"/></button>
-      <button type="button" onClick={() => setOffset(offset + 1)} aria-label={text("下个月", "下個月", "Next month")}><Icon name="chevronRight"/></button>
-    </div>
-    <div className="calendar-days" key={offset} style={{ gridTemplateRows: `repeat(${1 + Math.ceil((days + skip) / 7)}, 1fr)` }}>
-      {weekdays.map((d, i) => <b key={d} data-current={today > 0 && i === (now!.getDay() + 6) % 7 || undefined}>{d}</b>)}
-      {Array.from({ length: days }, (_, i) => <span key={i} style={!i ? { gridColumnStart: skip + 1 } : undefined}
-        data-launch-day={marked === i + 1 || undefined} title={marked === i + 1 ? text("发射日", "發射日", "Launch day") : undefined}
-        aria-current={today === i + 1 ? "date" : undefined}>{i + 1}</span>)}
-    </div>
-  </section>;
 }
