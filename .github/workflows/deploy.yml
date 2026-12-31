@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 */8 * * *'
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -38,19 +38,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Compile content
-        run: pnpm exec tsx scripts/content/build.ts
+        run: pnpm exec tsx scripts/content/build.ts --offline
 
       - name: Run Type Check
         run: pnpm check
 
-      - name: Test contribution calendar
-        run: pnpm exec tsx --test scripts/content/sync-activity.test.ts
+      - name: Test contribution calendar and launch feed
+        run: pnpm exec tsx --test scripts/content/sync-*.test.ts
 
   build:
     needs: check
     runs-on: ubuntu-latest
-    outputs:
-      unchanged: ${{ steps.activity.outputs.unchanged }}
     permissions:
       contents: read
     steps:
@@ -73,27 +71,32 @@ jobs:
 
       - name: Refresh GitHub contributions
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        id: activity
         env:
           GH_TOKEN: ${{ github.token }}
         run: pnpm sync:activity
 
-      - name: Build site
-        if: steps.activity.outputs.unchanged != 'true'
+      - name: Restore launch schedule and deduplicated WebP photos
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache@v4
+        with:
+          path: public/_generated/launches
+          key: launch-library-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: launch-library-v1-
+
+      - name: Sync Launch Library 2 and build site
         run: pnpm build
 
       - name: Verify static artifacts
-        if: steps.activity.outputs.unchanged != 'true'
         run: pnpm verify:static
 
       - name: Upload Pages artifact
-        if: steps.activity.outputs.unchanged != 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/client
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.unchanged != 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

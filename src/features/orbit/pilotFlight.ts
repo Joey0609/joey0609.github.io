@@ -132,3 +132,62 @@ export function startFlight(canvas: HTMLCanvasElement, ship: HTMLSpanElement, je
     },
   };
 }
+
+// Independent of the real launch schedule. Move the pilot, not its stationary airspace observer.
+export function startLaunch(pilot: HTMLButtonElement, reduced: boolean, onSecond: (n: number) => void, onRest: () => void) {
+  const bounds = pilot.getBoundingClientRect();
+  const exit = (innerWidth - bounds.left) / bounds.width + 1;
+  const entry = bounds.left / bounds.width + .8;
+  const mobile = innerWidth <= 680;
+  const zero = performance.now() + 3000;
+  const landing = 3.78;
+  let frame = 0, timer = 0, second = -4;
+
+  function advance() {
+    const t = (performance.now() - zero) / 1000;
+    if (t >= landing) return onRest();
+    if (second !== Math.floor(t)) {
+      second = Math.floor(t);
+      onSecond(second);
+    }
+    // Sleep between countdown ticks; reduced motion only updates the readout and static jet.
+    if (reduced || t < -.19) {
+      const next = Math.min(second + 1, reduced ? landing : -.19);
+      timer = window.setTimeout(advance, Math.ceil((next - t) * 1000));
+      return;
+    }
+
+    let x, y, bank, size, thrust;
+    if (t < 2.2) {
+      const tuck = ramp(-.19, -.03, t) * (1 - ramp(-.03, .1, t));
+      const lift = 1 - (1 - Math.min(1, Math.max(0, t / .43))) ** 3;
+      const out = Math.max(0, (t - 1.12) / 1.08) ** 2.58;
+      x = -.036 * tuck + (mobile ? .08 : .116) * lift + exit * out;
+      y = .017 * tuck - (mobile ? .06 : .084) * lift - .41 * out + .012 * Math.sin(t * 2.05);
+      bank = 3 * tuck - 4.9 * lift - 5 * out;
+      size = 1 + .029 * lift - .39 * out;
+      thrust = ramp(0, .21, t);
+    } else {
+      // Circle back across the gap above the greeting before descending into the original slot.
+      x = -entry * ((landing - t) / (landing - 2.2)) ** 2;
+      const approach = ramp(-1, 0, x);
+      y = (mobile ? -.18 : -.66) * (1 - approach) + .08 * Math.sin(Math.PI * approach);
+      bank = 19 * (1 - approach) - 2 * Math.sin(Math.PI * approach);
+      size = 1 - (mobile ? .8 : .925) * (1 - approach);
+      thrust = .79 * (1 - ramp(.54, 1, approach));
+    }
+    pilot.style.transform = `translate3d(${x * 100}%,${y * 100}%,0) rotate(${bank}deg) scale(${size})`;
+    pilot.style.setProperty("--pilot-thrust", String(thrust));
+    frame = requestAnimationFrame(advance);
+  }
+
+  advance();
+  return {
+    stop() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      pilot.style.transform = "";
+      pilot.style.removeProperty("--pilot-thrust");
+    },
+  };
+}

@@ -41,6 +41,7 @@ import { pluginLanguageBadge } from "../../src/plugins/expressive-code/language-
 import { pluginCustomCopyButton } from "../../src/plugins/expressive-code/custom-copy-button";
 import { parseDirectiveNode } from "../../src/plugins/remark-directive-rehype.js";
 import { AdmonitionComponent } from "../../src/plugins/rehype-component-admonition.mjs";
+import { syncLaunches } from "./sync-launches";
 import type { ContentIndex, CompiledPost, CompiledProject, Heading, ImageAsset, PostSummary, ProjectSummary } from "../../src/lib/content-types";
 
 const root = process.cwd();
@@ -292,5 +293,9 @@ const index: ContentIndex = {
 await fs.writeFile(path.join(output, "content-index.json"), JSON.stringify(index, null, 2));
 await fs.writeFile(path.join(output, "code.css"), [await ec.getBaseStyles(), await ec.getThemeStyles(), ...codeStyles].join("\n"));
 await fs.writeFile(path.join(root, "public/_generated/search.json"), JSON.stringify(search));
+await syncLaunches({
+  offline: process.argv.includes("--offline") || process.env.GITHUB_EVENT_NAME === "pull_request",
+  force: process.env.GITHUB_EVENT_NAME === "schedule" || process.env.GITHUB_EVENT_NAME === "workflow_dispatch",
+});
 await fs.writeFile(path.join(output, "build-mode.json"), JSON.stringify({ development }));
 console.log(`Content: ${posts.length} posts; ${index.routes.length} public routes; ${assets.size} local images. Drafts ${development ? "included for development" : "excluded"}.`);

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { appendFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { profileConfig, siteConfig } from "../../src/config";
 import { DAY, isActivity, lastDay, type ActivityData } from "../../src/features/orbit/activityData";
@@ -109,16 +109,12 @@ async function sync() {
     if (lastDay(data) < lastDay(published ?? fallback)) throw new Error("Calendar moved backwards");
   } catch (error) {
     // A failed scheduled refresh must never replace the live site with the repository snapshot.
-    if (scheduled || !process.env.GITHUB_ACTIONS) throw error;
+    if ((scheduled && !published) || !process.env.GITHUB_ACTIONS) throw error;
     console.warn("::warning::GitHub calendar unavailable. Keeping the last valid contribution data.");
     data = published ?? fallback;
   }
   const json = JSON.stringify(data);
-  if (scheduled && json === JSON.stringify(published) && process.env.GITHUB_OUTPUT) {
-    await appendFile(process.env.GITHUB_OUTPUT, "unchanged=true\n");
-    console.log("Contribution calendar unchanged; skipping redeployment.");
-    return;
-  }
+  // Even if unchanged, the launch schedule may need a fresh Pages deployment.
   await writeFile(new URL("../../src/features/orbit/activity.json", import.meta.url), json + "\n");
   console.log(`GitHub: ${data.counts.length} days through ${new Date(lastDay(data)).toISOString().slice(0, 10)}, ${data.counts.reduce((sum, n) => sum + n, 0)} contributions.`);
 }

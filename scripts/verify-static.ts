@@ -1,4 +1,5 @@
-import { readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDocument } from "htmlparser2";
@@ -7,6 +8,7 @@ import { siteConfig } from "../src/config";
 import { PAGE_SIZE } from "../src/constants/constants";
 import activityData from "../src/features/orbit/activity.json";
 import { isActivity } from "../src/features/orbit/activityData";
+import { isLaunchFeed, launchFeedPath, photoFile } from "../src/features/orbit/launchData";
 import type { ContentIndex } from "../src/lib/content-types.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -136,6 +138,20 @@ async function checkLocalResource(rawUrl: string, pageLabel: string): Promise<vo
 	assert(await exists(target), `${pageLabel}: missing local resource ${value}`);
 }
 
+async function verifyLaunches(): Promise<void> {
+	const dir = path.join(CLIENT_DIR, launchFeedPath);
+	const feed = await readJson<unknown>(path.join(dir, "index.json"));
+	if (!isLaunchFeed(feed)) throw new Error("Invalid launch schedule");
+	const photos = new Set(feed.launches.flatMap(({ image }) => image?.file ? [image.file] : []));
+	const files = (await readdir(dir)).filter(name => photoFile.test(name));
+	assert(files.length === photos.size, "Missing or unused launch photos");
+	for (const file of photos) {
+		const bytes = await readFile(path.join(dir, file));
+		assert(createHash("sha256").update(bytes).digest("hex") + ".webp" === file, `Corrupt launch photo: ${file}`);
+		checkedResourceCount++;
+	}
+}
+
 async function main(): Promise<void> {
 	const index = await readJson<ContentIndex>(INDEX_FILE);
 	const publicPosts = index.posts.filter((post) => !post.draft);
@@ -200,6 +216,9 @@ async function main(): Promise<void> {
 			const board = nodes.find(node => hasClass(node, "orbit-board"));
 			const activity = nodes.filter(node => hasClass(node, "orbit-activity"));
 			assert(activity.length === 1 && board?.children?.includes(activity[0]), "Expected one GitHub contribution chart on the welcome board");
+			assert(board?.children?.some(node => hasClass(node, "launch-calendar")), "Missing launch calendar");
+			assert(board?.children?.some(node => node.name === "button" && hasClass(node, "pilot-ignition")), "Missing launchpad");
+			await verifyLaunches();
 			const feed = await readJson<unknown>(path.join(CLIENT_DIR, "_generated/activity.json"));
 			assert(isActivity(feed) && JSON.stringify(feed) === JSON.stringify(activityData), "Invalid or stale GitHub activity feed");
 			const dots = nodes.filter(node => hasClass(node, "activity-dot"));
