@@ -223,7 +223,9 @@ async function main(): Promise<void> {
 			const activity = nodes.filter(node => hasClass(node, "orbit-activity"));
 			assert(activity.length === 1 && board?.children?.includes(activity[0]), "Expected one GitHub contribution chart on the welcome board");
 			assert(board?.children?.some(node => hasClass(node, "launch-calendar")), "Missing launch calendar");
-			assert(board?.children?.some(node => node.name === "button" && hasClass(node, "pilot-ignition")), "Missing launchpad");
+			const pilot = nodes.find(node => node.name === "button" && hasClass(node, "orbit-pilot"));
+			assert(pilot?.attribs?.["aria-label"] && !nodes.some(node => hasClass(node, "pilot-ignition")),
+				"Expected an accessible rocket cat without a separate ignition button");
 			await verifyLaunches();
 			const feed = await readJson<unknown>(path.join(CLIENT_DIR, "_generated/activity.json"));
 			assert(isActivity(feed) && JSON.stringify(feed) === JSON.stringify(activityData), "Invalid or stale GitHub activity feed");

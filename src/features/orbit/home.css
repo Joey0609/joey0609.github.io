@@ -66,9 +66,8 @@ html[lang=en] .orbit-welcome > p br { display: none; }
 .pilot-jet::before { background: radial-gradient(ellipse 69% 53% at 73% 50%,#eaffff,#7fffee80 44%,#3ad5ff33 78%,transparent); filter: blur(6px); transform: scaleY(1.68); }
 .pilot-jet span { background: linear-gradient(90deg,transparent,#2ad6ffbb 32%,#58fff5f0 60%,#c9fffdf7 86%,#c2fffac9); clip-path: polygon(0 50%,44% 31%,35% 24%,70% 22%,66% 12%,100% 0,100% 100%,64% 88%,70% 80%,29% 77%,45% 68%); }
 .pilot-jet::after { inset: 15% 0 15% 12%; clip-path: polygon(0 50%,55% 31%,29% 17%,74% 24%,99% 0,100% 96%,61% 77%,40% 78%,52% 66%); background: linear-gradient(90deg,transparent,#fff 70%); }
-.orbit-airspace[data-flying] .orbit-pilot { animation-play-state: paused; }
-.orbit-airspace[data-flying] .pilot-wake { display: block; }
-.orbit-airspace[data-flying] .pilot-ship { transition: none; will-change: transform; }
+.orbit-airspace[data-launch] .orbit-pilot { animation-play-state: paused; }
+.orbit-airspace[data-launch=boost] .pilot-wake { display: block; }
 .orbit-airspace[data-flying] .pilot-orbit { opacity: .33; translate: -4% 1.4%; transition-duration: .21s; }
 .orbit-airspace[data-flying] > img { opacity: .36; transition-duration: .17s; }
 @keyframes orbit-float { 0%,100% { translate: 0 var(--drift); } 50% { translate: 0 calc(-1 * var(--drift)); } }
@@ -219,7 +218,7 @@ html[lang=en] .orbit-welcome > p br { display: none; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .welcome-actions a:hover:not(:active) svg,.music-toggle:hover:not(:active) svg { scale: 1.1; }
-  .orbit-airspace:not([data-flying]) .orbit-pilot:hover .pilot-ship { transform: translate(.6%,-1%) rotate(-1.6deg) scale(1.03); }
+  .orbit-airspace:not([data-launch]) .orbit-pilot:hover .pilot-ship { transform: translate(.6%,-1%) rotate(-1.6deg) scale(1.03); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .welcome-actions svg,.music-toggle svg { transition: scale .2s var(--orbit-ease); }

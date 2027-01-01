@@ -1,39 +1,20 @@
-.orbit-board .pilot-ignition.orbit-glass {
-  position: absolute; z-index: 4; top: 37.6%; right: 51.3%; height: max(44px,calc(51 * var(--u)));
-  display: flex; align-items: center; gap: calc(10 * var(--u)); border-radius: 90px;
-  padding-inline: calc(6 * var(--u)) calc(16 * var(--u)); width: auto; min-width: calc(109 * var(--u));
-  color: var(--orbit-ink); font-size: max(13px,calc(16 * var(--u))); font-weight: 740; letter-spacing: .04em;
-  line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
-  transition: min-width .3s var(--orbit-ease),transform .22s var(--orbit-ease);
+@media (prefers-reduced-motion:no-preference) {
+  .orbit-pilot[aria-pressed=true] .pilot-jet {
+    --burn: .7; opacity: .98; animation: pilot-burn .12s ease-in-out alternate infinite;
+  }
+  .orbit-airspace[data-launch=boost] .pilot-jet { --burn: 1; }
 }
-.orbit-board .pilot-ignition:not([data-phase=idle]) {
-  min-width: calc(150 * var(--u)); font-size: max(13px,calc(17 * var(--u))); letter-spacing: .005em;
+@keyframes pilot-burn {
+  from { transform: rotate(-21.7deg) scale(var(--burn),.9); }
+  to { transform: rotate(-21.7deg) scale(calc(var(--burn) * .93),1); }
 }
-.pilot-ignition > span:last-child { flex: 1; text-align: center; }
-.pilot-power {
-  position: relative; display: grid; place-items: center; flex: none; width: calc(39 * var(--u)); aspect-ratio: 1;
-  border-radius: 50%; color: white; background: linear-gradient(155deg,#ffcb54,#ff8a32 36%,#fa5229 90%);
-  box-shadow: inset 0 1px 3px #fffffff0,inset 0 -2px 3px #ce30137a,0 3px 9px #ff6b2950;
-}
-.pilot-power svg { width: 59%; height: 59%; filter: drop-shadow(0 1px 1px #d849135e); }
-.pilot-power::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: linear-gradient(130deg,#ffffff68,transparent 42%); }
-.pilot-ignition[data-phase=count] .pilot-power { animation: pilot-pulse 1s ease-out 3; }
-.pilot-ignition[data-phase=flight] .pilot-power {
-  background: var(--action-back); color: var(--action);
-  box-shadow: inset 0 1px 3px #f8ffffb0,inset 0 -1px 3px #137c9c8c,0 2px 10px #74fdff52;
-}
-.pilot-ignition[data-phase=flight] svg { filter: none; }
-@keyframes pilot-pulse { from { transform: scale(1.15); filter: drop-shadow(0 0 9px #ff9636db); } 55%,to { transform: none; filter: none; } }
-@media (hover:hover) { .orbit-board .pilot-ignition:hover { background: var(--glass-strong); } }
-@media (prefers-reduced-motion:no-preference) { .orbit-board .pilot-ignition:active { transform: scale(.94); } }
 
-.orbit-airspace[data-launch] .orbit-pilot { pointer-events: none; transform-origin: 54% 58%; transition: none; }
-.orbit-board .orbit-airspace[data-launch] .pilot-wake { display: none; }
-/* The original artwork includes a cloud. Cross-fade just that part at the engine rim. */
-.orbit-airspace[data-launch=flight][data-flying] .pilot-ship {
+.orbit-airspace[data-launch=flight] .orbit-pilot { pointer-events: none; transform-origin: 54% 58%; transition: none; }
+/* Replace the cloud in the original artwork with the jet, then fade it back in on landing. */
+.orbit-airspace[data-launch] .pilot-ship {
   --nozzle: 27.8% 91%,26.4% 89.2%,24.3% 84%,22.7% 78%,22.08% 74%,22.1% 71.1%,22.9% 68.8%,18% 68.6%,0 67.3%;
 }
-.orbit-airspace[data-launch=flight][data-flying] .pilot-ship > img { clip-path: polygon(0 0,100% 0,100% 100%,30% 100%,var(--nozzle)); }
+.orbit-airspace[data-launch] .pilot-ship > img { clip-path: polygon(0 0,100% 0,100% 100%,30% 100%,var(--nozzle)); }
 .orbit-airspace[data-launch=flight][data-flying] .pilot-ship::before {
   content: ''; position: absolute; inset: 0; background: url('/orbit/pilot.webp') center/contain no-repeat;
   clip-path: polygon(0 100%,30% 100%,var(--nozzle)); opacity: calc(1 - 1.5 * var(--pilot-thrust,0)); transition: none;
@@ -44,17 +25,6 @@
 }
 @keyframes pilot-flutter { from { transform: scale(.967,.94); } to { transform: scale(1.032,1.03); } }
 @media (prefers-reduced-motion:reduce) {
-  .orbit-airspace[data-launch=flight] .pilot-jet { opacity: .82; scale: .37 .78; }
-}
-@media (min-width:681px) and (max-width:1000px) {
-  .orbit-board .pilot-ignition.orbit-glass { grid-area: sky; inset: auto auto 0 0; height: max(44px,calc(54 * var(--u))); }
-}
-@media (max-width:680px) {
-  .orbit-board .pilot-ignition.orbit-glass {
-    right: auto; left: 0; top: calc(78 * var(--u)); height: max(44px,calc(48 * var(--u)));
-    min-width: calc(93 * var(--u)); gap: calc(5 * var(--u)); padding-inline: calc(5 * var(--u)) calc(10 * var(--u)); font-size: calc(15 * var(--u));
-  }
-  .pilot-power { width: calc(36 * var(--u)); }
-  .orbit-board .pilot-ignition:not([data-phase=idle]) { min-width: calc(118 * var(--u)); gap: calc(4 * var(--u)); font-size: max(11px,calc(14 * var(--u))); }
-  .pilot-ignition:not([data-phase=idle]) .pilot-power { width: calc(30 * var(--u)); }
+  .orbit-airspace[data-launch=boost] .orbit-pilot .pilot-jet { scale: .57 .88; }
+  .orbit-airspace[data-launch=flight] .pilot-jet { opacity: 1; scale: .8 1; }
 }

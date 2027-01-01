@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n/LocaleProvider";
 import { useOrbitMotion } from "./MotionPreference";
-import { OrbitIcon } from "./OrbitIcon";
-import { startFlight, startLaunch } from "./pilotFlight";
+import { startLaunch, startWake } from "./pilotFlight";
 import "./pilot.css";
+
+const boostAt = 2_000, launchAt = 6_000;
+type Stage = "idle" | "flame" | "boost" | "flight";
+type Hold = { key: string | number; start: number; boost: number; launch: number };
 
 function Exhaust() {
   return <svg className="pilot-exhaust" viewBox="0 0 1260 972" aria-hidden="true" fill="none">
@@ -33,31 +36,31 @@ export function Pilot() {
   const airspace = useRef<HTMLDivElement>(null);
   const pilot = useRef<HTMLButtonElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const ship = useRef<HTMLSpanElement>(null);
-  const jet = useRef<HTMLSpanElement>(null);
-  const flight = useRef<ReturnType<typeof startFlight> | null>(null);
-  const launch = useRef<ReturnType<typeof startLaunch> | null>(null);
-  const input = useRef<string | number | null>(null);
-  const [stage, setStage] = useState<"idle" | "pressed" | "coasting">("idle");
-  const [second, setSecond] = useState<number | null>(null);
-  const phase = second === null ? "idle" : second < 0 ? "count" : "flight";
-  const label = second === null ? text("点火", "點火", "Ignite")
-    : `T${second < 0 ? "−" : "+"} 00:${String(Math.abs(second)).padStart(2, "0")}`;
+  const hold = useRef<Hold | null>(null);
+  const [stage, setStage] = useState<Stage>("idle");
+  const pressed = stage === "flame" || stage === "boost";
+
+  const clearHold = useCallback(() => {
+    if (!hold.current) return;
+    clearTimeout(hold.current.boost);
+    clearTimeout(hold.current.launch);
+    hold.current = null;
+  }, []);
 
   const cancel = useCallback(() => {
-    input.current = null;
-    flight.current?.stop();
-    flight.current = null;
-    launch.current?.stop();
-    launch.current = null;
-    setSecond(null);
+    clearHold();
     setStage("idle");
-  }, []);
+  }, [clearHold]);
+
+  useLayoutEffect(() => {
+    if (stage === "boost" && !reduced && canvas.current) return startWake(canvas.current);
+    if (stage === "flight" && pilot.current) return startLaunch(pilot.current, reduced, cancel);
+  }, [stage, reduced, cancel]);
 
   useEffect(() => {
     const events = new AbortController();
     const { signal } = events;
-    window.addEventListener("pointerdown", e => { if (!e.isPrimary && input.current !== null) cancel(); }, { capture: true, signal });
+    window.addEventListener("pointerdown", e => { if (!e.isPrimary && hold.current) cancel(); }, { capture: true, signal });
     window.addEventListener("blur", cancel, { signal });
     window.addEventListener("pagehide", cancel, { signal });
     window.addEventListener("resize", cancel, { signal });
@@ -65,10 +68,9 @@ export function Pilot() {
     document.addEventListener("visibilitychange", () => { if (document.hidden) cancel(); }, { signal });
     return () => {
       events.abort();
-      flight.current?.stop();
-      launch.current?.stop();
+      clearHold();
     };
-  }, [cancel]);
+  }, [cancel, clearHold]);
 
   useEffect(() => { cancel(); }, [reduced, cancel]);
 
@@ -82,34 +84,32 @@ export function Pilot() {
     return () => observer.disconnect();
   }, [cancel]);
 
+  function takeOff() {
+    // Once airborne, releasing this press must not interrupt the return flight.
+    clearHold();
+    setStage("flight");
+  }
+
   function ignite(key: string | number) {
-    if (input.current !== null || launch.current) return;
-    input.current = key;
-    setStage("pressed");
-    if (reduced) return;
-    if (flight.current) flight.current.reignite();
-    else if (canvas.current && ship.current && jet.current) {
-      flight.current = startFlight(canvas.current, ship.current, jet.current, cancel);
-    }
+    if (hold.current || stage === "flight") return false;
+    hold.current = {
+      key, start: performance.now(),
+      boost: window.setTimeout(() => setStage("boost"), boostAt),
+      launch: window.setTimeout(takeOff, launchAt),
+    };
+    setStage("flame");
+    return true;
   }
 
   function release(key: string | number) {
-    if (input.current !== key) return;
-    input.current = null;
-    flight.current?.release();
-    setStage(flight.current ? "coasting" : "idle");
+    if (hold.current?.key !== key) return;
+    if (performance.now() - hold.current.start >= launchAt) takeOff();
+    else cancel();
   }
 
-  function toggleLaunch() {
-    if (launch.current) return cancel();
-    if (!pilot.current) return;
-    cancel();
-    launch.current = startLaunch(pilot.current, reduced, setSecond, cancel);
-  }
-
-  return <>
-    <div ref={airspace} className="orbit-airspace" data-launch={second === null ? undefined : phase}
-      data-flying={(!reduced && (stage !== "idle" || phase === "flight")) || undefined}>
+  return (
+    <div ref={airspace} className="orbit-airspace" data-launch={stage === "idle" ? undefined : stage}
+      data-flying={(!reduced && (stage === "boost" || stage === "flight")) || undefined}>
       <svg className="pilot-orbit" viewBox="0 0 740 490" fill="none" aria-hidden="true">
         <defs><linearGradient id="contrail" x1=".05" y1=".85" x2="1" y2=".45"><stop stopColor="white" stopOpacity="0"/><stop offset=".23" stopColor="white" stopOpacity=".96"/><stop offset=".46" stopColor="white" stopOpacity=".7"/><stop offset="1" stopColor="white"/></linearGradient></defs>
         <g transform="rotate(-21 375 250)">
@@ -122,40 +122,28 @@ export function Pilot() {
       </svg>
       <img src="/orbit/ice.webp" className="pilot-ice" alt=""/><img src="/orbit/mint.webp" className="pilot-mint" alt=""/>
       <img src="/orbit/ice.webp" className="pilot-spark" alt=""/><img src="/orbit/ice.webp" className="pilot-spark pilot-spark-left" alt=""/>
-      <button ref={pilot} type="button" className="orbit-pilot" aria-label={text("火箭猫加速飞行", "火箭貓加速飛行", "Boost rocket cat")} aria-pressed={stage === "pressed"}
-        aria-disabled={second !== null || undefined} tabIndex={second === null ? undefined : -1}
+      <button ref={pilot} type="button" className="orbit-pilot" aria-label={text("长按火箭猫起飞", "長按火箭貓起飛", "Press and hold to launch rocket cat")}
+        aria-pressed={pressed} aria-disabled={stage === "flight" || undefined}
         onPointerDown={e => {
-          if (!e.isPrimary || e.button !== 0 || launch.current) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          ignite(e.pointerId);
+          if (e.isPrimary && e.button === 0 && ignite(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerUp={e => release(e.pointerId)}
-        onPointerCancel={e => { if (input.current === e.pointerId) cancel(); }}
-        onLostPointerCapture={e => { if (input.current === e.pointerId) cancel(); }}
+        onPointerCancel={e => { if (hold.current?.key === e.pointerId) cancel(); }}
+        onLostPointerCapture={e => { if (hold.current?.key === e.pointerId) cancel(); }}
+        onContextMenu={e => { if (hold.current) e.preventDefault(); }}
         onKeyDown={e => {
           if ((e.key !== " " && e.key !== "Enter") || e.ctrlKey || e.altKey || e.metaKey) return;
           e.preventDefault();
           if (!e.repeat) ignite(e.key);
         }}
-        onKeyUp={e => release(e.key)} onBlur={() => { if (!launch.current) cancel(); }}
-        onClick={e => { if (e.detail === 0) { ignite("tap"); release("tap"); } }}>
+        onKeyUp={e => release(e.key)} onBlur={() => { if (hold.current) cancel(); }}>
         <canvas ref={canvas} className="pilot-wake" aria-hidden="true"/>
-        <span ref={ship} className="pilot-ship">
+        <span className="pilot-ship">
           <img src="/orbit/pilot.webp" alt="" draggable={false} width="1260" height="972"/>
-          <span ref={jet} className="pilot-jet" aria-hidden="true"><span/></span>
-          {!reduced && phase === "flight" && <Exhaust/>}
+          <span className="pilot-jet" aria-hidden="true"><span/></span>
+          {!reduced && stage === "flight" && <Exhaust/>}
         </span>
       </button>
     </div>
-    <button type="button" className="pilot-ignition orbit-glass" data-phase={phase}
-      aria-label={`${second === null ? text("口袋发射台", "口袋發射台", "Pocket launchpad") : text("取消飞行", "取消飛行", "Cancel flight")} · ${label}`}
-      onKeyDown={e => { if (e.repeat && e.key === "Enter") e.preventDefault(); }} onClick={toggleLaunch}>
-      <span className="pilot-power">
-        {phase === "flight" ? <OrbitIcon name="rocket" size="59%"/> : <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M13 1.5c.5 5-5 7.1-4.3 11.3-1.7-.9-2.9-2.4-2.6-4.7C3.7 10.4 3 13.3 3.8 16.3c.8 3.2 3.6 5.4 6.6 5.9-2.2-2.2-2.2-4.8 1-8.1.4 1.9 1.6 2.2 2.4 3.8.9 1.5.8 3.1-.2 4.3 4.4-.8 7.3-4.5 6.3-10.1-.2-1.4-1-2.9-1.9-4.1.5 2.1-.3 3.1-1.1 3.7.7-4.2-1.3-8.1-3.9-10.2Z"/>
-        </svg>}
-      </span>
-      <span aria-live="polite" aria-atomic="true">{label}</span>
-    </button>
-  </>;
+  );
 }
