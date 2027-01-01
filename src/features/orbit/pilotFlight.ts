@@ -14,11 +14,53 @@ function ramp(start: number, end: number, value: number) {
   return t * t * (3 - 2 * t);
 }
 
-function streaks(ctx: CanvasRenderingContext2D, age: number, dark: boolean, weight: number) {
+export function startThrust(ship: HTMLSpanElement, jet: HTMLSpanElement, onRest: () => void) {
+  const compact = ship.offsetWidth < 360;
+  let start = performance.now(), releaseAt = Infinity;
+  let pose = 0, from = 0, frame = 0;
+
+  function advance(now: number) {
+    const t = Math.max(0, now - start), out = Math.max(0, now - releaseAt);
+    if (out >= 640) return onRest();
+    const energy = (.15 + .85 * ramp(0, 178, t)) * (1 - ramp(0, 234, out));
+    // Recoil, surge past the resting thrust position, then spring back on release.
+    if (t < 66) pose = from - .135 * ramp(0, 66, t);
+    else if (t < 247) pose = 1.185 + (from - .135 - 1.185) * Math.pow(1 - (t - 66) / 181, 2.3);
+    else pose = 1 + .185 * Math.exp(-(t - 247) / 96) * Math.cos((t - 247) * .017);
+    if (out) {
+      const r = out / 640;
+      pose *= Math.exp(-5.2 * r) * (Math.cos(10.9 * r) + .68 * Math.sin(10.9 * r)) * (1 - ramp(.68, 1, r));
+    }
+    const flutter = (Math.sin(t * .077) + Math.cos(t * .113) * .48) * energy;
+    const x = pose * (compact ? 8.4 : 10.35) + .28 * flutter;
+    const y = pose * (compact ? -5.6 : -7.85) + .31 * flutter + Math.sin(t * .022) * .56 * energy;
+    const bank = pose * (compact ? -2 : -3.55) + Math.sin(t * .063) * .29 * energy;
+    ship.style.transform = `translate3d(${x}%,${y}%,0) rotate(${bank}deg) scale(${1 + pose * .041},${1 + pose * .016})`;
+    jet.style.opacity = String(energy * .98);
+    jet.style.scale = `${.32 + energy * .65 + flutter * .042} ${.62 + energy * .36 - flutter * .044}`;
+    frame = requestAnimationFrame(advance);
+  }
+
+  advance(start);
+  return {
+    stop() {
+      cancelAnimationFrame(frame);
+      ship.style.transform = jet.style.opacity = jet.style.scale = "";
+    },
+    reignite() {
+      from = pose;
+      start = performance.now();
+      releaseAt = Infinity;
+    },
+    release() {
+      // Let even a short tap finish its initial bounce, independently of the hold timer.
+      releaseAt = Math.max(start + 465, performance.now());
+    },
+  };
+}
+
+function streaks(ctx: CanvasRenderingContext2D, time: number, energy: number, age: number, dark: boolean) {
   const { width, height } = ctx.canvas;
-  const seconds = age / 1000;
-  const time = seconds * (.45 + .08 * seconds);
-  const energy = .65 + .35 * ramp(0, 3500, age);
   ctx.resetTransform();
   ctx.clearRect(0, 0, width, height);
   ctx.setTransform(width / 894.2, 0, 0, height / 588.7, width * .5294, height * .545);
@@ -36,7 +78,7 @@ function streaks(ctx: CanvasRenderingContext2D, age: number, dark: boolean, weig
     const intensity = ramp(0, .13, t) * (1 - ramp(.68, 1, t)) * energy;
     if (intensity < .02) continue;
     const x = 486 - 1040 * t, y = height + angle * x;
-    const len = length * (.24 + energy * .9) * depth, thick = size * (.47 + depth * .61) * weight;
+    const len = length * (.24 + energy * .9) * depth, thick = size * (.47 + depth * .61);
     ctx.globalAlpha = Math.min(1, intensity * (.3 + depth * .82));
     const tail = ctx.createLinearGradient(x, y, x + len, y);
     tail.addColorStop(0, "#fff");
@@ -79,16 +121,18 @@ export function startWake(canvas: HTMLCanvasElement) {
   const density = Math.min(2, window.devicePixelRatio || 1);
   const dark = document.documentElement.classList.contains("dark");
   const { offsetWidth, offsetHeight } = canvas;
-  // Keep the streaks visible on narrow screens without changing their travel distance.
-  const weight = Math.min(2, Math.max(1, 530 / offsetWidth));
   canvas.width = Math.ceil(offsetWidth * density);
   canvas.height = Math.ceil(offsetHeight * density);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const start = performance.now();
-  let frame = 0;
+  let last = start, phase = 0, frame = 0;
   const advance = (now: number) => {
-    streaks(ctx, Math.max(0, now - start), dark, weight);
+    const age = Math.max(0, now - start);
+    const energy = .15 + .85 * ramp(0, 178, age);
+    phase += Math.max(0, Math.min(60, now - last)) * (.27 + energy * .73) / 1000;
+    streaks(ctx, phase, energy, age, dark);
+    last = now;
     frame = requestAnimationFrame(advance);
   };
 

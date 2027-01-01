@@ -1,24 +1,9 @@
-@media (prefers-reduced-motion:no-preference) {
-  .orbit-pilot[aria-pressed=true] .pilot-jet {
-    --burn: .7; opacity: .98; animation: pilot-burn .12s ease-in-out alternate infinite;
-  }
-  .orbit-airspace[data-launch=boost] .pilot-jet { --burn: 1; }
-}
-@keyframes pilot-burn {
-  from { transform: rotate(-21.7deg) scale(var(--burn),.9); }
-  to { transform: rotate(-21.7deg) scale(calc(var(--burn) * .93),1); }
-}
-
+/* Both exhaust effects sit behind the complete illustration, including its cloud. */
+.pilot-ship > img { position: relative; z-index: 1; }
+.orbit-airspace[data-launch] .pilot-ship { transition: none; will-change: transform; }
+/* Unwind the pressed pose as the parent takes over with the same ease-out lift. */
+.orbit-airspace[data-launch=flight] .pilot-ship { transition: transform .43s cubic-bezier(.33333,1,.66667,1); }
 .orbit-airspace[data-launch=flight] .orbit-pilot { pointer-events: none; transform-origin: 54% 58%; transition: none; }
-/* Replace the cloud in the original artwork with the jet, then fade it back in on landing. */
-.orbit-airspace[data-launch] .pilot-ship {
-  --nozzle: 27.8% 91%,26.4% 89.2%,24.3% 84%,22.7% 78%,22.08% 74%,22.1% 71.1%,22.9% 68.8%,18% 68.6%,0 67.3%;
-}
-.orbit-airspace[data-launch] .pilot-ship > img { clip-path: polygon(0 0,100% 0,100% 100%,30% 100%,var(--nozzle)); }
-.orbit-airspace[data-launch=flight][data-flying] .pilot-ship::before {
-  content: ''; position: absolute; inset: 0; background: url('/orbit/pilot.webp') center/contain no-repeat;
-  clip-path: polygon(0 100%,30% 100%,var(--nozzle)); opacity: calc(1 - 1.5 * var(--pilot-thrust,0)); transition: none;
-}
 .pilot-exhaust {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: var(--pilot-thrust,0);
   transform-origin: 23.33% 78.19%; transition: none; animation: pilot-flutter .15s ease-in-out alternate infinite;

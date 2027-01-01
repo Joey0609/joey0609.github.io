@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n/LocaleProvider";
 import { useOrbitMotion } from "./MotionPreference";
-import { startLaunch, startWake } from "./pilotFlight";
+import { startLaunch, startThrust, startWake } from "./pilotFlight";
 import "./pilot.css";
 
-const boostAt = 2_000, launchAt = 6_000;
-type Stage = "idle" | "flame" | "boost" | "flight";
+const boostAt = 2_000, launchAt = 5_000;
+type Stage = "idle" | "flame" | "boost" | "coasting" | "flight";
 type Hold = { key: string | number; start: number; boost: number; launch: number };
 
 function Exhaust() {
@@ -36,9 +36,13 @@ export function Pilot() {
   const airspace = useRef<HTMLDivElement>(null);
   const pilot = useRef<HTMLButtonElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const ship = useRef<HTMLSpanElement>(null);
+  const jet = useRef<HTMLSpanElement>(null);
+  const thrust = useRef<ReturnType<typeof startThrust> | null>(null);
   const hold = useRef<Hold | null>(null);
   const [stage, setStage] = useState<Stage>("idle");
   const pressed = stage === "flame" || stage === "boost";
+  const springActive = pressed || stage === "coasting";
 
   const clearHold = useCallback(() => {
     if (!hold.current) return;
@@ -51,6 +55,17 @@ export function Pilot() {
     clearHold();
     setStage("idle");
   }, [clearHold]);
+
+  // Keep one spring running through ignition, boost and the release bounce.
+  useLayoutEffect(() => {
+    if (!springActive || reduced || !ship.current || !jet.current) return;
+    const motion = startThrust(ship.current, jet.current, cancel);
+    thrust.current = motion;
+    return () => {
+      motion.stop();
+      thrust.current = null;
+    };
+  }, [springActive, reduced, cancel]);
 
   useLayoutEffect(() => {
     if (stage === "boost" && !reduced && canvas.current) return startWake(canvas.current);
@@ -92,6 +107,7 @@ export function Pilot() {
 
   function ignite(key: string | number) {
     if (hold.current || stage === "flight") return false;
+    thrust.current?.reignite();
     hold.current = {
       key, start: performance.now(),
       boost: window.setTimeout(() => setStage("boost"), boostAt),
@@ -103,8 +119,10 @@ export function Pilot() {
 
   function release(key: string | number) {
     if (hold.current?.key !== key) return;
-    if (performance.now() - hold.current.start >= launchAt) takeOff();
-    else cancel();
+    if (performance.now() - hold.current.start >= launchAt) return takeOff();
+    clearHold();
+    thrust.current?.release();
+    setStage(thrust.current ? "coasting" : "idle");
   }
 
   return (
@@ -138,9 +156,9 @@ export function Pilot() {
         }}
         onKeyUp={e => release(e.key)} onBlur={() => { if (hold.current) cancel(); }}>
         <canvas ref={canvas} className="pilot-wake" aria-hidden="true"/>
-        <span className="pilot-ship">
+        <span ref={ship} className="pilot-ship">
           <img src="/orbit/pilot.webp" alt="" draggable={false} width="1260" height="972"/>
-          <span className="pilot-jet" aria-hidden="true"><span/></span>
+          <span ref={jet} className="pilot-jet" aria-hidden="true"><span/></span>
           {!reduced && stage === "flight" && <Exhaust/>}
         </span>
       </button>
