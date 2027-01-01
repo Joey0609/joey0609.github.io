@@ -1,41 +1,71 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/LocaleProvider";
 import { Icon } from "../../ui/Icon";
-import { dateOnly, firstLaunchYear, hasLaunched, launchDay, type Launch } from "./launchData";
+import { dateOnly, firstLaunchYear, hasLaunched, launchDay, launchFeedPath, type Launch, type LaunchImage } from "./launchData";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const firstMonth = firstLaunchYear * 12;
 
 function launchTime(launch: Launch) {
-  if (dateOnly(launch)) return launch.precision === "DAY" ? "—" : launch.precision;
+  if (dateOnly(launch)) return launch.precision === "DAY" ? "" : launch.precision;
   const date = new Date(launch.net);
   const hm = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
   if (launch.precision === "HR") return `≈ ${hm}`;
   return launch.precision === "SEC" || (launch.precision === null && date.getSeconds()) ? `${hm}:${pad(date.getSeconds())}` : hm;
 }
 
+function LaunchThumbnail({ image, rocket }: { image: LaunchImage; rocket: string }) {
+  const [missing, setMissing] = useState(false);
+  if (!image.file || missing) return null;
+  const credit = image.credit && image.credit !== "Unknown" ? image.credit : "The Space Devs";
+  return <a className="launch-day-photo" href={image.licenseUrl || image.source} target="_blank" rel="noreferrer"
+    title={[credit, image.license].filter(value => value && value !== "Unknown").join(" · ")}>
+    <img src={launchFeedPath + image.file} alt={rocket} loading="lazy" decoding="async" onError={() => setMissing(true)}/>
+    <small><span>{credit}</span></small>
+  </a>;
+}
+
+function LaunchEntry({ launch }: { launch: Launch }) {
+  const { image, rocket, mission, location, status, net } = launch;
+  const time = launchTime(launch);
+  const title = <h3>{mission || rocket}</h3>;
+  return <li data-past={hasLaunched(launch) || undefined}>
+    {image?.file && <LaunchThumbnail key={image.file} image={image} rocket={rocket}/>}
+    <div className="launch-day-info">
+      <div className="launch-day-time">
+        {time ? <time dateTime={new Date(net).toISOString().slice(0, dateOnly(launch) ? 10 : undefined)}>
+          <Icon name="schedule" size={17}/>{time}
+        </time> : title}
+        <span data-status={status}>{status}</span>
+      </div>
+      {time && title}
+      {mission && mission !== rocket && <p><Icon name="launchVehicle" size={16}/><strong>{rocket}</strong></p>}
+      {location && <p><Icon name="launchSite" size={16}/>{location}</p>}
+    </div>
+  </li>;
+}
+
 function LaunchDetails({ day, launches, close }: { day: number; launches: Launch[]; close: () => void }) {
-  const { text } = useI18n();
+  const { text, locale } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
-  const date = `${Math.floor(day / 10000)}/${pad(Math.floor(day / 100) % 100)}/${pad(day % 100)}`;
+  const year = Math.floor(day / 10000), month = Math.floor(day / 100) % 100;
+  const date = `${year}/${pad(month)}/${pad(day % 100)}`;
+  const weekday = new Date(year, month - 1, day % 100).toLocaleDateString(locale.replace("_", "-"), { weekday: "short" });
   useEffect(() => { dialog.current?.showModal(); }, []);
-  return <dialog ref={dialog} className="launch-day-dialog" aria-label={date} onClose={close}
-    onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+  const dismiss = () => {
+    // The native close event can arrive after the next date has been selected.
+    dialog.current?.close();
+    close();
+  };
+  return <dialog ref={dialog} className="launch-day-dialog" aria-label={date} onCancel={dismiss}
+    onClick={e => { if (e.target === e.currentTarget) dismiss(); }}>
     <div>
       <header>
-        <Icon name="calendar"/><strong>{date}</strong>
-        <button type="button" aria-label={text("关闭", "關閉", "Close")} onClick={() => dialog.current?.close()}><Icon name="close"/></button>
+        <Icon name="calendar"/><h2>{date}</h2><span>{weekday}</span>
+        <button type="button" aria-label={text("关闭", "關閉", "Close")} onClick={dismiss}><Icon name="close"/></button>
       </header>
-      <ol lang="en">
-        {launches.map(launch => <li key={launch.id} data-past={hasLaunched(launch) || undefined}>
-          <div className="launch-day-time">
-            <time dateTime={new Date(launch.net).toISOString().slice(0, dateOnly(launch) ? 10 : undefined)}>{launchTime(launch)}</time>
-            <span>{launch.status}</span>
-          </div>
-          <strong>{launch.rocket}</strong>
-          {launch.mission && <p>{launch.mission}</p>}
-          {launch.location && <small>{launch.location}</small>}
-        </li>)}
+      <ol lang="en" tabIndex={0}>
+        {launches.map(launch => <LaunchEntry key={launch.id} launch={launch}/>)}
       </ol>
     </div>
   </dialog>;

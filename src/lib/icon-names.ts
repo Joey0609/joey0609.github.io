@@ -23,5 +23,7 @@ export const iconNames = {
   reset: "fa6-solid:arrow-rotate-left",
   notes: "material-symbols:notes-rounded",
   schedule: "material-symbols:schedule-outline-rounded",
+  launchVehicle: "material-symbols:rocket-launch-outline-rounded",
+  launchSite: "material-symbols:location-on-outline-rounded",
   profile: "fa6-regular:address-card",
 } as const;
