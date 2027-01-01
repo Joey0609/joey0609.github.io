@@ -1,5 +1,7 @@
 // The wake is drawn in the prototype's 526 × 406 ship coordinates, independent of screen density.
+const wakeWidth = 526 * 1.7, wakeHeight = 406 * 1.45;
 const lanes = Array.from({ length: 61 }, (_, i) => ({
+  fullAt: i / 60,
   depth: .36 + .64 * (i * 37 % 61) / 60,
   angle: Math.sin(i * 15.11) * .035,
   height: (i * 19 % 61 - 30) * 8.6 + 4 * Math.sin(i * 22),
@@ -59,13 +61,13 @@ export function startThrust(ship: HTMLSpanElement, jet: HTMLSpanElement, onRest:
   };
 }
 
-function streaks(ctx: CanvasRenderingContext2D, time: number, energy: number, age: number, dark: boolean) {
+function streaks(ctx: CanvasRenderingContext2D, time: number, charge: number, flightMs: number, dark: boolean, minSize: number) {
   const { width, height } = ctx.canvas;
   ctx.resetTransform();
   ctx.clearRect(0, 0, width, height);
-  ctx.setTransform(width / 894.2, 0, 0, height / 588.7, width * .5294, height * .545);
+  ctx.setTransform(width / wakeWidth, 0, 0, height / wakeHeight, width * .5294, height * .545);
   ctx.rotate(-.397);
-  ctx.globalAlpha = energy;
+  ctx.globalAlpha = ramp(0, 1, charge);
   const glow = ctx.createRadialGradient(30, -35, 40, 30, -35, 370);
   glow.addColorStop(0, dark ? "#77edff9c" : "#eaffffb8");
   glow.addColorStop(.6, dark ? "#3080ff53" : "#2887ff40");
@@ -73,12 +75,17 @@ function streaks(ctx: CanvasRenderingContext2D, time: number, energy: number, ag
   ctx.fillStyle = glow;
   ctx.fillRect(-410, -340, 840, 720);
 
-  for (const { depth, angle, height, phase, size, length, twinkle } of lanes) {
+  // Fade in a few scattered lanes at a time, keeping each one's path stable.
+  const brightness = ramp(0, .1, charge) * (.65 + .35 * charge);
+  for (const { fullAt, depth, angle, height, phase, size, length, twinkle } of lanes) {
+    const strength = ramp(fullAt - .12, fullAt, charge) * brightness;
+    if (!strength) break;
     const t = (phase + time * (.9 + depth * 1.95)) % 1;
-    const intensity = ramp(0, .13, t) * (1 - ramp(.68, 1, t)) * energy;
+    const intensity = ramp(0, .13, t) * (1 - ramp(.68, 1, t)) * strength;
     if (intensity < .02) continue;
     const x = 486 - 1040 * t, y = height + angle * x;
-    const len = length * (.24 + energy * .9) * depth, thick = size * (.47 + depth * .61);
+    const len = length * (.24 + charge * .9) * depth;
+    const thick = Math.max(size, minSize) * (.47 + depth * .61);
     ctx.globalAlpha = Math.min(1, intensity * (.3 + depth * .82));
     const tail = ctx.createLinearGradient(x, y, x + len, y);
     tail.addColorStop(0, "#fff");
@@ -103,13 +110,13 @@ function streaks(ctx: CanvasRenderingContext2D, time: number, energy: number, ag
     }
   }
 
-  // Three shock fronts pass through the exhaust once as the boost begins.
+  // The shock fronts now pass through the exhaust at liftoff.
   for (let i = 0; i < 3; i++) {
-    const t = (age - 88 - i * 74) / 440;
+    const t = (flightMs - i * 74) / 440;
     if (t < 0 || t > 1) continue;
     ctx.lineWidth = 1.45 * (1 - t) + .5;
     ctx.strokeStyle = "#e6ffff";
-    ctx.globalAlpha = .78 * (1 - t) * energy;
+    ctx.globalAlpha = .78 * (1 - t) * ramp(0, .12, t);
     ctx.beginPath();
     ctx.ellipse(182 - 485 * t, 8, 14 + t * 66, 41 + t * 181, 0, 0, Math.PI * 2);
     ctx.stroke();
@@ -117,10 +124,13 @@ function streaks(ctx: CanvasRenderingContext2D, time: number, energy: number, ag
   ctx.globalAlpha = 1;
 }
 
-export function startWake(canvas: HTMLCanvasElement) {
+export function startWake(canvas: HTMLCanvasElement, chargeMs: number) {
   const density = Math.min(2, window.devicePixelRatio || 1);
   const dark = document.documentElement.classList.contains("dark");
   const { offsetWidth, offsetHeight } = canvas;
+  if (!offsetWidth || !offsetHeight) return;
+  // Keep fine streaks visible on a small phone, regardless of pixel density.
+  const minSize = wakeWidth / offsetWidth;
   canvas.width = Math.ceil(offsetWidth * density);
   canvas.height = Math.ceil(offsetHeight * density);
   const ctx = canvas.getContext("2d");
@@ -129,9 +139,10 @@ export function startWake(canvas: HTMLCanvasElement) {
   let last = start, phase = 0, frame = 0;
   const advance = (now: number) => {
     const age = Math.max(0, now - start);
-    const energy = .15 + .85 * ramp(0, 178, age);
-    phase += Math.max(0, Math.min(60, now - last)) * (.27 + energy * .73) / 1000;
-    streaks(ctx, phase, energy, age, dark);
+    const charge = Math.min(1, age / chargeMs);
+    const speed = .14 + 1.1 * charge ** 1.6;
+    phase += Math.max(0, Math.min(60, now - last)) * speed / 1000;
+    streaks(ctx, phase, charge, age - chargeMs, dark, minSize);
     last = now;
     frame = requestAnimationFrame(advance);
   };

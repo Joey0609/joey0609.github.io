@@ -4,9 +4,9 @@ import { useOrbitMotion } from "./MotionPreference";
 import { startLaunch, startThrust, startWake } from "./pilotFlight";
 import "./pilot.css";
 
-const boostAt = 2_000, launchAt = 5_000;
-type Stage = "idle" | "flame" | "boost" | "coasting" | "flight";
-type Hold = { key: string | number; start: number; boost: number; launch: number };
+const launchAt = 6_000;
+type Stage = "idle" | "boost" | "coasting" | "flight";
+type Hold = { key: string | number; start: number; launch: number };
 
 function Exhaust() {
   return <svg className="pilot-exhaust" viewBox="0 0 1260 972" aria-hidden="true" fill="none">
@@ -41,12 +41,12 @@ export function Pilot() {
   const thrust = useRef<ReturnType<typeof startThrust> | null>(null);
   const hold = useRef<Hold | null>(null);
   const [stage, setStage] = useState<Stage>("idle");
-  const pressed = stage === "flame" || stage === "boost";
+  const pressed = stage === "boost";
   const springActive = pressed || stage === "coasting";
+  const wakeActive = !reduced && (pressed || stage === "flight");
 
   const clearHold = useCallback(() => {
     if (!hold.current) return;
-    clearTimeout(hold.current.boost);
     clearTimeout(hold.current.launch);
     hold.current = null;
   }, []);
@@ -56,7 +56,7 @@ export function Pilot() {
     setStage("idle");
   }, [clearHold]);
 
-  // Keep one spring running through ignition, boost and the release bounce.
+  // Keep the same spring running through the press and release bounce.
   useLayoutEffect(() => {
     if (!springActive || reduced || !ship.current || !jet.current) return;
     const motion = startThrust(ship.current, jet.current, cancel);
@@ -67,8 +67,12 @@ export function Pilot() {
     };
   }, [springActive, reduced, cancel]);
 
+  // Keep the particles in motion across takeoff, without clearing or reseeding them.
   useLayoutEffect(() => {
-    if (stage === "boost" && !reduced && canvas.current) return startWake(canvas.current);
+    if (wakeActive && canvas.current) return startWake(canvas.current, launchAt);
+  }, [wakeActive]);
+
+  useLayoutEffect(() => {
     if (stage === "flight" && pilot.current) return startLaunch(pilot.current, reduced, cancel);
   }, [stage, reduced, cancel]);
 
@@ -108,12 +112,8 @@ export function Pilot() {
   function ignite(key: string | number) {
     if (hold.current || stage === "flight") return false;
     thrust.current?.reignite();
-    hold.current = {
-      key, start: performance.now(),
-      boost: window.setTimeout(() => setStage("boost"), boostAt),
-      launch: window.setTimeout(takeOff, launchAt),
-    };
-    setStage("flame");
+    hold.current = { key, start: performance.now(), launch: window.setTimeout(takeOff, launchAt) };
+    setStage("boost");
     return true;
   }
 
@@ -127,7 +127,7 @@ export function Pilot() {
 
   return (
     <div ref={airspace} className="orbit-airspace" data-launch={stage === "idle" ? undefined : stage}
-      data-flying={(!reduced && (stage === "boost" || stage === "flight")) || undefined}>
+      data-flying={wakeActive || undefined}>
       <svg className="pilot-orbit" viewBox="0 0 740 490" fill="none" aria-hidden="true">
         <defs><linearGradient id="contrail" x1=".05" y1=".85" x2="1" y2=".45"><stop stopColor="white" stopOpacity="0"/><stop offset=".23" stopColor="white" stopOpacity=".96"/><stop offset=".46" stopColor="white" stopOpacity=".7"/><stop offset="1" stopColor="white"/></linearGradient></defs>
         <g transform="rotate(-21 375 250)">
